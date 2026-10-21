@@ -121,8 +121,8 @@ Cada tarefa deve ter, sempre que possível, uma descrição clara, uma pessoa re
 |---|---|
 | Pedro Eduardo de Assunção | Front-end |
 | João Pedro Ferreira Ribeiro | Back-end |
-| José *(sobrenome a completar)* | Gerenciamento do projeto |
-| Kauã *(sobrenome a completar)* | Design |
+| José  | Gerenciamento do projeto |
+| Kauã  | Design |
 
 > Complete os sobrenomes que faltam e confirme se as responsabilidades continuam atualizadas antes da entrega final.
 
