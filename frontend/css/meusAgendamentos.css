@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  font-family: 'Instrument Sans', sans-serif;
+  background: #080808;
+  color: white;
+}
+
+.dashboard {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  background: #151515;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #999999;
+  text-decoration: none;
+}
+
+.menu a.active {
+  background: rgba(233, 198, 100, 0.13);
+  color: #E9C664;
+}
+
+.content {
+  flex: 1;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.page-heading h1 {
+  font-size: 42px;
+  font-family: 'Kadwa', sans-serif;
+  font-weight: 700;
+}
+
+.main-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.next-appointment {
+  background: #151515;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.appointment-card {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.date {
+  text-align: center;
+  background: #0D0D0D;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.date .month {
+  color: #E9C664;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.date .day {
+  color: white;
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.details {
+  flex: 1;
+}
+
+.details h2 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.details-button, .reschedule-button, .cancel-button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.details-button {
+  background: rgba(233, 198, 100, 0.13);
+  border: 1px solid #E9C664;
+  color: #E9C664;
+}
+
+.reschedule-button {
+  background: #1D1D1D;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: white;
+}
+
+.cancel-button {
+  background: #151515;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: white;
+}
+
+.history {
+  background: #151515;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  color: #999999;
+  font-size: 12px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.history-item a {
+  color: #E9C664;
+  text-decoration: none;
+}

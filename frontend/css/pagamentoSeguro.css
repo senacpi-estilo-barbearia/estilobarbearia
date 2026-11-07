@@ -1,0 +1,212 @@
+body {
+  margin: 0;
+  font-family: 'Instrument Sans', sans-serif;
+  background: #080808;
+  color: white;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 64px;
+  background: #111111;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.topbar .brand h1 {
+  font-size: 20px;
+  font-family: 'Kadwa', sans-serif;
+  font-weight: 700;
+  color: white;
+}
+
+.topbar .brand span {
+  font-size: 9px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 700;
+  color: #E9C664;
+  text-transform: uppercase;
+}
+
+.menu a {
+  color: #999999;
+  font-size: 14px;
+  text-decoration: none;
+  margin-right: 28px;
+}
+
+.menu a.active {
+  color: #E9C664;
+  font-weight: 700;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user .avatar {
+  width: 36px;
+  height: 36px;
+  background: rgba(233, 198, 100, 0.13);
+  border-radius: 50%;
+  border: 1px solid #E9C664;
+}
+
+.content {
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.page-heading span {
+  color: #E9C664;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.page-heading h1 {
+  font-size: 42px;
+  font-family: 'Kadwa', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: white;
+}
+
+.main-grid {
+  display: flex;
+  gap: 28px;
+}
+
+.form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-card {
+  background: #151515;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.form-card h2 {
+  font-size: 22px;
+  font-family: 'Kadwa', sans-serif;
+  font-weight: 700;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.form-group label {
+  color: #E9C664;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.form-group input {
+  height: 50px;
+  padding: 0 16px;
+  background: #1D1D1D;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  color: white;
+}
+
+.payment-options {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.payment-option {
+  flex: 1;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #1D1D1D;
+  text-align: center;
+  cursor: pointer;
+}
+
+.payment-option.active {
+  background: rgba(233, 198, 100, 0.13);
+  border-color: #E9C664;
+}
+
+.payment-option span {
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.summary {
+  width: 380px;
+  padding: 24px;
+  background: #151515;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.summary h2 {
+  font-size: 24px;
+  font-family: 'Kadwa', sans-serif;
+  font-weight: 700;
+}
+
+.summary p {
+  font-size: 15px;
+  color: white;
+}
+
+.summary hr {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin: 16px 0;
+}
+
+.summary h3 {
+  font-size: 30px;
+  color: #E9C664;
+}
+
+.summary .discount {
+  color: #25D366;
+}
+
+.pay-button {
+  width: 100%;
+  padding: 14px;
+  background: #E9C664;
+  border: none;
+  border-radius: 8px;
+  color: #080808;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.note {
+  font-size: 12px;
+  color: #999999;
+  margin-top: 8px;
+}

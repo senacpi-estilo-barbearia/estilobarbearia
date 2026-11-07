@@ -1,0 +1,150 @@
+body {
+  margin: 0;
+  font-family: 'Instrument Sans', sans-serif;
+  background: #080808;
+  color: white;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 64px;
+  background: #111111;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.topbar .brand h1 {
+  font-size: 20px;
+  font-family: 'Kadwa', sans-serif;
+  font-weight: 700;
+  color: white;
+}
+
+.topbar .brand span {
+  font-size: 9px;
+  font-weight: 700;
+  color: #E9C664;
+  text-transform: uppercase;
+}
+
+.menu a {
+  color: #999999;
+  font-size: 14px;
+  text-decoration: none;
+  margin-right: 28px;
+}
+
+.menu a.active {
+  color: #E9C664;
+  font-weight: 700;
+}
+
+.user .avatar {
+  width: 36px;
+  height: 36px;
+  background: rgba(233, 198, 100, 0.13);
+  border-radius: 50%;
+  border: 1px solid #E9C664;
+}
+
+.content {
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.page-heading span {
+  color: #E9C664;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.page-heading h1 {
+  font-size: 42px;
+  font-family: 'Kadwa', sans-serif;
+  font-weight: 700;
+}
+
+.qr-section {
+  background: #151515;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.qr-placeholder {
+  width: 296px;
+  height: 296px;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #080808;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.code-box {
+  background: #1D1D1D;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.copy-button {
+  background: #E9C664;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: #080808;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.summary {
+  width: 380px;
+  background: #151515;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.summary h3 {
+  color: #E9C664;
+  font-size: 34px;
+}
+
+.instructions {
+  background: #151515;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.steps .step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.steps .step span {
+  width: 30px;
+  height: 30px;
+  background: rgba(233, 198, 100, 0.08);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #E9C664;
+  font-weight: 700;
+}
