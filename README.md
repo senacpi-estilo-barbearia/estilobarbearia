@@ -3,13 +3,9 @@
 
 **Projeto Integrador • Centro Universitário Senac • 2026**
 
-Uma proposta digital para melhorar a presença on-line e apoiar a organização da rotina de atendimentos de uma barbearia.
+Uma proposta digital para melhorar a presença on-line e apoiar a organização e rotina de atendimentos em barbearias.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repositório-181717?logo=github)](https://github.com/senacpi-estilo-barbearia/estilo-barbearia)
-
-[![Figma](https://img.shields.io/badge/Design-Figma-A259FF?logo=figma&logoColor=white)](https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29)
-
-[![Trello](https://img.shields.io/badge/Gestão-Trello-0052CC?logo=trello&logoColor=white)](https://trello.com/b/6IMP5kc8/estilo-barbearia-pi)
+[![GitHub](https://img.shields.io/badge/GitHub-Repositório-181717?logo=github)](https://github.com/senacpi-estilo-barbearia/estilo-barbearia) [![Figma](https://img.shields.io/badge/Design-Figma-A259FF?logo=figma&logoColor=white)](https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29) [![Trello](https://img.shields.io/badge/Gestão-Trello-0052CC?logo=trello&logoColor=white)](https://trello.com/b/6IMP5kc8/estilo-barbearia-pi)
 
 ---
 
