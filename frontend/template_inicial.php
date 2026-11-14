@@ -7,7 +7,7 @@
  */
 $projectName = 'Nome da Aplicação';
 $teamName = 'Nome da Equipe';
-?>
+?>git add .
 <!doctype html>
 <html lang="pt-BR">
 <head>
