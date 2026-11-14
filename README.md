@@ -1,15 +1,17 @@
 # 💈 Estilo-Barbearia
 
-<p align="center">
-  <strong>Projeto Integrador • Centro Universitário Senac • 2026</strong><br>
-  Uma proposta digital para melhorar a presença on-line e apoiar a organização e agendamentos de corte de uma barbearia.
-</p>
+\<p align="center">
+&#x20; \<strong>Projeto Integrador • Centro Universitário Senac • 2026\</strong>\<br>
+&#x20; Uma proposta digital para melhorar a presença on-line e apoiar a organização da rotina de atendimentos de uma barbearia.
+\</p>
 
-<p align="center">
-  <a href="https://github.com/senacpi-estilo-barbearia/estilo-barbearia"><img src="https://img.shields.io/badge/GitHub-Reposit%C3%B3rio-181717?logo=github" alt="Repositório no GitHub"></a>
-  <a href="https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29"><img src="https://img.shields.io/badge/Design-Figma-A259FF?logo=figma&logoColor=white" alt="Design no Figma"></a>
-  <a href="https://trello.com/b/6IMP5kc8/estilo-barbearia-pi"><img src="https://img.shields.io/badge/Gest%C3%A3o-Trello-0052CC?logo=trello&logoColor=white" alt="Quadro no Trello"></a>
-</p>
+\<p align="center">
+&#x20; \<a href="[https://github.com/senacpi-estilo-barbearia/estilo-barbearia](https://github.com/senacpi-estilo-barbearia/estilo-barbearia)">\<img src="[https://img.shields.io/badge/GitHub-Repositório-181717?logo=github](https://img.shields.io/badge/GitHub-Repositório-181717?logo=github)" alt="Repositório no GitHub">\</a>
+&#x20; \<a href="[https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29](https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29)">\<img src="[https://img.shields.io/badge/Design-Figma-A259FF?logo=figma&logoColor=white](https://img.shields.io/badge/Design-Figma-A259FF?logo=figma\&logoColor=white)" alt="Design no Figma">\</a>
+&#x20; \<a href="[https://trello.com/b/6IMP5kc8/estilo-barbearia-pi](https://trello.com/b/6IMP5kc8/estilo-barbearia-pi)">\<img src="[https://img.shields.io/badge/Gestão-Trello-0052CC?logo=trello&logoColor=white](https://img.shields.io/badge/Gestão-Trello-0052CC?logo=trello\&logoColor=white)" alt="Quadro no Trello">\</a>
+\</p>
+
+---
 
 ## 📚 Sumário
 
@@ -18,99 +20,285 @@
 - [Objetivos](#-objetivos)
 - [Público-alvo](#-público-alvo)
 - [Funcionalidades e escopo](#-funcionalidades-e-escopo)
+- [Regras de negócio](#-regras-de-negócio)
 - [Identidade visual](#-identidade-visual)
 - [Tecnologias e ferramentas](#-tecnologias-e-ferramentas)
+- [Arquitetura da aplicação](#-arquitetura-da-aplicação)
 - [Organização do projeto](#-organização-do-projeto)
+- [Banco de dados](#-banco-de-dados)
+- [Diretrizes de desenvolvimento](#-diretrizes-de-desenvolvimento)
 - [Equipe](#-equipe)
 - [Como executar](#-como-executar)
 - [Contribuição e fluxo de trabalho](#-contribuição-e-fluxo-de-trabalho)
 - [Próximos passos](#-próximos-passos)
 - [Contexto acadêmico](#-contexto-acadêmico)
 
+---
+
 ## 📌 Sobre o projeto
 
-A **Estilo-Barbearia** é um projeto acadêmico que propõe uma presença digital para uma barbearia, com possibilidade de evoluir para uma plataforma de apoio ao atendimento e à gestão do negócio.
+A **Estilo-Barbearia** é um projeto acadêmico desenvolvido no Centro Universitário Senac, com a proposta de criar uma solução digital para uma barbearia, fortalecendo sua presença on-line e oferecendo recursos que possam auxiliar na organização dos atendimentos e na gestão do negócio.
 
-A ideia é reunir informações sobre a barbearia em um ambiente digital e auxiliar com os agendamentos e a rotina da barbearia.
+O projeto busca reunir informações sobre o estabelecimento em uma plataforma digital, apresentando seus serviços, produtos e identidade visual, com possibilidade de evolução para um sistema de agendamento e gerenciamento administrativo.
 
-> **Estado do projeto:** este README descreve a proposta e as funcionalidades planejadas. Nem todos os recursos citados estão necessariamente implementados na versão atual.
+A aplicação está sendo desenvolvida utilizando tecnologias web tradicionais, com HTML, CSS e JavaScript no Front-end. A implementação do Back-end em PHP e a integração com o banco de dados ainda fazem parte das próximas etapas do desenvolvimento.
+
+> **Estado atual do projeto:** o Front-end está em desenvolvimento. A implementação do Back-end em PHP, a estruturação do banco de dados e a integração entre essas camadas ainda estão pendentes.
 
 ## 🧩 Problema e proposta de solução
 
-Barbearias podem enfrentar desafios como filas e superlotação, dificuldade para prever a demanda, conflitos na agenda dos profissionais, pouca visibilidade dos serviços e falta de clareza sobre rotina e dados do negócio.
+Barbearias podem enfrentar desafios relacionados à organização dos atendimentos, como:
 
-A proposta da Estilo-Barbearia é fortalecer a presença on-line do estabelecimento, apoiar com o agendamento online de serviços, centralizar informações e ferramentas que apoiem o atendimento ao cliente e a organização do negócio.
+- Filas e superlotação em determinados horários.
+- Dificuldade para prever a demanda de serviços.
+- Conflitos de horários entre profissionais.
+- Pouca visibilidade dos serviços e produtos oferecidos.
+- Dificuldade de organização das informações dos clientes.
+- Falta de ferramentas centralizadas para acompanhar a rotina do estabelecimento.
+
+A proposta da Estilo-Barbearia é fortalecer a presença digital do estabelecimento, facilitar o acesso às informações e evoluir para uma plataforma que permita organizar agendamentos, clientes, profissionais e serviços.
 
 ## 🎯 Objetivos
 
+### Objetivo geral
+
+Desenvolver uma aplicação web para uma barbearia, proporcionando uma experiência digital moderna aos clientes e oferecendo recursos que auxiliem na organização dos processos internos do estabelecimento.
+
+### Objetivos específicos
+
 - Ampliar a presença digital e a visibilidade da barbearia.
-- Apresentar os serviços e os produtos de maneira clara.
+- Apresentar os serviços e produtos de maneira clara.
 - Facilitar a consulta de informações sobre profissionais e horários.
-- Planejar uma experiência de agendamento mais prática.
+- Desenvolver uma experiência de agendamento on-line.
 - Apoiar a organização da agenda e da equipe.
-- Oferecer uma experiência de navegação consistente e alinhada à identidade visual do projeto.
+- Centralizar informações relacionadas aos clientes e serviços.
+- Desenvolver uma interface intuitiva e responsiva.
+- Implementar uma estrutura de Back-end e banco de dados para gerenciar as informações da aplicação.
 
 ## 👥 Público-alvo
 
-- **Clientes:** pessoas que desejam agendar serviços de forma online sem necessidade de ir presencialmente na barbearia.
-- **Proprietários de barbearia:** responsáveis pela operação que desejam organizar atendimentos e equipe.
-- **Profissionais da barbearia:** pessoas que precisam consultar e organizar seus horários de atendimento.
+- **Clientes:** pessoas que desejam conhecer os serviços da barbearia e realizar agendamentos de maneira on-line.
+- **Proprietários:** responsáveis pela administração do estabelecimento, interessados em organizar atendimentos, profissionais e informações do negócio.
+- **Profissionais da barbearia:** pessoas que precisam consultar e organizar seus horários e atendimentos.
 
 ### Persona de referência
 
-**Carlos Nunes de Assis, 42 anos** — persona fictícia de barbeiro e empreendedor, proprietário da Estilo-Barbearia. Busca oferecer uma boa experiência aos clientes, manter preços competitivos, melhorar a visibilidade do estabelecimento e organizar agendamentos, equipe e rotina da barbearia.
+**Carlos Nunes de Assis, 42 anos** — persona fictícia de barbeiro e empreendedor, proprietário da Estilo-Barbearia.
+
+Busca oferecer uma boa experiência aos clientes, manter preços competitivos, melhorar a visibilidade do estabelecimento e organizar agendamentos, equipe e rotina da barbearia.
 
 ## 🛠️ Funcionalidades e escopo
+
+As funcionalidades estão divididas entre recursos previstos para a aplicação e funcionalidades que ainda dependem de desenvolvimento.
 
 ### Presença institucional
 
 - Apresentação da barbearia e de sua identidade visual.
 - Exibição de informações sobre serviços e produtos.
-- Navegação clara entre as seções disponíveis.
+- Navegação entre as seções disponíveis.
+- Apresentação das informações do estabelecimento.
 
 ### Funcionalidades previstas para evolução
 
-- Consulta de profissionais e horários disponíveis.
-- Agendamento e organização dos atendimentos.
+- Consulta de profissionais disponíveis.
+- Consulta de horários para atendimento.
+- Agendamento e organização dos serviços.
 - Cadastro e gerenciamento de clientes.
-- indicadores do negócio.
-- Área administrativa para gerenciamento das informações.
+- Cadastro e gerenciamento de profissionais.
+- Gerenciamento de serviços.
+- Área administrativa.
+- Indicadores e informações sobre o negócio.
 
+> A disponibilidade de cada funcionalidade deverá ser atualizada conforme sua implementação e validação no projeto.
+
+## 📋 Regras de negócio
+
+Esta seção reúne as diretrizes funcionais iniciais que deverão orientar o desenvolvimento da aplicação.
+
+### Clientes
+
+- O sistema deverá permitir o cadastro de clientes.
+- As informações cadastradas deverão ser armazenadas no banco de dados.
+- Os dados dos clientes deverão estar disponíveis para consulta conforme as permissões estabelecidas.
+
+### Serviços
+
+- O sistema deverá apresentar os serviços oferecidos pela barbearia.
+- Cada serviço deverá possuir informações próprias, como nome, descrição e preço.
+- Os serviços deverão estar relacionados aos agendamentos realizados.
+
+### Profissionais
+
+- O sistema deverá permitir o gerenciamento dos profissionais da barbearia.
+- Os profissionais deverão estar associados aos atendimentos realizados.
+- A disponibilidade de horários deverá considerar a agenda de cada profissional.
+
+### Agendamentos
+
+- O sistema deverá permitir a solicitação de agendamentos.
+- Cada agendamento deverá estar relacionado a um cliente, profissional e serviço.
+- O sistema deverá evitar conflitos de horários para um mesmo profissional.
+- Os agendamentos deverão possuir informações de data, horário e situação.
+
+> **Importante:** estas são diretrizes iniciais. Regras específicas, como duração dos serviços, cancelamentos, antecedência mínima e estados dos agendamentos, ainda deverão ser definidas pela equipe antes da implementação.
 
 ## 🎨 Identidade visual
 
 A identidade visual combina referências clássicas de barbearias com uma apresentação moderna e sofisticada.
 
-- **Paleta:** preto e tons escuros como base, dourado/amarelo para destaques e branco para contraste.
+### Diretrizes visuais
+
+- **Paleta de cores:** preto e tons escuros como base, dourado/amarelo para destaques e branco para contraste.
 - **Fotografia e ambientação:** referências a ambientes com tijolos aparentes e iluminação quente.
-- **Elementos gráficos:** referências a caveira, navalha e tesoura.
-- **Tipografia:** estilo vintage/serifado, conforme a proposta visual.
+- **Elementos gráficos:** referências a caveiras, navalhas e tesouras.
+- **Tipografia:** estilo vintage e serifado, conforme a proposta visual.
 - **Componentes:** navegação escura e semitransparente, sobreposições escuras e botões arredondados com contornos dourados ou brancos.
 
-🎨 **[Consultar o projeto no Figma](https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29)**
+O Figma é a principal referência visual para o desenvolvimento das interfaces.
+
+🎨 [**Consultar o projeto no Figma**](https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29)
+
+### Diretrizes de implementação visual
+
+- Preservar a identidade visual definida no Figma.
+- Manter consistência entre cores, tipografia e componentes.
+- Priorizar a responsividade das interfaces.
+- Evitar alterações visuais que descaracterizem o projeto.
+- Reutilizar estilos e componentes sempre que possível.
 
 ## 🧰 Tecnologias e ferramentas
 
-| Ferramenta | Finalidade |
-|---|---|
-| **Git e GitHub** | Versionamento do código, colaboração e acompanhamento de alterações. |
-| **Figma** | Criação de protótipos e definição da identidade visual. |
-| **Trello** | Organização de tarefas e acompanhamento do andamento. |
-| **PHP** | responsável pelo processamento das informações, comunicação com o banco de dados e geração dinâmica do conteúdo das páginas. |
-| **XAMPP** | Ambiente de desenvolvimento local que disponibiliza e permite testar o PHP. |
-| **MySql Workbench** | modelagem, administração e gerenciamento do banco de dados MySQL.responsável pelo armazenamento das informações de usuários e agendamentos de serviços. |
-| **HTML5** | Linguagem de marcação utilizada para estruturar o conteúdo e os elementos que compõem as páginas da aplicação.|
-| **CSS3** | Linguagem de estilos responsável pela aparência visual, formatação, organização dos elementos e adaptação das páginas a diferentes dispositivos. |
-| **Javascript** | Linguagem de programação utilizada para implementar funcionalidades interativas, validações e comportamentos dinâmicos na interface da aplicação. |
-| **OpenCode** |Agente de programação com inteligência artificial utilizado como ferramenta de apoio ao desenvolvimento, auxiliando na geração, análise, manutenção e otimização do código-fonte.. |
+As tecnologias abaixo representam a stack definida ou planejada para o desenvolvimento da aplicação.
 
---pendente colocar as versões de cada stack
+As versões exatas deverão ser registradas após a configuração dos respectivos ambientes.
 
+| Tecnologia / Ferramenta | Versão               | Finalidade                                                                                                                                        |
+| ----------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Git**                 | A definir            | Controle de versão do código-fonte, gerenciamento de alterações e colaboração entre os integrantes.                                               |
+| **GitHub**              | Plataforma on-line   | Hospedagem do repositório, acompanhamento de alterações e gerenciamento de Issues e Pull Requests.                                                |
+| **Figma**               | Atualização contínua | Criação de protótipos, definição da identidade visual e planejamento das interfaces.                                                              |
+| **Trello**              | Atualização contínua | Organização das tarefas, distribuição de atividades e acompanhamento do desenvolvimento.                                                          |
+| **HTML5**               | Padrão HTML          | Estruturação do conteúdo e dos elementos que compõem as páginas da aplicação.                                                                     |
+| **CSS3**                | Padrões CSS          | Estilização, organização dos elementos e adaptação das páginas a diferentes dispositivos.                                                         |
+| **JavaScript**          | ECMAScript           | Implementação de funcionalidades interativas e comportamentos dinâmicos na interface.                                                             |
+| **PHP**                 | A definir            | Processamento das informações, comunicação com o banco de dados e geração dinâmica do conteúdo das páginas.                                       |
+| **XAMPP**               | A definir            | Ambiente de desenvolvimento local para executar e testar a aplicação PHP e seus serviços associados.                                              |
+| **MySQL**               | A definir            | Sistema de gerenciamento de banco de dados responsável pelo armazenamento e consulta das informações da aplicação.                                |
+| **MySQL Workbench**     | A definir            | Ferramenta para modelagem, administração e gerenciamento do banco de dados.                                                                       |
+| **OpenCode**            | A definir            | Agente de programação com inteligência artificial utilizado como ferramenta de apoio à geração, análise, manutenção e otimização do código-fonte. |
 
+### Stack de desenvolvimento
+
+**Front-end**
+
+- HTML5
+- CSS3
+- JavaScript
+
+**Back-end**
+
+- PHP
+
+**Banco de dados**
+
+- MySQL
+
+**Ambiente local**
+
+- XAMPP
+
+**Modelagem e administração do banco**
+
+- MySQL Workbench
+
+**Apoio ao desenvolvimento**
+
+- OpenCode
+
+> O projeto não utiliza React ou Vite na stack atualmente definida. A proposta é trabalhar com HTML, CSS, JavaScript e PHP.
+
+## 🏗️ Arquitetura da aplicação
+
+A arquitetura planejada utiliza uma estrutura web tradicional, separando as responsabilidades de interface, processamento e armazenamento de informações.
+
+### Front-end
+
+Responsável pela interface visual e interação com os usuários.
+
+Tecnologias:
+
+- HTML: estrutura das páginas.
+- CSS: estilização e responsividade.
+- JavaScript: interatividade e validações no navegador.
+
+### Back-end
+
+Responsável pelo processamento das solicitações, aplicação das regras de negócio e comunicação com o banco de dados.
+
+Tecnologia:
+
+- PHP.
+
+### Banco de dados
+
+Responsável pelo armazenamento e gerenciamento das informações da aplicação.
+
+Tecnologia:
+
+- MySQL.
+
+### Fluxo geral de funcionamento
+
+1. O usuário acessa a aplicação pelo navegador.
+2. O Front-end apresenta a interface e recebe as interações.
+3. As solicitações que exigem processamento são encaminhadas ao Back-end.
+4. O PHP processa as informações e realiza as operações necessárias.
+5. O banco de dados armazena ou retorna as informações solicitadas.
+6. O Back-end devolve a resposta para apresentação ao usuário.
+
+> A arquitetura detalhada, incluindo organização MVC, estrutura de rotas e padrões de comunicação entre as camadas, deverá ser definida antes da implementação do Back-end.
 
 ## 🗂️ Organização do projeto
 
-O trabalho é acompanhado pelo Trello e pelas Issues do GitHub.
+O projeto está em desenvolvimento e sua estrutura de diretórios ainda será consolidada durante a integração do Front-end, Back-end e banco de dados.
+
+### Estrutura de referência planejada
+
+```text
+estilo-barbearia/
+│
+├── frontend/
+│   ├── assets/
+│   │   ├── css/
+│   │   ├── js/
+│   │   └── img/
+│   │
+│   └── páginas HTML
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   └── views/
+│
+├── database/
+│   ├── script.sql
+│   └── modelo-der.png
+│
+├── docs/
+│   ├── arquitetura.md
+│   ├── regras-de-negocio.md
+│   └── identidade-visual.md
+│
+├── README.md
+└── .gitignore
+```
+
+**Observação:** essa estrutura é uma proposta de organização. Ela não representa necessariamente os diretórios já existentes no repositório.
+
+### Organização e gerenciamento
+
+O acompanhamento do desenvolvimento é realizado pelo Trello e pelas Issues do GitHub.
 
 O quadro do Trello utiliza as seguintes etapas:
 
@@ -119,18 +307,122 @@ O quadro do Trello utiliza as seguintes etapas:
 - **Blocking:** tarefas impedidas por alguma dependência ou problema.
 - **Done:** tarefas concluídas.
 
-Cada tarefa deve ter, sempre que possível, uma descrição clara, uma pessoa responsável e critérios para considerar o trabalho concluído.
+Cada tarefa deverá possuir, sempre que possível, uma descrição clara, uma pessoa responsável e critérios para considerar o trabalho concluído.
+
+## 🗄️ Banco de dados
+
+A camada de persistência da aplicação será desenvolvida utilizando MySQL.
+
+A modelagem deverá considerar as principais entidades necessárias para o funcionamento da barbearia.
+
+### Entidades previstas
+
+| Entidade          | Responsabilidade                                               |
+| ----------------- | -------------------------------------------------------------- |
+| **Clientes**      | Armazenar os dados cadastrais dos clientes.                    |
+| **Profissionais** | Armazenar as informações dos profissionais da barbearia.       |
+| **Serviços**      | Registrar os serviços oferecidos pelo estabelecimento.         |
+| **Agendamentos**  | Armazenar os atendimentos solicitados pelos clientes.          |
+| **Usuários**      | Gerenciar os acessos ao sistema, conforme os perfis definidos. |
+
+### Ferramentas de banco de dados
+
+- **MySQL:** gerenciamento e armazenamento dos dados.
+- **MySQL Workbench:** modelagem e administração do banco.
+- **XAMPP:** ambiente local para execução dos serviços necessários ao desenvolvimento.
+
+### Pendências da modelagem
+
+- [ ] Definir o modelo conceitual (MER).
+- [ ] Definir o modelo lógico.
+- [ ] Desenvolver o modelo físico (DER).
+- [ ] Definir os atributos das entidades.
+- [ ] Estabelecer as chaves primárias e estrangeiras.
+- [ ] Definir os relacionamentos e suas cardinalidades.
+- [ ] Criar o script SQL de criação do banco.
+- [ ] Implementar e testar a conexão PHP com o banco de dados.
+
+> A estrutura definitiva do banco deverá ser documentada após a validação da modelagem pela equipe.
+
+## 📐 Diretrizes de desenvolvimento
+
+Esta seção estabelece orientações iniciais para manter a consistência do código durante o desenvolvimento.
+
+### Front-end
+
+- Utilizar HTML5 para estruturar as páginas.
+- Utilizar CSS3 para estilização e responsividade.
+- Utilizar JavaScript para funcionalidades interativas.
+- Manter a identidade visual definida no Figma.
+- Evitar duplicação desnecessária de código.
+- Organizar imagens, folhas de estilo e scripts em diretórios específicos.
+
+### Back-end
+
+- Utilizar PHP como linguagem principal do servidor.
+- Separar, sempre que possível, a lógica de processamento da apresentação das páginas.
+- Centralizar as configurações de conexão com o banco.
+- Validar os dados recebidos pelo servidor.
+- Utilizar consultas preparadas para operações no banco de dados.
+- Não armazenar senhas em texto puro.
+
+### Banco de dados
+
+- Utilizar nomes de tabelas e colunas consistentes.
+- Definir chaves primárias e estrangeiras.
+- Evitar duplicação desnecessária de informações.
+- Garantir a integridade dos relacionamentos.
+- Documentar alterações na estrutura do banco.
+
+### Segurança
+
+- Validar informações tanto no Front-end quanto no Back-end.
+- Utilizar consultas preparadas para prevenir SQL Injection.
+- Proteger páginas e operações administrativas por autenticação e autorização.
+- Armazenar senhas utilizando mecanismos seguros de hash.
+- Evitar publicar credenciais e informações sensíveis no GitHub.
+- Manter arquivos de configuração e credenciais fora do controle de versão quando necessário.
+
+## 🤖 Desenvolvimento assistido por inteligência artificial
+
+O projeto utiliza o **OpenCode** como ferramenta de apoio ao desenvolvimento.
+
+A ferramenta poderá auxiliar nas seguintes atividades:
+
+- Análise da estrutura de diretórios.
+- Geração e manutenção de código.
+- Identificação e correção de erros.
+- Apoio à implementação de funcionalidades.
+- Revisão de código e organização dos arquivos.
+- Auxílio na documentação técnica.
+
+### Diretrizes para utilização dos agentes
+
+Os agentes de programação deverão:
+
+1. Consultar a documentação do projeto antes de implementar novas funcionalidades.
+2. Respeitar as tecnologias definidas na stack.
+3. Preservar a identidade visual estabelecida no Figma.
+4. Não introduzir frameworks ou bibliotecas sem autorização da equipe.
+5. Não modificar regras de negócio sem validação.
+6. Não presumir que funcionalidades planejadas já estão implementadas.
+7. Priorizar código organizado, reutilizável e de fácil manutenção.
+8. Informar quais arquivos foram modificados e explicar as alterações realizadas.
+9. Não criar tabelas, campos ou relacionamentos no banco sem consultar a modelagem aprovada.
+10. Não expor credenciais, senhas ou informações sensíveis.
+
+> As instruções específicas de cada agente serão documentadas posteriormente em arquivos próprios, utilizando o README como referência geral do projeto.
 
 ## 🧑‍💻 Equipe
 
-| Integrante | Responsabilidade principal |
-|---|---|
-| Pedro Eduardo de Assunção | Front-end |
-| João Pedro Ferreira Ribeiro | Back-end |
-| José  | Gerenciamento do projeto |
-| Kauã  | Design |
+| Integrante                  | Responsabilidade principal |
+| --------------------------- | -------------------------- |
+| Pedro Eduardo de Assunção   | Banco de dados e Front-end |
+| João Pedro Ferreira Ribeiro | Back-end                   |
+| José Leite Duarte Junior    | Gerenciamento do projeto   |
+| Kauã Vieira Guedes          | Design de interfaces       |
 
-> Complete os sobrenomes que faltam e confirme se as responsabilidades continuam atualizadas antes da entrega final.
+> As responsabilidades deverão ser atualizadas conforme a divisão efetiva das atividades e a evolução do projeto.
 
 ## 🔗 Links do projeto
 
@@ -142,35 +434,59 @@ Cada tarefa deve ter, sempre que possível, uma descrição clara, uma pessoa re
 
 ## ⚙️ Como executar
 
-As instruções abaixo são um ponto de partida. **Confirme a estrutura real do repositório e ajuste os passos conforme os arquivos existentes.**
+As instruções definitivas de execução serão atualizadas após a conclusão da estrutura do Back-end e da integração com o banco de dados.
 
 ### 1. Pré-requisitos
 
+Para o desenvolvimento atual do Front-end:
+
 - Git instalado.
-- Um editor de código, como o Visual Studio Code.
-- Um navegador atualizado.
-- Se a versão atual utilizar PHP e MySQL localmente, instale o [XAMPP](https://www.apachefriends.org/pt_br/index.html) ou configure um ambiente equivalente.
+- Visual Studio Code ou outro editor de código.
+- Navegador atualizado.
+
+Para as próximas etapas:
+
+- PHP.
+- XAMPP ou ambiente equivalente.
+- MySQL ou MariaDB, conforme a configuração escolhida.
+- MySQL Workbench, caso utilizado pela equipe.
 
 ### 2. Clonar o repositório
 
 ```bash
 git clone https://github.com/senacpi-estilo-barbearia/estilo-barbearia.git
+```
+
+Acesse a pasta:
+
+```bash
 cd estilo-barbearia
 ```
 
-### 3. Abrir o projeto
+### 3. Abrir o projeto no Visual Studio Code
 
-Abra a pasta clonada no editor de código e confira os arquivos de entrada e as instruções existentes.
+```bash
+code .
+```
 
-- **Se for uma versão estática em HTML:** abra o arquivo `index.html` no navegador ou utilize uma extensão de servidor local.
-- **Se utilizar PHP com XAMPP:** coloque a pasta do projeto em `C:\xampp\htdocs`, inicie o Apache no XAMPP e acesse `http://localhost/estilo-barbearia/`.
-- **Se utilizar MySQL:** inicie o serviço MySQL e siga o script de criação do banco e a configuração de conexão do projeto, caso esses arquivos estejam disponíveis.
+### 4. Execução do sistema
 
-Não foram confirmados no material de documentação o nome do arquivo inicial, o script SQL, as dependências ou as variáveis de ambiente. Portanto, não configure banco de dados nem credenciais por suposição: confira primeiro os arquivos do repositório.
+A execução definitiva dependerá da estrutura de arquivos e da configuração do ambiente PHP.
+
+Após a implementação do Back-end, deverão ser documentados:
+
+- Diretório de instalação do projeto.
+- Inicialização do Apache.
+- Inicialização do serviço de banco de dados.
+- Importação do script SQL.
+- Configuração da conexão PHP.
+- Endereço local de acesso pelo navegador.
 
 ## 🤝 Contribuição e fluxo de trabalho
 
-Para manter o desenvolvimento organizado, a equipe deve:
+Para manter o desenvolvimento organizado, a equipe deverá seguir o fluxo de trabalho definido para o repositório.
+
+### Etapas de contribuição
 
 1. Registrar a tarefa como uma Issue, quando apropriado.
 2. Criar uma branch específica para a alteração.
@@ -180,42 +496,74 @@ Para manter o desenvolvimento organizado, a equipe deve:
 6. Abrir um Pull Request para revisão.
 7. Integrar a alteração após a revisão da equipe.
 
-Exemplos de nomes de branches:
+### Exemplos de branches
 
 ```text
 feature/pagina-servicos
 feature/agendamento
+feature/cadastro-clientes
 fix/ajuste-navegacao
 docs/atualiza-readme
 ```
 
-Exemplos de mensagens de commit:
+### Exemplos de mensagens de commit
 
 ```bash
-git commit -m "docs: melhora o README do projeto"
+git commit -m "docs: atualiza documentação do projeto"
 git commit -m "feat: adiciona seção de serviços"
+git commit -m "feat: implementa cadastro de clientes"
 git commit -m "fix: corrige navegação entre páginas"
 ```
 
-Evite trabalhar diretamente na branch `main` quando a equipe estiver usando o fluxo de Issues e Pull Requests definido pela disciplina.
+Evite trabalhar diretamente na branch `main` quando a equipe estiver utilizando o fluxo de Issues e Pull Requests.
 
 ## 🚧 Próximos passos
 
-- [ ] Confirmar e documentar a stack tecnológica real.
-- [ ] Atualizar as instruções de execução após verificar a estrutura do repositório.
-- [ ] Adicionar capturas de tela da interface atual, com texto alternativo.
-- [ ] Identificar claramente quais funcionalidades já foram implementadas e testadas.
-- [ ] Completar os nomes dos integrantes que estão abreviados.
-- [ ] Revisar os links e manter esta documentação atualizada.
-- [ ] Documentar a configuração do banco de dados, caso exista integração com MySQL.
+### Documentação
+
+- [ ] Revisar e validar as informações deste README.
+- [ ] Atualizar as versões das tecnologias utilizadas.
+- [ ] Adicionar capturas de tela da interface atual.
+- [ ] Documentar a arquitetura definitiva da aplicação.
+- [ ] Criar instruções completas de instalação e execução.
+
+### Front-end
+
+- [ ] Consolidar a estrutura das páginas.
+- [ ] Revisar a responsividade das interfaces.
+- [ ] Validar a navegação entre as páginas.
+- [ ] Revisar a organização dos arquivos CSS e JavaScript.
+
+### Back-end
+
+- [ ] Configurar o ambiente PHP.
+- [ ] Definir a arquitetura do Back-end.
+- [ ] Desenvolver a conexão com o banco de dados.
+- [ ] Implementar as funcionalidades de cadastro e gerenciamento.
+- [ ] Implementar as regras de negócio.
+
+### Banco de dados
+
+- [ ] Finalizar a modelagem MER e DER.
+- [ ] Definir as entidades, atributos e relacionamentos.
+- [ ] Criar o banco de dados.
+- [ ] Desenvolver o script SQL.
+- [ ] Integrar o banco de dados ao PHP.
+
+### Inteligência artificial
+
+- [ ] Criar o arquivo geral de instruções `AGENTS.md`.
+- [ ] Definir os agentes especializados do OpenCode.
+- [ ] Documentar as responsabilidades de cada agente.
+- [ ] Estabelecer padrões de revisão e validação do código.
 
 ## 🎓 Contexto acadêmico
 
-Projeto Integrador desenvolvido em 2026 no Centro Universitário Senac, com foco em uma solução digital para o segmento de barbearia e cuidados masculinos.
+Projeto Integrador desenvolvido em 2026 no Centro Universitário Senac, com foco no desenvolvimento de uma solução digital para o segmento de barbearia e cuidados masculinos.
 
 ---
 
-<p align="center">
-  <strong>Estilo-Barbearia</strong><br>
-  Projeto Integrador • São Paulo, SP • 2026
-</p>
+\<p align="center">
+&#x20; \<strong>Estilo-Barbearia\</strong>\<br>
+&#x20; Projeto Integrador • Centro Universitário Senac • São Paulo, SP • 2026
+\</p>
