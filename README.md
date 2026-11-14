@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Projeto Integrador • Centro Universitário Senac • 2026</strong><br>
-  Uma proposta digital para melhorar a presença on-line e apoiar a organização de uma barbearia.
+  Uma proposta digital para melhorar a presença on-line e apoiar a organização e agendamentos de corte de uma barbearia.
 </p>
 
 <p align="center">
@@ -31,15 +31,15 @@
 
 A **Estilo-Barbearia** é um projeto acadêmico que propõe uma presença digital para uma barbearia, com possibilidade de evoluir para uma plataforma de apoio ao atendimento e à gestão do negócio.
 
-A ideia é reunir informações sobre a barbearia em um ambiente digital e, conforme o desenvolvimento avançar, facilitar a consulta de serviços e profissionais, os agendamentos e a organização interna.
+A ideia é reunir informações sobre a barbearia em um ambiente digital e auxiliar com os agendamentos e a rotina da barbearia.
 
 > **Estado do projeto:** este README descreve a proposta e as funcionalidades planejadas. Nem todos os recursos citados estão necessariamente implementados na versão atual.
 
 ## 🧩 Problema e proposta de solução
 
-Barbearias podem enfrentar desafios como filas e superlotação, dificuldade para prever a demanda, conflitos na agenda dos profissionais, pouca visibilidade dos serviços e dificuldade para acompanhar produtos em estoque.
+Barbearias podem enfrentar desafios como filas e superlotação, dificuldade para prever a demanda, conflitos na agenda dos profissionais, pouca visibilidade dos serviços e falta de clareza sobre rotina e dados do negócio.
 
-A proposta da Estilo-Barbearia é fortalecer a presença on-line do estabelecimento e, gradualmente, centralizar informações e ferramentas que apoiem o atendimento ao cliente e a organização do negócio.
+A proposta da Estilo-Barbearia é fortalecer a presença on-line do estabelecimento, apoiar com o agendamento online de serviços, centralizar informações e ferramentas que apoiem o atendimento ao cliente e a organização do negócio.
 
 ## 🎯 Objetivos
 
@@ -48,18 +48,17 @@ A proposta da Estilo-Barbearia é fortalecer a presença on-line do estabelecime
 - Facilitar a consulta de informações sobre profissionais e horários.
 - Planejar uma experiência de agendamento mais prática.
 - Apoiar a organização da agenda e da equipe.
-- Prever recursos para acompanhamento de estoque, vendas e resultados.
 - Oferecer uma experiência de navegação consistente e alinhada à identidade visual do projeto.
 
 ## 👥 Público-alvo
 
-- **Clientes:** pessoas que desejam conhecer os serviços, consultar informações e, futuramente, realizar agendamentos on-line.
-- **Proprietários e gestores:** responsáveis pela operação que desejam organizar atendimentos, equipe, produtos e resultados.
+- **Clientes:** pessoas que desejam agendar serviços de forma online sem necessidade de ir presencialmente na barbearia.
+- **Proprietários de barbearia:** responsáveis pela operação que desejam organizar atendimentos e equipe.
 - **Profissionais da barbearia:** pessoas que precisam consultar e organizar seus horários de atendimento.
 
 ### Persona de referência
 
-**Carlos Nunes de Assis, 42 anos** — persona fictícia de barbeiro e empreendedor, proprietário da Estilo-Barbearia. Busca oferecer uma boa experiência aos clientes, manter preços competitivos, melhorar a visibilidade do estabelecimento e organizar agendamentos, equipe, estoque e resultados.
+**Carlos Nunes de Assis, 42 anos** — persona fictícia de barbeiro e empreendedor, proprietário da Estilo-Barbearia. Busca oferecer uma boa experiência aos clientes, manter preços competitivos, melhorar a visibilidade do estabelecimento e organizar agendamentos, equipe e rotina da barbearia.
 
 ## 🛠️ Funcionalidades e escopo
 
@@ -74,11 +73,9 @@ A proposta da Estilo-Barbearia é fortalecer a presença on-line do estabelecime
 - Consulta de profissionais e horários disponíveis.
 - Agendamento e organização dos atendimentos.
 - Cadastro e gerenciamento de clientes.
-- Controle de produtos em estoque.
-- Acompanhamento de vendas e indicadores do negócio.
+- indicadores do negócio.
 - Área administrativa para gerenciamento das informações.
 
-Os itens da segunda lista são **possibilidades planejadas**, não uma confirmação de que já estejam funcionando. Atualize esta seção à medida que cada recurso for implementado e testado.
 
 ## 🎨 Identidade visual
 
@@ -97,10 +94,19 @@ A identidade visual combina referências clássicas de barbearias com uma aprese
 | Ferramenta | Finalidade |
 |---|---|
 | **Git e GitHub** | Versionamento do código, colaboração e acompanhamento de alterações. |
-| **Figma** | Protótipos e documentação da identidade visual. |
+| **Figma** | Criação de protótipos e definição da identidade visual. |
 | **Trello** | Organização de tarefas e acompanhamento do andamento. |
+| **PHP** | responsável pelo processamento das informações, comunicação com o banco de dados e geração dinâmica do conteúdo das páginas. |
+| **XAMPP** | Ambiente de desenvolvimento local que disponibiliza e permite testar o PHP. |
+| **MySql Workbench** | modelagem, administração e gerenciamento do banco de dados MySQL.responsável pelo armazenamento das informações de usuários e agendamentos de serviços. |
+| **HTML5** | Linguagem de marcação utilizada para estruturar o conteúdo e os elementos que compõem as páginas da aplicação.|
+| **CSS3** | Linguagem de estilos responsável pela aparência visual, formatação, organização dos elementos e adaptação das páginas a diferentes dispositivos. |
+| **Javascript** | Linguagem de programação utilizada para implementar funcionalidades interativas, validações e comportamentos dinâmicos na interface da aplicação. |
+| **OpenCode** |Agente de programação com inteligência artificial utilizado como ferramenta de apoio ao desenvolvimento, auxiliando na geração, análise, manutenção e otimização do código-fonte.. |
 
-O material de documentação disponível não confirma toda a stack usada no código. Como o projeto faz parte de uma disciplina com orientação para PHP e MySQL, registre aqui as tecnologias **realmente utilizadas no repositório** — por exemplo, HTML, CSS, JavaScript, PHP, MySQL, Bootstrap e XAMPP somente se fizerem parte da implementação atual.
+--pendente colocar as versões de cada stack
+
+
 
 ## 🗂️ Organização do projeto
 
