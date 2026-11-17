@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Os endereços de entrega ficam protegidos na sua conta.">
+    <title>Endereços | Estilo Barbearia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/conta.css">
+</head>
+<body>
+    <div class="conta">
+        <header class="conta-topo">
+            <a class="marca" href="index.html" aria-label="Estilo Barbearia — início">
+                <span class="marca-emblema"><span class="icone" style="--icone:url(../assets/icons/conta/tesoura.svg);--tamanho:20px" aria-hidden="true"></span></span>
+                <span class="marca-nome">ESTILO<br>BARBEARIA</span>
+            </a>
+            <button class="botao-menu" type="button" aria-controls="menu-conta" aria-expanded="false">
+                <span></span><span class="sr-only">Abrir menu</span>
+            </button>
+        </header>
+
+        <aside class="conta-barra" id="menu-conta">
+            <a class="marca" href="index.html" aria-label="Estilo Barbearia — início">
+                <span class="marca-emblema"><span class="icone" style="--icone:url(../assets/icons/conta/tesoura.svg);--tamanho:20px" aria-hidden="true"></span></span>
+                <span class="marca-nome">ESTILO<br>BARBEARIA</span>
+            </a>
+            <nav class="conta-nav" aria-label="Navegação da conta">
+                <a href="visitante-minha-rotina.html"><span class="icone" style="--icone:url(../assets/icons/conta/rotina.svg)" aria-hidden="true"></span>Minha rotina</a>
+                <a href="visitante-meu-perfil.html"><span class="icone" style="--icone:url(../assets/icons/conta/perfil.svg)" aria-hidden="true"></span>Meu perfil</a>
+                <a href="visitante-meus-agendamentos.html"><span class="icone" style="--icone:url(../assets/icons/conta/agendamentos.svg)" aria-hidden="true"></span>Meus agendamentos</a>
+                <a href="visitante-meus-pedidos.html"><span class="icone" style="--icone:url(../assets/icons/conta/pedidos.svg)" aria-hidden="true"></span>Meus pedidos</a>
+                <a href="visitante-enderecos.html" aria-current="page"><span class="icone" style="--icone:url(../assets/icons/conta/enderecos.svg)" aria-hidden="true"></span>Endereços</a>
+                <a href="meu-plano.html"><span class="icone" style="--icone:url(../assets/icons/conta/planos.svg)" aria-hidden="true"></span>Conhecer planos</a>
+                <a href="pontuacao.html"><span class="icone" style="--icone:url(../assets/icons/conta/beneficios.svg)" aria-hidden="true"></span>Conhecer benefícios</a>
+                <a href="visitante-seguranca.html"><span class="icone" style="--icone:url(../assets/icons/conta/seguranca.svg)" aria-hidden="true"></span>Segurança</a>
+                <a href="visitante-notificacoes.html"><span class="icone" style="--icone:url(../assets/icons/conta/notificacoes.svg)" aria-hidden="true"></span>Notificações</a>
+                <a href="visitante-privacidade.html"><span class="icone" style="--icone:url(../assets/icons/conta/privacidade.svg)" aria-hidden="true"></span>Privacidade e conta</a>
+            </nav>
+            <div class="conta-barra-acoes">
+                <a class="barra-botao barra-botao--voltar" href="index.html"><span class="icone" style="--icone:url(../assets/icons/conta/voltar.svg);--tamanho:20px" aria-hidden="true"></span>Voltar ao início</a>
+                <a class="barra-botao barra-botao--ouro" href="login.html"><span class="icone" style="--icone:url(../assets/icons/conta/entrar.svg);--tamanho:14px" aria-hidden="true"></span><span>Entrar / Criar conta</span></a>
+            </div>
+        </aside>
+        <div class="conta-fundo" aria-hidden="true"></div>
+
+        <main class="conta-conteudo" id="conteudo">
+            <div class="conta-cabecalho">
+                <p class="rotulo">[ VOCÊ ESTÁ COMO VISITANTE ]</p>
+                <p class="estado-sessao"><span class="icone" style="--icone:url(../assets/icons/conta/entrar-cinza.svg);--tamanho:14px" aria-hidden="true"></span>Não conectado</p>
+            </div>
+
+            <div class="titulo-pagina">
+                <h1>Endereços</h1>
+                <p class="texto-suave">Os endereços de entrega ficam protegidos na sua conta.</p>
+            </div>
+
+            <div class="linha">
+                <div class="coluna coluna-estreita">
+                    <section class="painel">
+                        <h2 class="titulo-menor">Informações pessoais</h2>
+                        <p>Para sua segurança, endereços não são exibidos durante a navegação como visitante.</p>
+                    </section>
+                    <p class="nota"><span class="icone" style="--icone:url(../assets/icons/conta/escudo.svg)" aria-hidden="true"></span><span>Seu endereço não aparece no perfil público nem no ranking.</span></p>
+                </div>
+                <section class="acesso acesso--centro" style="--altura-min:460px" aria-labelledby="acesso-titulo">
+                <span class="emblema emblema--redondo"><span class="icone" style="--icone:url(../assets/icons/conta/pino-grande.svg)" aria-hidden="true"></span></span>
+                <div class="acesso-texto">
+                    <h2 id="acesso-titulo">Entre para acessar seus endereços</h2>
+                    <p>Consulte, cadastre ou atualize endereços somente depois de entrar na conta. Nenhum endereço pode ser salvo como visitante.</p>
+                </div>
+                <div class="acoes">
+                    <a class="btn-ouro" href="login.html">Entrar na conta</a>
+                    <a class="btn" href="cadastro.html">Criar conta</a>
+                </div>
+            </section>
+            </div>
+
+            <section class="painel">
+                    <h2>Você pode continuar explorando</h2>
+                    <p>Conheça os produtos da loja sem acessar seus dados de entrega. As informações necessárias serão solicitadas no momento apropriado da compra.</p>
+                    <a class="btn" href="index.html#produtos">Explorar a loja</a>
+                </section>
+        </main>
+    </div>
+
+    <script src="../js/conta.js" defer></script>
+</body>
+</html>

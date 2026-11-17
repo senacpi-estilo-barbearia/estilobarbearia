@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confirme se deseja encerrar sua sessão.">
+    <title>Sair da conta | Estilo Barbearia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/conta.css">
+</head>
+<body>
+    <div class="conta">
+        <header class="conta-topo">
+            <a class="marca" href="index.html" aria-label="Estilo Barbearia — início">
+                <span class="marca-emblema"><span class="icone" style="--icone:url(../assets/icons/conta/tesoura.svg);--tamanho:20px" aria-hidden="true"></span></span>
+                <span class="marca-nome">ESTILO<br>BARBEARIA</span>
+            </a>
+            <button class="botao-menu" type="button" aria-controls="menu-conta" aria-expanded="false">
+                <span></span><span class="sr-only">Abrir menu</span>
+            </button>
+        </header>
+
+        <aside class="conta-barra" id="menu-conta">
+            <a class="marca" href="index.html" aria-label="Estilo Barbearia — início">
+                <span class="marca-emblema"><span class="icone" style="--icone:url(../assets/icons/conta/tesoura.svg);--tamanho:20px" aria-hidden="true"></span></span>
+                <span class="marca-nome">ESTILO<br>BARBEARIA</span>
+            </a>
+            <nav class="conta-nav" aria-label="Navegação da conta">
+                <a href="meuPerfil.html"><span class="icone" style="--icone:url(../assets/icons/conta/perfil.svg)" aria-hidden="true"></span>Meu perfil</a>
+                <a href="meusAgendamentos.html"><span class="icone" style="--icone:url(../assets/icons/conta/agendamentos.svg)" aria-hidden="true"></span>Meus agendamentos</a>
+            </nav>
+            <div class="conta-barra-acoes">
+                <a class="barra-botao" href="index.html"><span class="icone" style="--icone:url(../assets/icons/conta/voltar-18.svg)" aria-hidden="true"></span>Voltar ao início</a>
+                <a class="barra-botao barra-botao--ouro" href="sair-da-conta.html" aria-current="page"><span class="icone" style="--icone:url(../assets/icons/conta/sair-dourado.svg)" aria-hidden="true"></span>Sair da conta</a>
+            </div>
+        </aside>
+        <div class="conta-fundo" aria-hidden="true"></div>
+
+        <main class="conta-conteudo" id="conteudo">
+            <div class="conta-cabecalho">
+                <p class="rotulo">[ SUA CONTA ]</p>
+                <p class="estado-sessao"><span class="avatar" aria-hidden="true">R</span>Rafael</p>
+            </div>
+
+            <div class="titulo-pagina">
+                <h1>Sair da conta</h1>
+                <p class="texto-suave" style="font-size:16px;line-height:1.5">Confirme se deseja encerrar sua sessão e voltar à página inicial.</p>
+            </div>
+
+            <div class="cartao-central">
+                <section class="painel" aria-labelledby="sair-titulo">
+                    <div class="cartao-topo">
+                        <span class="emblema"><span class="icone" style="--icone:url(../assets/icons/conta/sair-grande.svg)" aria-hidden="true"></span></span>
+                        <a class="fechar" href="rotine.html" data-voltar aria-label="Fechar e permanecer na conta"><span class="icone" style="--icone:url(../assets/icons/conta/fechar.svg)" aria-hidden="true"></span></a>
+                    </div>
+                    <div class="acesso-texto">
+                        <h2 id="sair-titulo">Já vai, Rafael?</h2>
+                        <p style="line-height:1.5">Ao sair, sua sessão neste dispositivo será encerrada e você voltará à página inicial da Estilo Barbearia.</p>
+                    </div>
+                    <div class="caixa-info conta-atual">
+                        <span class="avatar avatar--grande" aria-hidden="true">R</span>
+                        <div>
+                            <strong>Rafael</strong>
+                            <p>Conta conectada neste dispositivo</p>
+                        </div>
+                    </div>
+                    <p style="font-size:14px;line-height:1.5">Sua conta continuará existindo. Para acessar novamente seus agendamentos e configurações, será necessário entrar.</p>
+                    <hr class="divisor">
+                    <div class="acoes">
+                        <a class="btn-ouro" href="rotine.html" data-voltar>Permanecer na conta</a>
+                        <a class="btn" href="index.html"><span class="icone" style="--icone:url(../assets/icons/conta/sair-branco.svg)" aria-hidden="true"></span>Sair e voltar ao início</a>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/conta.js" defer></script>
+</body>
+</html>
