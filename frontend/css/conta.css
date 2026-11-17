@@ -96,6 +96,47 @@ ul[role='list'] {
     mask: var(--icone) center / contain no-repeat;
 }
 
+
+/* =========================
+   ÍCONES (URLs relativas a esta folha de estilo)
+========================= */
+
+.i-agendamentos { --icone: url('../assets/icons/conta/agendamentos.svg'); }
+.i-beneficios { --icone: url('../assets/icons/conta/beneficios.svg'); }
+.i-cadeado { --icone: url('../assets/icons/conta/cadeado.svg'); }
+.i-caixa-grande { --icone: url('../assets/icons/conta/caixa-grande.svg'); }
+.i-calendario-dourado { --icone: url('../assets/icons/conta/calendario-dourado.svg'); }
+.i-calendario-grande { --icone: url('../assets/icons/conta/calendario-grande.svg'); }
+.i-camera-grande { --icone: url('../assets/icons/conta/camera-grande.svg'); }
+.i-check { --icone: url('../assets/icons/conta/check.svg'); }
+.i-enderecos { --icone: url('../assets/icons/conta/enderecos.svg'); }
+.i-engrenagem-media { --icone: url('../assets/icons/conta/engrenagem-media.svg'); }
+.i-entrar { --icone: url('../assets/icons/conta/entrar.svg'); }
+.i-entrar-cinza { --icone: url('../assets/icons/conta/entrar-cinza.svg'); }
+.i-escudo { --icone: url('../assets/icons/conta/escudo.svg'); }
+.i-escudo-dourado { --icone: url('../assets/icons/conta/escudo-dourado.svg'); }
+.i-escudo-medio { --icone: url('../assets/icons/conta/escudo-medio.svg'); }
+.i-fechar { --icone: url('../assets/icons/conta/fechar.svg'); }
+.i-notificacoes { --icone: url('../assets/icons/conta/notificacoes.svg'); }
+.i-pedidos { --icone: url('../assets/icons/conta/pedidos.svg'); }
+.i-perfil { --icone: url('../assets/icons/conta/perfil.svg'); }
+.i-perfil-grande { --icone: url('../assets/icons/conta/perfil-grande.svg'); }
+.i-perfil-pequeno { --icone: url('../assets/icons/conta/perfil-pequeno.svg'); }
+.i-pino-grande { --icone: url('../assets/icons/conta/pino-grande.svg'); }
+.i-planos { --icone: url('../assets/icons/conta/planos.svg'); }
+.i-privacidade { --icone: url('../assets/icons/conta/privacidade.svg'); }
+.i-rotina { --icone: url('../assets/icons/conta/rotina.svg'); }
+.i-sair-branco { --icone: url('../assets/icons/conta/sair-branco.svg'); }
+.i-sair-dourado { --icone: url('../assets/icons/conta/sair-dourado.svg'); }
+.i-sair-grande { --icone: url('../assets/icons/conta/sair-grande.svg'); }
+.i-seguranca { --icone: url('../assets/icons/conta/seguranca.svg'); }
+.i-seta-diagonal { --icone: url('../assets/icons/conta/seta-diagonal.svg'); }
+.i-sino-dourado { --icone: url('../assets/icons/conta/sino-dourado.svg'); }
+.i-sino-medio { --icone: url('../assets/icons/conta/sino-medio.svg'); }
+.i-tesoura { --icone: url('../assets/icons/conta/tesoura.svg'); }
+.i-voltar { --icone: url('../assets/icons/conta/voltar.svg'); }
+.i-voltar-18 { --icone: url('../assets/icons/conta/voltar-18.svg'); }
+
 /* =========================
    ESTRUTURA
 ========================= */
