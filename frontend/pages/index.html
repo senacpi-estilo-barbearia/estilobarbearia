@@ -1,37 +1,373 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estilo Barbearia — corte, estilo e atitude. Serviços, produtos, planos mensais e agendamento on-line na Rua Augusta, São Paulo.">
     <title>Estilo Barbearia</title>
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Instrument+Sans:wght@400;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="../css/home.css">
 </head>
-<body>
-    <header>
-        <button>
-            <img src="./assets/icons/menu.png" alt="Menu">
-        </button>
-        <nav>
-            <a href="">Inicio</a>
-            <a href="">Serviços</a>
-            <a href="">Loja</a>
-            <a href="">Portifólio</a>
-            <a href="">Meu Plano</a>
-        </nav>
-        <button>
-            <b>Entra / Registrar</b>
-        </button>
-    </header>
-    <main>
-        <div class="center-main">
-            <img src="./assets/logos/logo.png" alt="Logo Estilo Barbearia">
-            <div class="text-main">
-                <h1>Estilo Barbearia</h1>
-                <p>Corte, Estilo e Atitude</p>
+<body class="home">
+    <header class="site-topo">
+        <div class="site-menu">
+            <a class="site-marca" href="#inicio">
+                <img src="../assets/logos/mini-logo.png" alt="" width="40" height="40">
+                ESTILO
+            </a>
+            <button class="site-alternar" type="button" aria-expanded="false" aria-controls="site-navegacao">
+                <span aria-hidden="true"></span><span class="sr-only">Abrir menu</span>
+            </button>
+            <div class="site-navegacao" id="site-navegacao">
+                <nav aria-label="Navegação principal">
+                    <ul class="site-links">
+                        <li><a href="#inicio" aria-current="page">Início</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#produtos">Loja</a></li>
+                        <li><a href="portfolio.html">Portfólio</a></li>
+                        <li><a href="#planos">Meu Plano</a></li>
+                    </ul>
+                </nav>
+                <a class="site-cta" href="login.html">Entrar/Registrar</a>
             </div>
         </div>
-        <button>Fazer Agendamento</button>
+    </header>
+
+    <main id="conteudo">
+        <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
+            <div class="hero-marca">
+                <img src="../assets/logos/logo.png" alt="" width="187" height="187">
+                <div>
+                    <h1 id="titulo-inicio">Estilo Barbearia</h1>
+                    <p class="slogan">Corte, Estilo e Atitude</p>
+                </div>
+            </div>
+            <a class="hero-acao" href="escolha-serviço.html">Fazer Agendamento</a>
+        </section>
+
+        <section class="servicos" id="servicos" aria-labelledby="titulo-servicos">
+            <div class="servicos-topo">
+                <p class="rotulo">[ Serviços &amp; Preços ]</p>
+                <h2 id="titulo-servicos">Escolha seu serviço</h2>
+                <p>Selecione o corte ou tratamento ideal para o seu estilo de hoje. Atendimento personalizado por profissionais experientes.</p>
+            </div>
+            <div class="conteiner">
+                <ul class="servicos-grade" role="list">
+                    <li class="servico">
+                        <div>
+                            <h3>Corte Simples</h3>
+                            <p class="preco">R$ 35,00</p>
+                        </div>
+                        <p>Corte de cabelo tradicional à máquina ou tesoura, finalizado com lavagem e pomada modeladora.</p>
+                        <div class="servico-rodape">
+                            <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">30 minutos</span>
+                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Corte Simples</span></a>
+                        </div>
+                    </li>
+                    <li class="servico">
+                        <div>
+                            <h3>Barba Completa</h3>
+                            <p class="preco">R$ 25,00</p>
+                        </div>
+                        <p>Barboterapia premium com toalha quente, óleo hidratante, massagem facial e navalha afiada.</p>
+                        <div class="servico-rodape">
+                            <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">25 minutos</span>
+                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Barba Completa</span></a>
+                        </div>
+                    </li>
+                    <li class="servico">
+                        <div>
+                            <h3>Corte + Barba</h3>
+                            <p class="preco">R$ 55,00</p>
+                        </div>
+                        <p>O combo clássico de respeito. Alinhamento de cabelo e barba completo com toalha quente inclusa.</p>
+                        <div class="servico-rodape">
+                            <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">50 minutos</span>
+                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Corte + Barba</span></a>
+                        </div>
+                    </li>
+                    <li class="servico">
+                        <div>
+                            <h3>Combo Imperial</h3>
+                            <p class="preco">R$ 65,00</p>
+                        </div>
+                        <p>Corte premium, barba detalhada e design de sobrancelha para um visual totalmente renovado.</p>
+                        <div class="servico-rodape">
+                            <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">60 minutos</span>
+                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Combo Imperial</span></a>
+                        </div>
+                    </li>
+                    <li class="servico">
+                        <div>
+                            <h3>Corte Infantil</h3>
+                            <p class="preco">R$ 30,00</p>
+                        </div>
+                        <p>Atendimento paciente e especializado para crianças. Estilo garantido com muita descontração.</p>
+                        <div class="servico-rodape">
+                            <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">30 minutos</span>
+                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Corte Infantil</span></a>
+                        </div>
+                    </li>
+                    <li class="servico">
+                        <div>
+                            <h3>Pigmentação</h3>
+                            <p class="preco">R$ 45,00</p>
+                        </div>
+                        <p>Camuflagem de fios brancos e preenchimento de falhas na barba com pigmento importado de longa duração.</p>
+                        <div class="servico-rodape">
+                            <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">40 minutos</span>
+                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Pigmentação</span></a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="como-funciona" aria-labelledby="titulo-como-funciona">
+            <h2 class="titulo-espacado" id="titulo-como-funciona">Como Funciona</h2>
+            <ol class="passos">
+                <li class="passo">
+                    <span class="passo-numero" aria-hidden="true">1</span>
+                    <h3><span class="sr-only">Passo 1: </span>Escolha o Serviço</h3>
+                    <p>Selecione o corte ou serviço que deseja realizar</p>
+                </li>
+                <li class="passo">
+                    <span class="passo-numero" aria-hidden="true">2</span>
+                    <h3><span class="sr-only">Passo 2: </span>Selecione Data e Hora</h3>
+                    <p>Escolha o dia e horário que melhor se encaixa na sua agenda</p>
+                </li>
+                <li class="passo">
+                    <span class="passo-numero" aria-hidden="true">3</span>
+                    <h3><span class="sr-only">Passo 3: </span>Confirme</h3>
+                    <p>Informe seus dados e confirme seu agendamento</p>
+                </li>
+            </ol>
+            <a class="btn-destaque" href="escolha-serviço.html">Iniciar agora</a>
+        </section>
+
+        <section class="produtos" id="produtos" aria-labelledby="titulo-produtos">
+            <div class="produtos-topo">
+                <h2 class="titulo-espacado" id="titulo-produtos">Produtos e Ferramentas</h2>
+                <p>Produtos premium selecionados para finalização e cuidados profissionais. Disponíveis para uso no estúdio e para venda.</p>
+            </div>
+            <ul class="produtos-grade" role="list">
+                <li class="produto">
+                    <img src="../assets/images/produtos/maquina-de-corte.jpg" alt="" width="290" height="200" loading="lazy">
+                    <h3>Máquina de Corte Professional</h3>
+                </li>
+                <li class="produto">
+                    <img src="../assets/images/produtos/shaver-foil.jpg" alt="" width="290" height="200" loading="lazy">
+                    <h3>Shaver Foil Dourado</h3>
+                </li>
+                <li class="produto">
+                    <img src="../assets/images/produtos/kit-barba.jpg" alt="" width="290" height="200" loading="lazy">
+                    <h3>Kit Barba de Respeito</h3>
+                </li>
+                <li class="produto">
+                    <img src="../assets/images/produtos/tonico-antiqueda.jpg" alt="" width="290" height="200" loading="lazy">
+                    <h3>Tônico Antiqueda Ativador</h3>
+                </li>
+                <li class="produto">
+                    <img src="../assets/images/produtos/oleo-barba.jpg" alt="" width="290" height="200" loading="lazy">
+                    <h3>Óleo Hidratante para Barba</h3>
+                </li>
+                <li class="produto">
+                    <img src="../assets/images/produtos/shampoo-purificante.jpg" alt="" width="290" height="200" loading="lazy">
+                    <h3>Shampoo Forte Purificante</h3>
+                </li>
+                <li class="produto">
+                    <img src="../assets/images/produtos/pomada-modeladora.jpg" alt="" width="290" height="200" loading="lazy">
+                    <h3>Pomada Modeladora Premium</h3>
+                </li>
+                <li class="produto">
+                    <img src="../assets/images/produtos/condicionador.jpg" alt="" width="290" height="200" loading="lazy">
+                    <h3>Condicionador Reconstrutor</h3>
+                </li>
+            </ul>
+            <a class="btn-destaque" href="carrinhoCompras.html">Ir a loja</a>
+        </section>
+
+        <section class="planos" id="planos" aria-labelledby="titulo-planos">
+            <div class="planos-topo">
+                <h2 id="titulo-planos">Planos Mensais</h2>
+                <p>Escolha a rotina que mais se identifica com você, libere seu potencial máximo a cada dia.</p>
+            </div>
+            <ul class="planos-grade" role="list">
+                <li class="plano plano--bronze">
+                    <img src="../assets/images/planos/caveira-bronze.png" alt="" width="350" height="280" loading="lazy">
+                    <div class="plano-conteudo">
+                        <h3>Bronze</h3>
+                        <p class="plano-chamada">O início da sua rotina.</p>
+                        <p class="plano-preco"><span>R$</span><strong>49,90</strong></p>
+                        <p class="plano-periodo"><span>por mês</span><small>cobrado mensalmente</small></p>
+                        <ul class="beneficios" aria-label="Benefícios do plano Bronze">
+                            <li><span>Cortes por mês</span><strong>1 corte</strong></li>
+                            <li><span>Desconto em produtos</span><strong>5%</strong></li>
+                            <li><span>Desconto em serviços extras</span><strong>—</strong></li>
+                            <li><span>Barba</span><strong>—</strong></li>
+                            <li><span>Sobrancelha</span><strong>—</strong></li>
+                            <li><span>Bebida grátis</span><strong>—</strong></li>
+                            <li><span>Indicação de amigo</span><strong>—</strong></li>
+                            <li><span>Benefício de aniversário</span><strong>5% OFF</strong></li>
+                        </ul>
+                        <a class="assinar" href="meu-plano.html">Assinar<span class="sr-only"> o plano Bronze</span></a>
+                    </div>
+                </li>
+                <li class="plano plano--prata">
+                    <img src="../assets/images/planos/caveira-prata.png" alt="" width="350" height="280" loading="lazy">
+                    <div class="plano-conteudo">
+                        <h3>Prata</h3>
+                        <p class="plano-chamada">A rotina essencial.</p>
+                        <p class="plano-preco"><span>R$</span><strong>99,90</strong></p>
+                        <p class="plano-periodo"><span>por mês</span><small>cobrado mensalmente</small></p>
+                        <ul class="beneficios" aria-label="Benefícios do plano Prata">
+                            <li><span>Cortes por mês</span><strong>2 cortes</strong></li>
+                            <li><span>Desconto em produtos</span><strong>10%</strong></li>
+                            <li><span>Desconto em serviços extras</span><strong>10%</strong></li>
+                            <li><span>Barba</span><strong>1 por mês</strong></li>
+                            <li><span>Sobrancelha</span><strong>1 por mês</strong></li>
+                            <li><span>Bebida grátis</span><strong>1/mês</strong></li>
+                            <li><span>Indicação de amigo</span><strong>5% desc.</strong></li>
+                            <li><span>Benefício de aniversário</span><strong>15% OFF</strong></li>
+                        </ul>
+                        <a class="assinar" href="meu-plano.html">Assinar<span class="sr-only"> o plano Prata</span></a>
+                    </div>
+                </li>
+                <li class="plano plano--ouro">
+                    <img src="../assets/images/planos/caveira-ouro.png" alt="" width="350" height="280" loading="lazy">
+                    <div class="plano-conteudo">
+                        <span class="selo-premium">Premium</span>
+                        <h3>Ouro</h3>
+                        <p class="plano-chamada">O máximo de experiência.</p>
+                        <p class="plano-preco"><span>R$</span><strong>159,90</strong></p>
+                        <p class="plano-periodo"><span>por mês</span><small>cobrado mensalmente</small></p>
+                        <ul class="beneficios" aria-label="Benefícios do plano Ouro">
+                            <li><span>Cortes por mês</span><strong>3 cortes</strong></li>
+                            <li><span>Desconto em produtos</span><strong>15%</strong></li>
+                            <li><span>Desconto em serviços extras</span><strong>15%</strong></li>
+                            <li><span>Barba</span><strong>2 por mês</strong></li>
+                            <li><span>Sobrancelha</span><strong>2 por mês</strong></li>
+                            <li><span>Bebida grátis</span><strong>2/mês</strong></li>
+                            <li><span>Indicação de amigo</span><strong>10% desc.</strong></li>
+                            <li><span>Benefício de aniversário</span><strong>Serviço grátis</strong></li>
+                        </ul>
+                        <a class="assinar" href="meu-plano.html">Assinar<span class="sr-only"> o plano Ouro</span></a>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="equipe-home" id="barbeiros" aria-labelledby="titulo-barbeiros">
+            <div class="titulo-secao">
+                <h2 id="titulo-barbeiros">Nossos Barbeiros</h2>
+                <p>Mestres da tesoura e da navalha prontos para lhe atender.</p>
+            </div>
+            <ul class="equipe-grade" role="list">
+                <li class="barbeiro">
+                    <img src="../assets/images/profissionais/lucas-razor-silva.jpg" alt="Retrato de Lucas 'Razor' Silva" width="248" height="260" loading="lazy">
+                    <div>
+                        <h3>Lucas 'Razor' Silva</h3>
+                        <p>Fundador &amp; Master Barber</p>
+                    </div>
+                </li>
+                <li class="barbeiro">
+                    <img src="../assets/images/profissionais/felipe-santos.jpg" alt="Retrato de Felipe Santos" width="248" height="260" loading="lazy">
+                    <div>
+                        <h3>Felipe Santos</h3>
+                        <p>Especialista em Degradê</p>
+                    </div>
+                </li>
+                <li class="barbeiro">
+                    <img src="../assets/images/profissionais/rodrigo-lima.jpg" alt="Retrato de Rodrigo Lima" width="248" height="260" loading="lazy">
+                    <div>
+                        <h3>Rodrigo Lima</h3>
+                        <p>Especialista em Barboterapia</p>
+                    </div>
+                </li>
+                <li class="barbeiro">
+                    <img src="../assets/images/profissionais/arthur-souza.jpg" alt="Retrato de Arthur Souza" width="248" height="260" loading="lazy">
+                    <div>
+                        <h3>Arthur Souza</h3>
+                        <p>Especialista Visagismo</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="local" id="contato" aria-labelledby="titulo-local">
+            <h2 id="titulo-local">Onde tradição encontra estilo</h2>
+            <div class="local-grade">
+                <div class="mapa">
+                    <img src="../assets/images/home/mapa.jpg" alt="Mapa da região da Consolação com a localização da Estilo Barbearia" width="780" height="620" loading="lazy">
+                    <div class="rota">
+                        <p>Rua Augusta, 1420 · Consolação, São Paulo</p>
+                        <a href="https://www.google.com/maps/place/R.+Augusta,+1420+-+Consola%C3%A7%C3%A3o,+S%C3%A3o+Paulo+-+SP,+01304-001/@-23.5561429,-46.6582506,19z" target="_blank" rel="noopener noreferrer">Traçar rota<span class="sr-only"> (abre o Google Maps em nova aba)</span></a>
+                    </div>
+                </div>
+                <div class="local-info">
+                    <address class="cartao-info">
+                        <h3>Endereço</h3>
+                        <p>Rua Augusta, 1420 — Consolação<br>São Paulo — SP · 01304-001</p>
+                    </address>
+                    <div class="horarios">
+                        <h3>Horário de funcionamento</h3>
+                        <ul>
+                            <li>Segunda à sexta : 08h00 - 20h00</li>
+                            <li>Sábado as : 08h00 - 16h00</li>
+                            <li>Intervalo 13h00 - 14h00</li>
+                        </ul>
+                        <p class="fechado">Domingo fechado</p>
+                    </div>
+                    <div class="cartao-info">
+                        <h3>Contato direto</h3>
+                        <p>WhatsApp: (11) 99876-5432<br><a href="mailto:contato@estilobarbearia.com.br">contato@estilobarbearia.com.br</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
-  <script src="js/main.js" defer></script>
+
+    <a class="whatsapp-flutuante" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp (abre em nova aba)">
+        <img src="../assets/icons/home/whatsapp.png" alt="" width="44" height="44">
+    </a>
+
+    <footer class="site-rodape">
+        <div class="site-rodape-interno">
+            <div class="rodape-colunas">
+                <section class="sobre">
+                    <h2>Estilo Barbearia</h2>
+                    <p>Desde 2018 moldando a autoestima e reforçando a masculinidade moderna de nossos clientes na base da navalha e da excelência.</p>
+                </section>
+                <section>
+                    <h2>Horários de Funcionamento</h2>
+                    <ul>
+                        <li>Segunda a Sexta: 09h às 20h</li>
+                        <li>Sábado: 09h às 18h</li>
+                        <li>Domingo: Fechado</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Contato &amp; Localização</h2>
+                    <ul>
+                        <li><address>Rua Augusta, 1420 - Consolação, São Paulo - SP</address></li>
+                        <li class="whatsapp">WhatsApp: (11) 99876-5432</li>
+                    </ul>
+                </section>
+            </div>
+            <div class="rodape-direitos">
+                <p>© 2026 Estilo Barbearia. Todos os direitos reservados.</p>
+                <!-- Endereços dos perfis ainda não definidos no Figma: adicionar href quando disponíveis. -->
+                <ul aria-label="Redes sociais">
+                    <li class="destaque">Instagram</li>
+                    <li>Facebook</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/site.js" defer></script>
 </body>
 </html>
