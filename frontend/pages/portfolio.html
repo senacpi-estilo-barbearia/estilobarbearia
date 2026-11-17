@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio da Estilo Barbearia: cortes, barbas, degradês e pigmentação realizados em nossa casa.">
+    <title>Portfólio | Estilo Barbearia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Instrument+Sans:wght@400;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+    <header class="site-topo">
+        <div class="site-menu">
+            <a class="site-marca" href="index.html">
+                <img src="../assets/logos/mini-logo.png" alt="" width="40" height="40">
+                ESTILO
+            </a>
+            <button class="site-alternar" type="button" aria-expanded="false" aria-controls="site-navegacao">
+                <span aria-hidden="true"></span><span class="sr-only">Abrir menu</span>
+            </button>
+            <div class="site-navegacao" id="site-navegacao">
+                <nav aria-label="Navegação principal">
+                    <ul class="site-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="escolha-serviço.html">Serviços</a></li>
+                        <li><a href="pontuacao.html">Pontuação</a></li>
+                        <li><a href="portfolio.html" aria-current="page">Portfólio</a></li>
+                    </ul>
+                </nav>
+                <a class="site-cta" href="escolha-serviço.html">Agendar Consulta</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <div class="portfolio-cabecalho">
+            <div class="titulo-secao">
+                <p class="rotulo">[ Galeria ]</p>
+                <h1>Nosso Portfólio</h1>
+                <p>Inspire-se com os cortes, barbas e alinhamentos de alta performance realizados em nossa casa.</p>
+            </div>
+        </div>
+
+        <ul class="filtros-galeria" aria-label="Filtrar trabalhos por categoria">
+            <li><button class="chip" type="button" aria-pressed="true" data-categoria-filtro="todos">Todos</button></li>
+            <li><button class="chip" type="button" aria-pressed="false" data-categoria-filtro="cortes">Cortes</button></li>
+            <li><button class="chip" type="button" aria-pressed="false" data-categoria-filtro="barba">Barba</button></li>
+            <li><button class="chip" type="button" aria-pressed="false" data-categoria-filtro="degrade">Degradê</button></li>
+            <li><button class="chip" type="button" aria-pressed="false" data-categoria-filtro="pigmentacao">Pigmentação</button></li>
+        </ul>
+
+        <section class="galeria" aria-label="Galeria de trabalhos">
+            <!--
+                Cada trabalho deve ser adicionado como:
+                <li data-categoria="cortes degrade"><figure><img src="..." alt="..."><figcaption>...</figcaption></figure></li>
+                O frame "Gallery-Row-1" do Figma ainda não possui imagens.
+            -->
+            <ul class="galeria-grade" role="list"></ul>
+            <div class="galeria-vazia">
+                <strong>Galeria em preparação</strong>
+                <p id="estado-galeria" aria-live="polite">As fotos dos trabalhos da casa serão publicadas em breve.</p>
+                <a href="escolha-serviço.html">Agende seu horário →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-rodape">
+        <div class="site-rodape-interno">
+            <div class="rodape-colunas">
+                <section class="sobre">
+                    <h2>Estilo Barbearia</h2>
+                    <p>Desde 2018 moldando a autoestima e reforçando a masculinidade moderna de nossos clientes na base da navalha e da excelência.</p>
+                </section>
+                <section>
+                    <h2>Horários de Funcionamento</h2>
+                    <ul>
+                        <li>Segunda a Sexta: 09h às 20h</li>
+                        <li>Sábado: 09h às 18h</li>
+                        <li>Domingo: Fechado</li>
+                    </ul>
+                </section>
+                <section>
+                    <h2>Contato &amp; Localização</h2>
+                    <ul>
+                        <li><address>Rua Augusta, 1420 - Consolação, São Paulo - SP</address></li>
+                        <li class="whatsapp">WhatsApp: (11) 99876-5432</li>
+                    </ul>
+                </section>
+            </div>
+            <div class="rodape-direitos">
+                <p>© 2026 Estilo Barbearia. Todos os direitos reservados.</p>
+                <!-- Endereços dos perfis ainda não definidos no Figma: adicionar href quando disponíveis. -->
+                <ul aria-label="Redes sociais">
+                    <li class="destaque">Instagram</li>
+                    <li>Facebook</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/site.js" defer></script>
+</body>
+</html>
