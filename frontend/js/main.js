@@ -4,7 +4,7 @@
 
   const paginas = {
     'minha rotina': 'rotine.html', 'meu perfil': 'meuPerfil.html',
-    'meus agendamentos': 'meusAgendamentos.html', 'meus pedidos': 'meusPedidos.html',
+    'meus agendamentos': 'meusAgendamentos.html',
     'segurança': 'seguranca.html', 'notificações': 'notificacao.html',
     'privacidade e conta': 'privacidadeConta.html'
   };
