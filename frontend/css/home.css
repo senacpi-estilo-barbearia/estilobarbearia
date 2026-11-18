@@ -334,62 +334,6 @@ body.home {
 }
 
 /* =========================
-   PRODUTOS
-========================= */
-
-.produtos {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 56px;
-    padding: 70px 20px;
-    background: #000000;
-}
-
-.produtos-topo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    text-align: center;
-}
-
-.produtos-topo p {
-    max-width: 560px;
-    color: var(--site-suave);
-    font-size: 16px;
-}
-
-.produtos-grade {
-    display: grid;
-    grid-template-columns: repeat(4, 290px);
-    justify-content: center;
-    gap: 20px;
-    list-style: none;
-}
-
-.produto {
-    overflow: hidden;
-    border-radius: 12px;
-    background: #161616;
-}
-
-.produto img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
-
-.produto h3 {
-    padding: 16px;
-    font-family: var(--fonte-titulo);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: normal;
-    text-transform: uppercase;
-}
-
-/* =========================
    PLANOS
 ========================= */
 
@@ -818,9 +762,6 @@ body.home {
 ========================= */
 
 @media (max-width: 1280px) {
-    .produtos-grade {
-        grid-template-columns: repeat(auto-fit, minmax(240px, 290px));
-    }
 
     .equipe-grade {
         grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
@@ -943,26 +884,6 @@ body.home {
         font-size: 24px;
         letter-spacing: 4px;
         line-height: 1.4;
-    }
-
-    .produtos {
-        padding: 56px 16px;
-        gap: 36px;
-    }
-
-    .produtos-grade {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        width: 100%;
-    }
-
-    .produto img {
-        height: 140px;
-    }
-
-    .produto h3 {
-        padding: 12px;
-        font-size: 12px;
     }
 
     .btn-destaque {
