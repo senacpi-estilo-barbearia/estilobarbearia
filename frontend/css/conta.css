@@ -257,6 +257,53 @@ ul[role='list'] {
     border-color: var(--cor-ouro);
 }
 
+/* Telas mais baixas (notebooks): o menu se compacta para caber inteiro, sem rolagem
+   (mesmos valores do menu do cliente em css/navegacao.css). */
+@media (max-height: 820px) {
+    .conta-barra {
+        gap: 20px;
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .conta-nav {
+        gap: 4px;
+    }
+
+    .conta-nav a {
+        height: 38px;
+    }
+
+    .conta-barra-acoes {
+        gap: 10px;
+    }
+}
+
+@media (max-height: 680px) {
+    .conta-barra {
+        gap: 14px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .conta-nav {
+        gap: 2px;
+    }
+
+    .conta-nav a {
+        height: 34px;
+    }
+
+    .barra-botao,
+    .barra-botao--voltar {
+        height: 40px;
+    }
+
+    .conta-barra-acoes {
+        gap: 8px;
+    }
+}
+
 /* Barra superior com o botão de menu (apenas telas menores) */
 .conta-topo {
     display: none;

@@ -432,6 +432,59 @@ a.mc-link:hover {
     display: none;
 }
 
+/* Algumas páginas usam overflow: hidden no contêiner, o que solta o menu (sticky).
+   "clip" continua cortando o excesso lateral sem criar área de rolagem. */
+.mc-layout {
+    overflow: visible !important;
+    overflow-x: clip !important;
+}
+
+/* Telas mais baixas (notebooks): o menu se compacta para caber inteiro, sem rolagem. */
+@media (max-height: 820px) {
+    .mc-barra {
+        gap: 20px;
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .mc-nav {
+        gap: 4px;
+    }
+
+    .mc-link {
+        height: 38px;
+    }
+
+    .mc-acoes {
+        gap: 10px;
+    }
+}
+
+@media (max-height: 680px) {
+    .mc-barra {
+        gap: 14px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .mc-nav {
+        gap: 2px;
+    }
+
+    .mc-link {
+        height: 34px;
+    }
+
+    .mc-botao,
+    .mc-botao--ouro {
+        height: 40px;
+    }
+
+    .mc-acoes {
+        gap: 8px;
+    }
+}
+
 body.mc-sem-rolagem {
     overflow: hidden;
 }
