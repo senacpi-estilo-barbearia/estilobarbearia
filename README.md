@@ -136,7 +136,6 @@ Esta seção reúne as diretrizes funcionais iniciais que deverão orientar o de
 - O sistema deverá evitar conflitos de horários para um mesmo profissional.
 - Os agendamentos deverão possuir informações de data, horário e situação.
 
-> **Importante:** estas são diretrizes iniciais. Regras específicas, como duração dos serviços, cancelamentos, antecedência mínima e estados dos agendamentos, ainda deverão ser definidas pela equipe antes da implementação.
 
 ## 🎨 Identidade visual
 
@@ -211,7 +210,6 @@ As versões exatas deverão ser registradas após a configuração dos respectiv
 
 - OpenCode
 
-> O projeto não utiliza React ou Vite na stack atualmente definida. A proposta é trabalhar com HTML, CSS, JavaScript e PHP.
 
 ## 🏗️ Arquitetura da aplicação
 
@@ -223,25 +221,21 @@ Responsável pela interface visual e interação com os usuários.
 
 Tecnologias:
 
-- HTML: estrutura das páginas.
-- CSS: estilização e responsividade.
+- HTML5: estrutura das páginas.
+- CSS3: estilização e responsividade.
 - JavaScript: interatividade e validações no navegador.
 
 ### Back-end
 
 Responsável pelo processamento das solicitações, aplicação das regras de negócio e comunicação com o banco de dados.
 
-Tecnologia:
-
-- PHP.
+Tecnologia: - PHP.
 
 ### Banco de dados
 
 Responsável pelo armazenamento e gerenciamento das informações da aplicação.
 
-Tecnologia:
-
-- MySQL.
+Tecnologia: - MySQL.
 
 ### Fluxo geral de funcionamento
 
@@ -251,8 +245,7 @@ Tecnologia:
 4. O PHP processa as informações e realiza as operações necessárias.
 5. O banco de dados armazena ou retorna as informações solicitadas.
 6. O Back-end devolve a resposta para apresentação ao usuário.
-
-> A arquitetura detalhada, incluindo organização MVC, estrutura de rotas e padrões de comunicação entre as camadas, deverá ser definida antes da implementação do Back-end.
+   
 
 ## 🗂️ Organização do projeto
 
@@ -327,16 +320,6 @@ A modelagem deverá considerar as principais entidades necessárias para o funci
 - **MySQL Workbench:** modelagem e administração do banco.
 - **XAMPP:** ambiente local para execução dos serviços necessários ao desenvolvimento.
 
-### Pendências da modelagem
-
-- [ ] Definir o modelo conceitual (MER).
-- [ ] Definir o modelo lógico.
-- [ ] Desenvolver o modelo físico (DER).
-- [ ] Definir os atributos das entidades.
-- [ ] Estabelecer as chaves primárias e estrangeiras.
-- [ ] Definir os relacionamentos e suas cardinalidades.
-- [ ] Criar o script SQL de criação do banco.
-- [ ] Implementar e testar a conexão PHP com o banco de dados.
 
 > A estrutura definitiva do banco deverá ser documentada após a validação da modelagem pela equipe.
 
@@ -404,7 +387,7 @@ Os agentes de programação deverão:
 6. Não presumir que funcionalidades planejadas já estão implementadas.
 7. Priorizar código organizado, reutilizável e de fácil manutenção.
 8. Informar quais arquivos foram modificados e explicar as alterações realizadas.
-9. Não criar tabelas, campos ou relacionamentos no banco sem consultar a modelagem aprovada.
+9. Não mexer no banco de dados.
 10. Não expor credenciais, senhas ou informações sensíveis.
 
 > As instruções específicas de cada agente serão documentadas posteriormente em arquivos próprios, utilizando o README como referência geral do projeto.
@@ -440,30 +423,22 @@ Para o desenvolvimento atual do Front-end:
 - Visual Studio Code ou outro editor de código.
 - Navegador atualizado.
 
-Para as próximas etapas:
+Para o backend:
 
 - PHP.
 - XAMPP ou ambiente equivalente.
-- MySQL ou MariaDB, conforme a configuração escolhida.
-- MySQL Workbench, caso utilizado pela equipe.
+- MySQL , para a criação e consulta ao banco de dados.
+- MySQL Workbench, interface para gerenciar o banco e criar as regras de negócio.
 
 ### 2. Clonar o repositório
 
-```bash
+Inicie o Visual Studio Code, abra um novo terminal bash
 git clone https://github.com/senacpi-estilo-barbearia/estilo-barbearia.git
-```
-
 Acesse a pasta:
-
-```bash
-cd estilo-barbearia
-```
+cd estilobarbearia. 
 
 ### 3. Abrir o projeto no Visual Studio Code
-
-```bash
 code .
-```
 
 ### 4. Execução do sistema
 
@@ -494,23 +469,20 @@ Para manter o desenvolvimento organizado, a equipe deverá seguir o fluxo de tra
 
 ### Exemplos de branches
 
-```text
 feature/pagina-servicos
 feature/agendamento
 feature/cadastro-clientes
 fix/ajuste-navegacao
 docs/atualiza-readme
-```
+
 
 ### Exemplos de mensagens de commit
 
-```bash
+bash
 git commit -m "docs: atualiza documentação do projeto"
 git commit -m "feat: adiciona seção de serviços"
 git commit -m "feat: implementa cadastro de clientes"
 git commit -m "fix: corrige navegação entre páginas"
-```
-
 Evite trabalhar diretamente na branch `main` quando a equipe estiver utilizando o fluxo de Issues e Pull Requests.
 
 ## 🚧 Próximos passos
