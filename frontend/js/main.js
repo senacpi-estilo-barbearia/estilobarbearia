@@ -20,9 +20,10 @@
     }
   });
 
+  // "Voltar ao início" da área logada leva ao início do cliente logado.
   document.querySelectorAll('.home-button, .back-button, .footer-button:not(.logout)').forEach((el) => {
-    if (el.tagName === 'A') el.href = 'rotine.html';
-    else el.addEventListener('click', () => { window.location.href = 'rotine.html'; });
+    if (el.tagName === 'A') el.href = 'inicio-logado.html';
+    else el.addEventListener('click', () => { window.location.href = 'inicio-logado.html'; });
   });
 
   // Leva à tela de confirmação de saída (simulação: não há sessão real a encerrar).
@@ -41,11 +42,11 @@
     botao.addEventListener('click', () => { window.location.href = 'escolha-serviço.html'; });
   });
 
-  // Login e cadastro simulados: sem autenticação real, apenas abre a área da conta.
+  // Login e cadastro simulados: sem autenticação real, apenas abre o início do cliente logado.
   document.querySelectorAll('form.login-form, form.register-form').forEach((formulario) => {
     formulario.addEventListener('submit', (event) => {
       event.preventDefault();
-      if (formulario.reportValidity()) window.location.href = 'rotine.html';
+      if (formulario.reportValidity()) window.location.href = 'inicio-logado.html';
     });
   });
 
@@ -61,6 +62,7 @@
   botoes('.details-button, .card-button, .details-link', 'Os detalhes serão exibidos quando houver dados conectados à conta.');
   botoes('.reschedule-button, .cancel-button', 'Esta ação estará disponível quando o agendamento estiver conectado ao sistema.');
   botoes('.shop-button', 'A loja ainda não está conectada.');
+  botoes('.resgatar-button', 'O resgate de recompensas estará disponível quando a pontuação estiver conectada ao sistema.');
 
   const busca = document.querySelector('.search-button');
   if (busca) busca.addEventListener('click', () => {
