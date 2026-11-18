@@ -72,23 +72,49 @@
     /* ---------- Diálogos ---------- */
     let origemFoco = null;
 
+    // Fade do fundo e entrada com escala (biblioteca Motion), quando disponível.
+    const motion = () => (window.Motion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? window.Motion : null);
+    const quandoTerminar = (controle, callback) => (controle.finished || controle).then(callback, callback);
+
     const abrirDialogo = (fundo) => {
         if (!fundo || !fundo.hidden) return;
         origemFoco = document.activeElement;
+        delete fundo.dataset.fechando;
         fundo.hidden = false;
         document.body.classList.add('sem-rolagem');
+        const M = motion();
+        const janela = fundo.querySelector('.dialogo');
+        if (M) {
+            M.animate(fundo, { opacity: [0, 1] }, { duration: 0.25, ease: 'easeOut' });
+            if (janela) M.animate(janela, { opacity: [0, 1], scale: [0.96, 1], y: [8, 0] }, { duration: 0.32, ease: [0.22, 1, 0.36, 1] });
+        }
         const alvo = fundo.querySelector('[data-foco-inicial]') || fundo.querySelector(focaveis);
         if (alvo) alvo.focus();
     };
 
     const fecharDialogo = (fundo) => {
-        if (!fundo || fundo.hidden) return;
-        fundo.hidden = true;
-        document.body.classList.remove('sem-rolagem');
-        if (window.location.hash === `#${fundo.id}`) {
-            history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-        if (origemFoco && typeof origemFoco.focus === 'function') origemFoco.focus();
+        if (!fundo || fundo.hidden || fundo.dataset.fechando) return;
+        const concluir = () => {
+            delete fundo.dataset.fechando;
+            fundo.hidden = true;
+            ['opacity', 'transform'].forEach((p) => {
+                fundo.style.removeProperty(p);
+                const janela = fundo.querySelector('.dialogo');
+                if (janela) janela.style.removeProperty(p);
+            });
+            document.body.classList.remove('sem-rolagem');
+            if (window.location.hash === `#${fundo.id}`) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            if (origemFoco && typeof origemFoco.focus === 'function') origemFoco.focus();
+        };
+        const M = motion();
+        if (!M) { concluir(); return; }
+        fundo.dataset.fechando = 'true';
+        const janela = fundo.querySelector('.dialogo');
+        if (janela) M.animate(janela, { opacity: 0, scale: 0.97, y: 6 }, { duration: 0.18, ease: 'easeIn' });
+        quandoTerminar(M.animate(fundo, { opacity: 0 }, { duration: 0.22, ease: 'easeIn' }), concluir);
     };
 
     document.querySelectorAll('[data-abrir-dialogo]').forEach((gatilho) => {
