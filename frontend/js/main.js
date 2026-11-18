@@ -58,7 +58,7 @@
   botoes('.save-button, .btn-primary', 'Preferências registradas nesta demonstração.');
   botoes('.secondary-button', 'A solicitação de dados estará disponível quando o serviço de conta for implementado.');
   botoes('.danger-zone button', 'A exclusão de conta requer confirmação e integração com o serviço de conta.');
-  botoes('.details-button, .card-button', 'Os detalhes serão exibidos quando houver dados conectados à conta.');
+  botoes('.details-button, .card-button, .details-link', 'Os detalhes serão exibidos quando houver dados conectados à conta.');
   botoes('.reschedule-button, .cancel-button', 'Esta ação estará disponível quando o agendamento estiver conectado ao sistema.');
   botoes('.shop-button', 'A loja ainda não está conectada.');
 

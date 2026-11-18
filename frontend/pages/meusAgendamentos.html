@@ -4,43 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meus Agendamentos | Estilo Barbearia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/meusAgendamentos.css">
-  <link href="https://fonts.googleapis.com/css2?family=Kadwa:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <div class="dashboard">
 
   <aside class="sidebar">
+
     <div class="brand">
       <div class="brand-icon">✂</div>
       <div>ESTILO<br>BARBEARIA</div>
     </div>
 
-    <nav class="menu">
-      <a>◷ <span>Minha rotina</span></a>
-      <a>♙ <span>Meu perfil</span></a>
-      <a class="active">▣ <span>Meus agendamentos</span></a>
-      <a>⌖ <span>Endereços</span></a>
-      <a>▱ <span>Meu plano</span></a>
-      <a>♧ <span>Pontuação</span></a>
-      <a>▣ <span>Segurança</span></a>
-      <a>♧ <span>Notificações</span></a>
-      <a>⚙ <span>Privacidade e conta</span></a>
+    <nav class="navigation" aria-label="Navegação da conta">
+      <a href="rotine.html">◷ <span>Minha rotina</span></a>
+      <a href="meuPerfil.html">♙ <span>Meu perfil</span></a>
+      <a href="meusAgendamentos.html" class="active" aria-current="page">▣ <span>Meus agendamentos</span></a>
+      <a href="#">⌖ <span>Endereços</span></a>
+      <a href="meu-plano.html">▱ <span>Meu plano</span></a>
+      <a href="pontuacao.html">♧ <span>Pontuação</span></a>
+      <a href="seguranca.html">▣ <span>Segurança</span></a>
+      <a href="notificacao.html">♧ <span>Notificações</span></a>
+      <a href="privacidadeConta.html">⚙ <span>Privacidade e conta</span></a>
     </nav>
 
-    <div class="sidebar-footer">
-      <button class="home-button">⌂ <span>Voltar ao início</span></button>
-      <button class="logout-button">⇥ <span>Sair da conta</span></button>
+    <div class="sidebar-bottom">
+      <a href="rotine.html" class="home-button">⌂ <span>Voltar ao início</span></a>
+      <a href="sair-da-conta.html" class="logout-button">⇥ <span>Sair da conta</span></a>
     </div>
+
   </aside>
 
-  <main class="content">
+  <main class="main-content">
 
     <header class="topbar">
       <span class="breadcrumb">[ SUA CONTA ]</span>
       <div class="user">
-        <div class="avatar">R</div>
+        <div class="avatar-small" aria-hidden="true">R</div>
         <span>Rafael</span>
       </div>
     </header>
@@ -50,64 +56,76 @@
       <p>Seu próximo encontro com o estilo e os atendimentos que já fizeram parte da sua rotina.</p>
     </section>
 
-    <div class="main-grid">
-
-      <section class="next-appointment">
-        <div class="appointment-header">
-          <span>1 próximo agendamento · 3 no histórico</span>
-          <button class="new-appointment">Novo agendamento</button>
-        </div>
-
-        <div class="appointment-card">
-          <div class="date">
-            <span class="month">AGO</span>
-            <span class="day">28</span>
-            <span class="weekday">SEXTA-FEIRA</span>
-          </div>
-          <div class="details">
-            <span class="title">PRÓXIMO AGENDAMENTO</span>
-            <h2>Sex, 28 Ago · 14:30</h2>
-            <p>Corte + Barba · Lucas “Razor”</p>
-          </div>
-          <img src="https://placehold.co/120x132" alt="Barber Image">
-        </div>
-
-        <div class="actions">
-          <button class="details-button">Ver detalhes</button>
-          <button class="reschedule-button">Reagendar</button>
-          <button class="cancel-button">Cancelar</button>
-        </div>
-      </section>
-
-      <section class="history">
-        <h2>Histórico de atendimentos</h2>
-        <div class="history-header">
-          <span>DATA</span>
-          <span>SERVIÇO</span>
-          <span>PROFISSIONAL</span>
-          <span>CONSULTA</span>
-        </div>
-        <div class="history-item">
-          <span>30 JUL</span>
-          <span>Degradê baixo</span>
-          <span>Felipe</span>
-          <a href="#">Ver detalhes →</a>
-        </div>
-        <div class="history-item">
-          <span>02 JUL</span>
-          <span>Corte + Barba</span>
-          <span>Lucas</span>
-          <a href="#">Ver detalhes →</a>
-        </div>
-        <div class="history-item">
-          <span>08 JUN</span>
-          <span>Corte simples</span>
-          <span>Rodrigo</span>
-          <a href="#">Ver detalhes →</a>
-        </div>
-      </section>
-
+    <div class="summary">
+      <p>1 próximo agendamento · 3 no histórico</p>
+      <a class="btn-outline" href="escolha-serviço.html">Novo agendamento</a>
     </div>
+
+    <section class="panel next-appointment" aria-labelledby="proximo-titulo">
+      <div class="appointment-card">
+        <div class="date-box" aria-hidden="true">
+          <span class="month">AGO</span>
+          <span class="day">28</span>
+          <span class="weekday">SEXTA-FEIRA</span>
+        </div>
+
+        <div class="appointment-details">
+          <span class="label">PRÓXIMO AGENDAMENTO</span>
+          <h2 id="proximo-titulo">Sex, 28 Ago · 14:30</h2>
+          <p>Corte + Barba · Lucas “Razor”</p>
+        </div>
+
+        <img class="barber-photo" src="../assets/images/profissionais/lucas-rotina.jpg" alt="Lucas “Razor”, profissional do atendimento" width="106" height="116">
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="appointment-actions">
+        <button class="btn-gold details-button" type="button">Ver detalhes</button>
+        <button class="btn-secondary reschedule-button" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Reagendar
+        </button>
+        <button class="btn-secondary cancel-button" type="button">Cancelar</button>
+      </div>
+    </section>
+
+    <section class="panel history" aria-labelledby="historico-titulo">
+      <h2 id="historico-titulo">Histórico de atendimentos</h2>
+
+      <div class="table-scroll">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th scope="col">DATA</th>
+              <th scope="col">SERVIÇO</th>
+              <th scope="col">PROFISSIONAL</th>
+              <th scope="col">CONSULTA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="date">30 JUL</td>
+              <td>Degradê baixo</td>
+              <td class="muted">Felipe</td>
+              <td><a href="#" class="details-link">Ver detalhes →<span class="sr-only"> do atendimento de 30 de julho</span></a></td>
+            </tr>
+            <tr>
+              <td class="date">02 JUL</td>
+              <td>Corte + Barba</td>
+              <td class="muted">Lucas</td>
+              <td><a href="#" class="details-link">Ver detalhes →<span class="sr-only"> do atendimento de 2 de julho</span></a></td>
+            </tr>
+            <tr>
+              <td class="date">08 JUN</td>
+              <td>Corte simples</td>
+              <td class="muted">Rodrigo</td>
+              <td><a href="#" class="details-link">Ver detalhes →<span class="sr-only"> do atendimento de 8 de junho</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
   </main>
 </div>
