@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+    <script src="../js/navegacao.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meus Agendamentos | Estilo Barbearia</title>
 
@@ -9,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/meusAgendamentos.css">
+    <link rel="stylesheet" href="../css/navegacao.css">
     <link rel="stylesheet" href="../css/animacoes.css">
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
     <script src="../js/animacoes.js"></script>
@@ -18,31 +20,7 @@
 
 <div class="dashboard">
 
-  <aside class="sidebar">
-
-    <div class="brand">
-      <div class="brand-icon">✂</div>
-      <div>ESTILO<br>BARBEARIA</div>
-    </div>
-
-    <nav class="navigation" aria-label="Navegação da conta">
-      <a href="rotine.html">◷ <span>Minha rotina</span></a>
-      <a href="meuPerfil.html">♙ <span>Meu perfil</span></a>
-      <a href="meusAgendamentos.html" class="active" aria-current="page">▣ <span>Meus agendamentos</span></a>
-      <a href="#">⌖ <span>Endereços</span></a>
-      <a href="meu-plano.html">▱ <span>Meu plano</span></a>
-      <a href="pontuacao.html">♧ <span>Pontuação</span></a>
-      <a href="seguranca.html">▣ <span>Segurança</span></a>
-      <a href="notificacao.html">♧ <span>Notificações</span></a>
-      <a href="privacidadeConta.html">⚙ <span>Privacidade e conta</span></a>
-    </nav>
-
-    <div class="sidebar-bottom">
-      <a href="inicio-logado.html" class="home-button">⌂ <span>Voltar ao início</span></a>
-      <a href="sair-da-conta.html" class="logout-button">⇥ <span>Sair da conta</span></a>
-    </div>
-
-  </aside>
+  <script>EstiloNavegacao.menuConta('agendamentos')</script>
 
   <main class="main-content">
 

@@ -78,7 +78,7 @@
     // Áreas fixas ou de navegação que não animam.
     const IGNORAR = [
         'script', 'style', 'template', 'body > header', 'body > nav', 'body > footer', 'aside',
-        '.site-topo', '.conta-topo', '.conta-barra', '.conta-fundo', '.whatsapp-flutuante',
+        '.site-topo', '.conta-topo', '.conta-barra', '.conta-fundo', '.mc-topo', '.mc-barra', '.mc-fundo', '.whatsapp-flutuante',
         '.dialogo-fundo', '.aviso-flutuante', '[hidden]'
     ].join(',');
 

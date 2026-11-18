@@ -1,30 +1,10 @@
 /**
- * Site público — menu responsivo e filtros da galeria do portfólio.
+ * Site público — filtros da galeria do portfólio.
  */
 (() => {
     'use strict';
 
-    /* ---------- Menu superior (celular) ---------- */
-    const topo = document.querySelector('.site-topo');
-    const alternar = document.querySelector('.site-alternar');
-    if (topo && alternar) {
-        const definir = (aberto) => {
-            topo.classList.toggle('aberto', aberto);
-            alternar.setAttribute('aria-expanded', String(aberto));
-            alternar.querySelector('.sr-only').textContent = aberto ? 'Fechar menu' : 'Abrir menu';
-        };
-        alternar.addEventListener('click', () => definir(!topo.classList.contains('aberto')));
-        document.addEventListener('keydown', (evento) => {
-            if (evento.key === 'Escape' && topo.classList.contains('aberto')) {
-                definir(false);
-                alternar.focus();
-            }
-        });
-        document.addEventListener('click', (evento) => {
-            if (topo.classList.contains('aberto') && !topo.contains(evento.target)) definir(false);
-        });
-        topo.querySelectorAll('.site-navegacao a').forEach((link) => link.addEventListener('click', () => definir(false)));
-    }
+    // O menu superior (inclusive no celular) fica em js/navegacao.js.
 
     /* ---------- Filtros da galeria ---------- */
     const filtros = [...document.querySelectorAll('[data-categoria-filtro]')];

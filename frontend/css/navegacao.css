@@ -1,0 +1,691 @@
+/*
+ * Navbars compartilhadas — montadas por js/navegacao.js a partir de um modelo único.
+ *
+ * 1. Navbar pública (.site-topo--visitante): Figma › wireframe › "Estilo-Barbearia" › Home.
+ * 2. Navbar da área do cliente (.site-topo--logado): Figma › "estilo-barbearia-logado-usuario-comum".
+ * 3. Menu lateral da conta do cliente (.mc-*): mesmo padrão do menu de visitante (css/conta.css)
+ *    e do frame "Meus agendamentos", com gaveta em telas menores.
+ *
+ * As regras são independentes do CSS de cada página (tokens e reset próprios), para que a
+ * navbar seja idêntica em todas as páginas do mesmo contexto.
+ */
+
+.site-topo,
+.mc-topo,
+.mc-barra {
+    --site-ouro: #e9c664;
+    --site-texto: #ffffff;
+    --site-suave: #999999;
+    --fonte-titulo: 'Kadwa', Georgia, serif;
+    --fonte-texto: 'Instrument Sans', system-ui, sans-serif;
+    --fonte-menu: 'Inter', system-ui, sans-serif;
+    box-sizing: border-box;
+    color: var(--site-texto);
+    font-family: var(--fonte-texto);
+    line-height: 1.5;
+}
+
+.site-topo :where(*, *::before, *::after),
+.mc-topo :where(*, *::before, *::after),
+.mc-barra :where(*, *::before, *::after) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:is(.site-topo, .mc-topo, .mc-barra) a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:is(.site-topo, .mc-topo, .mc-barra) button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+:is(.site-topo, .mc-topo, .mc-barra) img {
+    display: block;
+    max-width: 100%;
+}
+
+:is(.site-topo, .mc-topo, .mc-barra) ul {
+    list-style: none;
+}
+
+:is(.site-topo, .mc-topo, .mc-barra) .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+:is(.site-topo, .mc-topo, .mc-barra) :focus-visible {
+    outline: 2px solid var(--site-ouro);
+    outline-offset: 3px;
+}
+
+/* =========================
+   1. NAVBAR SUPERIOR — BASE (pública)
+========================= */
+
+.site-topo {
+    position: sticky;
+    top: 24px;
+    z-index: 50;
+    width: min(1408px, calc(100% - 80px));
+    margin: 24px auto 0;
+}
+
+.site-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 72px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.site-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.site-marca img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+}
+
+.site-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    font-family: var(--fonte-menu);
+    font-size: 14px;
+}
+
+.site-links a {
+    color: var(--site-suave);
+    transition: color 0.2s;
+}
+
+.site-links a:hover {
+    color: var(--site-texto);
+}
+
+.site-links a[aria-current='page'] {
+    color: var(--site-ouro);
+    font-weight: 700;
+}
+
+.site-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    padding: 0 20px;
+    border: 1px solid var(--site-ouro);
+    border-radius: 10px;
+    font-family: var(--fonte-menu);
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.site-cta:hover {
+    background: rgba(233, 198, 100, 0.13);
+}
+
+.site-alternar {
+    display: none;
+}
+
+/* No desktop o agrupador não interfere no layout: links ao centro e ação à direita. */
+.site-navegacao {
+    display: contents;
+}
+
+/* Home: menu flutuante sobre o hero (somente na navbar pública). */
+.home .site-topo--visitante {
+    position: fixed;
+    top: 24px;
+    left: 0;
+    right: 0;
+    width: min(1408px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.home .site-topo--visitante .site-menu {
+    padding: 14px 72px;
+    background: rgba(25, 25, 25, 0.5);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.home .site-topo--visitante .site-links {
+    gap: 50px;
+    align-items: center;
+}
+
+.home .site-topo--visitante .site-links a[aria-current='page'] {
+    color: var(--site-texto);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.home .site-topo--visitante .site-marca {
+    display: none;
+}
+
+/* =========================
+   2. NAVBAR SUPERIOR — ÁREA DO CLIENTE
+========================= */
+
+.site-topo--logado {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0a0a0a;
+}
+
+.site-topo--logado .site-menu {
+    padding: 20px 80px;
+    border-radius: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.site-topo--logado .site-marca {
+    font-size: 22px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.marca-icone {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--site-ouro);
+}
+
+.marca-icone img {
+    width: 24px;
+    height: 24px;
+}
+
+.site-topo--logado .site-links {
+    gap: 32px;
+    font-family: var(--fonte-texto);
+    font-size: 15px;
+}
+
+.site-topo--logado .site-links a[aria-current='page'] {
+    color: var(--site-texto);
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pontos-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--site-ouro);
+    color: #0a0a0a;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.usuario-dados {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.usuario-dados strong {
+    font-size: 14px;
+}
+
+.usuario-dados span {
+    color: var(--site-ouro);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.usuario-foto img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+/* =========================
+   3. MENU LATERAL DA CONTA DO CLIENTE
+========================= */
+
+.mc-icone {
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--tamanho, 18px);
+    height: var(--tamanho, 18px);
+    background-color: currentColor;
+    -webkit-mask: var(--icone) center / contain no-repeat;
+    mask: var(--icone) center / contain no-repeat;
+}
+
+.mc-i-tesoura { --icone: url('../assets/icons/conta/tesoura.svg'); --tamanho: 20px; }
+.mc-i-rotina { --icone: url('../assets/icons/conta/rotina.svg'); }
+.mc-i-perfil { --icone: url('../assets/icons/conta/perfil.svg'); }
+.mc-i-agendamentos { --icone: url('../assets/icons/conta/agendamentos.svg'); }
+.mc-i-enderecos { --icone: url('../assets/icons/conta/enderecos.svg'); }
+.mc-i-planos { --icone: url('../assets/icons/conta/planos.svg'); }
+.mc-i-beneficios { --icone: url('../assets/icons/conta/beneficios.svg'); }
+.mc-i-seguranca { --icone: url('../assets/icons/conta/seguranca.svg'); }
+.mc-i-notificacoes { --icone: url('../assets/icons/conta/notificacoes.svg'); }
+.mc-i-privacidade { --icone: url('../assets/icons/conta/privacidade.svg'); }
+.mc-i-voltar { --icone: url('../assets/icons/conta/voltar.svg'); --tamanho: 20px; }
+.mc-i-sair { --icone: url('../assets/icons/conta/sair-dourado.svg'); }
+
+.mc-barra {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 280px;
+    flex-shrink: 0;
+    height: 100vh;
+    padding: 40px 24px;
+    overflow-y: auto;
+    background: #151515;
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.mc-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mc-emblema {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(233, 198, 100, 0.13);
+    color: var(--site-ouro);
+}
+
+.mc-marca-nome {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.mc-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mc-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 10px;
+    color: var(--site-suave);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+a.mc-link:hover {
+    background: #1d1d1d;
+    color: var(--site-texto);
+}
+
+.mc-link[aria-current='page'] {
+    background: rgba(233, 198, 100, 0.13);
+    color: var(--site-ouro);
+    font-weight: 700;
+}
+
+.mc-link--indisponivel {
+    cursor: default;
+}
+
+.mc-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.mc-botao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    background: #1d1d1d;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.mc-botao:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.mc-botao--ouro {
+    height: 46px;
+    border-radius: 10px;
+    background: rgba(233, 198, 100, 0.13);
+    border-color: var(--site-ouro);
+    color: var(--site-ouro);
+}
+
+.mc-botao--ouro:hover {
+    background: rgba(233, 198, 100, 0.2);
+    border-color: var(--site-ouro);
+}
+
+.mc-topo,
+.mc-fundo {
+    display: none;
+}
+
+body.mc-sem-rolagem {
+    overflow: hidden;
+}
+
+/* =========================
+   RESPONSIVIDADE — mesmos itens, só muda a apresentação
+========================= */
+
+@media (max-width: 1200px) {
+    .site-topo--logado .site-menu {
+        padding: 16px 32px;
+    }
+
+    .site-topo--logado .site-links {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .site-topo--visitante .site-menu {
+        padding: 12px 24px;
+    }
+
+    .site-topo--visitante .site-links {
+        gap: 24px;
+    }
+
+    .home .site-topo--visitante .site-menu {
+        padding: 12px 24px;
+    }
+
+    .home .site-topo--visitante .site-links {
+        gap: 28px;
+    }
+
+    /* Menu lateral da conta vira gaveta, como na área de visitante. */
+    .mc-layout {
+        display: block !important;
+    }
+
+    .mc-topo {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 64px;
+        padding: 0 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        background: #151515;
+    }
+
+    .mc-botao-menu {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.09) !important;
+        border-radius: 10px;
+        background: #1d1d1d !important;
+    }
+
+    .mc-botao-menu span:not(.sr-only),
+    .mc-botao-menu span:not(.sr-only)::before,
+    .mc-botao-menu span:not(.sr-only)::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        content: '';
+    }
+
+    .mc-botao-menu span:not(.sr-only) {
+        position: relative;
+    }
+
+    .mc-botao-menu span:not(.sr-only)::before {
+        position: absolute;
+        top: -6px;
+    }
+
+    .mc-botao-menu span:not(.sr-only)::after {
+        position: absolute;
+        top: 6px;
+    }
+
+    .mc-barra {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 60;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.25s ease, visibility 0.25s;
+    }
+
+    .mc-layout.mc-aberto .mc-barra {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .mc-layout.mc-aberto .mc-fundo {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: block;
+        background: rgba(0, 0, 0, 0.6);
+    }
+}
+
+@media (max-width: 1024px) {
+    .site-topo--logado .site-marca {
+        font-size: 18px;
+    }
+
+    .pontos-selo {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
+    .site-topo {
+        top: 12px;
+        width: calc(100% - 32px);
+        margin-top: 12px;
+    }
+
+    .home .site-topo--visitante {
+        top: 12px;
+    }
+
+    .home .site-topo--visitante .site-marca {
+        display: flex;
+    }
+
+    .site-alternar {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        border-radius: 10px;
+    }
+
+    .site-alternar span:not(.sr-only),
+    .site-alternar span:not(.sr-only)::before,
+    .site-alternar span:not(.sr-only)::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        content: '';
+    }
+
+    .site-alternar span:not(.sr-only) {
+        position: relative;
+    }
+
+    .site-alternar span:not(.sr-only)::before {
+        position: absolute;
+        top: -6px;
+    }
+
+    .site-alternar span:not(.sr-only)::after {
+        position: absolute;
+        top: 6px;
+    }
+
+    .site-navegacao {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        background: rgba(18, 18, 18, 0.97);
+    }
+
+    .site-topo.aberto .site-navegacao {
+        display: flex;
+    }
+
+    .site-links {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 16px;
+    }
+
+    .site-links a {
+        display: block;
+        padding: 10px 4px;
+    }
+
+    .site-cta {
+        width: 100%;
+    }
+
+    .site-topo--logado {
+        top: 0;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .site-topo--logado .site-menu {
+        padding: 12px 16px;
+    }
+
+    .site-topo--logado .site-navegacao {
+        left: 16px;
+        right: 16px;
+    }
+
+    .site-topo--logado .site-links {
+        gap: 4px;
+        font-size: 16px;
+    }
+
+    .usuario {
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .pontos-selo {
+        display: inline-flex;
+        order: 3;
+        margin-left: auto;
+    }
+
+    .usuario-dados {
+        align-items: flex-start;
+        order: 2;
+    }
+
+    .usuario-foto {
+        order: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .mc-topo {
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-topo--logado .site-marca {
+        font-size: 15px;
+    }
+}

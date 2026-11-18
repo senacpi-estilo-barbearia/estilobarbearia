@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <script src="../js/navegacao.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Início do cliente logado: pontos de fidelidade, recompensas e cortes do mês na Estilo Barbearia.">
     <title>Início | Estilo Barbearia</title>
@@ -11,52 +12,20 @@
     <link rel="stylesheet" href="../css/site.css">
     <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/inicio-logado.css">
+    <link rel="stylesheet" href="../css/navegacao.css">
     <link rel="stylesheet" href="../css/animacoes.css">
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
     <script src="../js/animacoes.js"></script>
 </head>
 <!-- Referência: Figma › wireframe › "estilo-barbearia-logado-usuario-comum" (335:7346) -->
 <body class="inicio-logado">
-    <header class="site-topo site-topo--logado">
-        <div class="site-menu">
-            <a class="site-marca" href="inicio-logado.html" aria-label="Estilo Barbearia — início">
-                <span class="marca-icone"><img src="../assets/icons/logado/logo-circulo-x.svg" alt="" width="24" height="24"></span>
-                ESTILO BARBEARIA
-            </a>
-            <button class="site-alternar" type="button" aria-expanded="false" aria-controls="site-navegacao">
-                <span aria-hidden="true"></span><span class="sr-only">Abrir menu</span>
-            </button>
-            <div class="site-navegacao" id="site-navegacao">
-                <nav aria-label="Navegação principal">
-                    <ul class="site-links">
-                        <li><a href="inicio-logado.html" aria-current="page">Início</a></li>
-                        <li><a href="escolha-serviço.html">Serviços</a></li>
-                        <li><a href="pontuacao.html">Pontuação</a></li>
-                        <li><a href="portfolio.html">Portfólio</a></li>
-                    </ul>
-                </nav>
-                <div class="usuario">
-                    <span class="pontos-selo">
-                        <img src="../assets/icons/logado/estrela-topo.svg" alt="" width="14" height="14">
-                        1.250 PTS
-                    </span>
-                    <a class="usuario-dados" href="rotine.html" aria-label="Minha conta: Carlos Silva, Membro Gold">
-                        <strong>Carlos Silva</strong>
-                        <span>MEMBRO GOLD</span>
-                    </a>
-                    <a class="usuario-foto" href="rotine.html" aria-hidden="true" tabindex="-1">
-                        <img src="../assets/images/logado/avatar-cliente.png" alt="" width="40" height="40">
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
+    <script>EstiloNavegacao.topo()</script>
 
     <main id="conteudo">
         <section class="resumo" aria-labelledby="titulo-ola">
             <div class="conteiner-logado">
                 <div class="boas-vindas">
-                    <h1 id="titulo-ola">Olá, Carlos!</h1>
+                    <h1 id="titulo-ola">Olá, Rafael!</h1>
                     <p>Membro Gold desde Março 2025 • Você está no caminho certo para sua próxima recompensa</p>
                 </div>
 
@@ -110,7 +79,7 @@
             </ul>
         </section>
 
-        <section class="recompensas" aria-labelledby="titulo-recompensas">
+        <section class="recompensas" id="recompensas" aria-labelledby="titulo-recompensas">
             <div class="titulo-secao">
                 <p class="rotulo">Seus Prêmios</p>
                 <h2 id="titulo-recompensas">Resgate suas recompensas</h2>

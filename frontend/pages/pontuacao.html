@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+    <script src="../js/navegacao.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pontuação - Estilo Barbearia</title>
   
@@ -634,6 +635,7 @@
       }
     }
   </style>
+    <link rel="stylesheet" href="../css/navegacao.css">
     <link rel="stylesheet" href="../css/animacoes.css">
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
     <script src="../js/animacoes.js"></script>
@@ -641,36 +643,7 @@
 <body>
 
   <!-- Cabeçalho -->
-  <header class="header">
-    <div class="brand-logo">
-      <div class="brand-icon"></div>
-      <div class="brand-name">ESTILO BARBEARIA</div>
-    </div>
-    
-    <ul class="nav-menu">
-      <li class="nav-item"><a href="#" class="nav-link">Início</a></li>
-      <li class="nav-item"><a href="#" class="nav-link">Serviços</a></li>
-      <li class="nav-item"><a href="#" class="nav-link">Loja</a></li>
-      <li class="nav-item">
-        <a href="#" class="nav-link active">Pontuação</a>
-        <div class="nav-underline"></div>
-      </li>
-      <li class="nav-item"><a href="#" class="nav-link">Resgatar</a></li>
-      <li class="nav-item"><a href="#" class="nav-link">Portfólio</a></li>
-      <li class="nav-item"><a href="#" class="nav-link">Meu Plano</a></li>
-    </ul>
-
-    <div class="user-area">
-      <div class="points-badge">
-        <span>1.250 PTS</span>
-      </div>
-      <div class="user-info">
-        <div class="user-name">Carlos Silva</div>
-        <div class="user-role">MEMBRO GOLD</div>
-      </div>
-      <img class="user-avatar" src="https://placehold.co/40x40" alt="Carlos Silva" />
-    </div>
-  </header>
+  <script>EstiloNavegacao.topo()</script>
 
   <!-- Seção Hero -->
   <section class="hero-section">
@@ -831,8 +804,8 @@
       <div class="table-row user-highlight">
         <div class="row-pos" style="color: #E9C664;">5º</div>
         <div class="client-info">
-          <div class="client-avatar-small"><img src="https://placehold.co/34x34" alt="Carlos Silva"></div>
-          <div class="client-name">Carlos Silva</div>
+          <div class="client-avatar-small"><img src="../assets/images/logado/avatar-cliente.png" alt="Rafael Martins"></div>
+          <div class="client-name">Rafael Martins</div>
           <div class="you-badge">VOCÊ</div>
         </div>
         <div class="row-cuts">2</div>

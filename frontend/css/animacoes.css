@@ -167,7 +167,7 @@ html.motion-entrada body {
 }
 
 /* Menus laterais e topo permanecem no lugar enquanto o conteúdo troca. */
-:is(aside.conta-barra, aside.sidebar) {
+:is(aside.conta-barra, aside.sidebar, aside.mc-barra) {
     view-transition-name: menu-lateral;
 }
 
@@ -175,7 +175,7 @@ html.motion-entrada body {
     view-transition-name: topo-site;
 }
 
-.conta-topo {
+:is(.conta-topo, .mc-topo) {
     view-transition-name: topo-conta;
 }
 

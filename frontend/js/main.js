@@ -2,35 +2,7 @@
 (() => {
   'use strict';
 
-  const paginas = {
-    'minha rotina': 'rotine.html', 'meu perfil': 'meuPerfil.html',
-    'meus agendamentos': 'meusAgendamentos.html',
-    'segurança': 'seguranca.html', 'notificações': 'notificacao.html',
-    'privacidade e conta': 'privacidadeConta.html',
-    'meu plano': 'meu-plano.html', 'pontuação': 'pontuacao.html'
-  };
-  const nomes = Object.keys(paginas).sort((a, b) => b.length - a.length);
-  const texto = (el) => (el.textContent || '').trim().toLocaleLowerCase('pt-BR');
-
-  document.querySelectorAll('nav a, .navigation a, .menu a').forEach((link) => {
-    const label = texto(link).replace(/^[^a-záàâãéêíóôõúç]+/i, '').trim();
-    const destino = nomes.find((nome) => label.includes(nome));
-    if (destino) {
-      link.href = paginas[destino];
-    }
-  });
-
-  // "Voltar ao início" da área logada leva ao início do cliente logado.
-  document.querySelectorAll('.home-button, .back-button, .footer-button:not(.logout)').forEach((el) => {
-    if (el.tagName === 'A') el.href = 'inicio-logado.html';
-    else el.addEventListener('click', () => { window.location.href = 'inicio-logado.html'; });
-  });
-
-  // Leva à tela de confirmação de saída (simulação: não há sessão real a encerrar).
-  document.querySelectorAll('.logout, .logout-button').forEach((el) => {
-    if (el.tagName === 'A') el.href = 'sair-da-conta.html';
-    else el.addEventListener('click', () => { window.location.href = 'sair-da-conta.html'; });
-  });
+  // Menu lateral, "Voltar ao início" e "Sair da conta" ficam em js/navegacao.js.
 
   // Botões que levam a outra tela: <button data-href="pagina.html">.
   document.querySelectorAll('button[data-href]').forEach((botao) => {
@@ -42,11 +14,14 @@
     botao.addEventListener('click', () => { window.location.href = 'escolha-serviço.html'; });
   });
 
-  // Login e cadastro simulados: sem autenticação real, apenas abre o início do cliente logado.
+  // Login e cadastro demonstrativos: marcam o cliente de demonstração (js/navegacao.js).
+  // Não há autenticação real: nenhum dado é verificado nem enviado.
   document.querySelectorAll('form.login-form, form.register-form').forEach((formulario) => {
     formulario.addEventListener('submit', (event) => {
       event.preventDefault();
-      if (formulario.reportValidity()) window.location.href = 'inicio-logado.html';
+      if (!formulario.reportValidity()) return;
+      if (window.SessaoDemo) window.SessaoDemo.entrar();
+      else window.location.href = 'inicio-logado.html';
     });
   });
 
