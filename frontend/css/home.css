@@ -98,9 +98,20 @@ body.home {
     align-items: center;
     min-height: max(100vh, 720px);
     padding: 130px 20px 56px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Imagem de fundo em camada própria: permite o zoom discreto de entrada (js/animacoes.js). */
+.hero::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background:
         linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85) 100%),
         url('../assets/images/main-background.png') center / cover no-repeat;
+    content: '';
+    transform: scale(var(--hero-zoom, 1));
 }
 
 .hero-marca {

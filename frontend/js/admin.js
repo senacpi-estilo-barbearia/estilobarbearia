@@ -22,12 +22,21 @@
         const status = formulario.querySelector('.status-login');
         const padraoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+        // Mensagens novas surgem suavemente (biblioteca Motion), quando disponível.
+        const surgir = (elemento) => {
+            const M = window.Motion;
+            if (!M || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            M.animate(elemento, { opacity: [0, 1], y: [-4, 0] }, { duration: 0.25, ease: 'easeOut' });
+        };
+
         const marcarErro = (campo, mensagem) => {
             const grupo = campo.closest('.campo');
             const saida = grupo.querySelector('.erro-campo');
+            const novaMensagem = Boolean(mensagem) && saida.textContent !== mensagem;
             grupo.classList.toggle('invalido', Boolean(mensagem));
             campo.setAttribute('aria-invalid', String(Boolean(mensagem)));
             saida.textContent = mensagem;
+            if (novaMensagem) surgir(saida);
             return !mensagem;
         };
 
@@ -67,6 +76,7 @@
             }
             // Sem autenticação real ainda: segue para o painel de demonstração.
             status.textContent = 'Dados válidos. Abrindo o painel de demonstração…';
+            surgir(status);
             setTimeout(() => { window.location.href = formulario.getAttribute('action'); }, 700);
         });
     }
