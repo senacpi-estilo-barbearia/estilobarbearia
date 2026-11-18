@@ -1,37 +1,449 @@
 <?php
-/**
- * ATIVIDADE FUTURA — LOGIN
- *
- * Nesta etapa, a página é apenas um placeholder de navegação.
- * A equipe deverá implementar:
- * - formulário de login;
- * - autenticação consultando usuários no MySQL;
- * - password_verify();
- * - sessão PHP;
- * - redirecionamento para área administrativa protegida.
- */
+
+session_start();
+
+require_once __DIR__ . '/../../backend/controllers/auth_controller.php';
+
+// Redirecionar usuários que já estão autenticados
+if (isset($_SESSION['usuario'])) {
+    if ($_SESSION['usuario']['tipo'] === 'admin') {
+        header('Location: admin/index.php');
+    } else {
+        header('Location: meuPerfil.php');
+    }
+
+    exit;
+}
+
+// Gerar token CSRF
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$mensagem = '';
+$tipoMensagem = '';
+
+$email = '';
+
+// Processar login
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $email = strtolower(trim($_POST['email'] ?? ''));
+    $senha = $_POST['senha'] ?? '';
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_token'], $token)
+    ) {
+        $mensagem = 'Solicitação inválida. Atualize a página.';
+        $tipoMensagem = 'erro';
+
+    } else {
+
+        try {
+
+            $authController = new AuthController();
+
+            $resultado = $authController->login($email, $senha);
+
+            if ($resultado['sucesso']) {
+
+                // Gerar novo token após autenticação
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+                // Redirecionar conforme o tipo de usuário
+                if ($resultado['tipo'] === 'admin') {
+                    header('Location: admin/index.php');
+                } else {
+                    header('Location: meuPerfil.php');
+                }
+
+                exit;
+
+            } else {
+
+                $mensagem = $resultado['mensagem'];
+                $tipoMensagem = 'erro';
+
+            }
+
+        } catch (PDOException $e) {
+
+            $mensagem = 'Não foi possível realizar o login. Tente novamente.';
+            $tipoMensagem = 'erro';
+
+        }
+
+    }
+}
+
+function escapar(string $valor): string
+{
+    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+}
+
 ?>
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login — Em desenvolvimento</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/styles.css">
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Estilo Barbearia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: 'Instrument Sans', sans-serif;
+        }
+
+        .login-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            background: #080808;
+        }
+
+        .login-image {
+            width: 32%;
+            height: 100vh;
+        }
+
+        .login-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .login-content {
+            flex: 1;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 82px 70px 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .brand-name {
+            color: #E9C664;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .login-header {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .login-header h1 {
+            font-family: 'Kadwa', serif;
+            font-size: 42px;
+            line-height: 1.12;
+            text-transform: uppercase;
+        }
+
+        .login-header p {
+            color: #999999;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .login-tabs {
+            display: flex;
+            padding: 5px;
+            background: #151515;
+            border-radius: 999px;
+        }
+
+        .login-tabs a {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            color: #999999;
+            font-size: 14px;
+            text-decoration: none;
+            border-radius: 999px;
+        }
+
+        .login-tabs .active {
+            background: #E9C664;
+            color: #080808;
+            font-weight: 700;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            color: #E9C664;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 50px;
+            padding: 0 16px;
+            background: #1D1D1D;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #E9C664;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px 22px;
+            background: #E9C664;
+            border: none;
+            border-radius: 8px;
+            color: #080808;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #D8B653;
+        }
+
+        .mensagem {
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .mensagem.erro {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid #dc3545;
+            color: #ff8b94;
+        }
+
+        .login-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .login-footer p {
+            color: #999999;
+            font-size: 14px;
+        }
+
+        .login-footer a {
+            color: #E9C664;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-footer .terms {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 900px) {
+
+            .login-image {
+                display: none;
+            }
+
+            .login-content {
+                width: 100%;
+                padding: 50px 24px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .login-header h1 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 <body>
-    <main class="container py-5">
-        <a href="../index.php" class="btn btn-sm btn-outline-secondary mb-4">← Voltar</a>
-        <div class="card shadow-sm mx-auto" style="max-width: 560px;">
-            <div class="card-body p-4">
-                <span class="badge text-bg-warning mb-3">A implementar</span>
-                <h1 class="h3">Tela de Login</h1>
-                <p class="text-body-secondary mb-0">
-                    Esta página é um placeholder. Crie uma Issue antes de implementar a autenticação do projeto.
-                </p>
-            </div>
+
+    <div class="login-container">
+
+        <!-- Imagem lateral -->
+        <div class="login-image">
+
+            <img
+                src="../assets/images/main-background.png"
+                alt="Interior da barbearia"
+            >
+
         </div>
-    </main>
+
+        <!-- Conteúdo do login -->
+        <main class="login-content">
+
+            <header class="login-header">
+
+                <span class="brand-name">
+                    ESTILO BARBEARIA
+                </span>
+
+                <h1>Bem-vindo de volta</h1>
+
+                <p>
+                    Entre para acessar seus horários, benefícios e tudo
+                    o que preparamos para o seu próximo corte.
+                </p>
+
+            </header>
+
+            <!-- Navegação -->
+            <nav class="login-tabs">
+
+                <a href="login.php" class="active">
+                    Entrar
+                </a>
+
+                <a href="cadastro.php">
+                    Criar conta
+                </a>
+
+            </nav>
+
+            <!-- Mensagens -->
+            <?php if ($mensagem !== ''): ?>
+
+                <div
+                    class="mensagem <?= escapar($tipoMensagem) ?>"
+                    role="alert"
+                >
+                    <?= escapar($mensagem) ?>
+                </div>
+
+            <?php endif; ?>
+
+            <!-- Formulário -->
+            <form
+                class="login-form"
+                method="POST"
+                action="login.php"
+                id="login-form"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= escapar($_SESSION['csrf_token']) ?>"
+                >
+
+                <div class="form-group">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="<?= escapar($email) ?>"
+                        placeholder="seuemail@exemplo.com"
+                        maxlength="191"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                >
+                    Entrar na minha conta
+                </button>
+
+            </form>
+
+            <!-- Rodapé -->
+            <footer class="login-footer">
+
+                <p>
+                    Ainda não tem uma conta?
+
+                    <a href="cadastro.php">
+                        Criar conta
+                    </a>
+                </p>
+
+                <p class="terms">
+                    Ao continuar, você concorda com os Termos de Uso
+                    e Política de Privacidade.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
 </body>
+
 </html>
