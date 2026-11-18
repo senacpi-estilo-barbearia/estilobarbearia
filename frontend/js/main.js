@@ -6,7 +6,8 @@
     'minha rotina': 'rotine.html', 'meu perfil': 'meuPerfil.html',
     'meus agendamentos': 'meusAgendamentos.html',
     'segurança': 'seguranca.html', 'notificações': 'notificacao.html',
-    'privacidade e conta': 'privacidadeConta.html'
+    'privacidade e conta': 'privacidadeConta.html',
+    'meu plano': 'meu-plano.html', 'pontuação': 'pontuacao.html'
   };
   const nomes = Object.keys(paginas).sort((a, b) => b.length - a.length);
   const texto = (el) => (el.textContent || '').trim().toLocaleLowerCase('pt-BR');
@@ -24,15 +25,33 @@
     else el.addEventListener('click', () => { window.location.href = 'rotine.html'; });
   });
 
+  // Leva à tela de confirmação de saída (simulação: não há sessão real a encerrar).
   document.querySelectorAll('.logout, .logout-button').forEach((el) => {
-    el.addEventListener('click', (event) => {
+    if (el.tagName === 'A') el.href = 'sair-da-conta.html';
+    else el.addEventListener('click', () => { window.location.href = 'sair-da-conta.html'; });
+  });
+
+  // Botões que levam a outra tela: <button data-href="pagina.html">.
+  document.querySelectorAll('button[data-href]').forEach((botao) => {
+    botao.addEventListener('click', () => { window.location.href = botao.dataset.href; });
+  });
+
+  // Agendar sempre começa pelo fluxo de escolha de serviço.
+  document.querySelectorAll('.new-appointment, .schedule-button').forEach((botao) => {
+    botao.addEventListener('click', () => { window.location.href = 'escolha-serviço.html'; });
+  });
+
+  // Login e cadastro simulados: sem autenticação real, apenas abre a área da conta.
+  document.querySelectorAll('form.login-form, form.register-form').forEach((formulario) => {
+    formulario.addEventListener('submit', (event) => {
       event.preventDefault();
-      window.alert('A opção de sair estará disponível quando a autenticação for implementada.');
+      if (formulario.reportValidity()) window.location.href = 'rotine.html';
     });
   });
 
   const notificar = (mensagem) => window.alert(mensagem);
   const botoes = (seletor, mensagem) => document.querySelectorAll(seletor).forEach((botao) => {
+    if (botao.dataset.href) return;
     botao.addEventListener('click', (event) => { event.preventDefault(); notificar(mensagem); });
   });
 
@@ -41,7 +60,6 @@
   botoes('.danger-zone button', 'A exclusão de conta requer confirmação e integração com o serviço de conta.');
   botoes('.details-button, .card-button', 'Os detalhes serão exibidos quando houver dados conectados à conta.');
   botoes('.reschedule-button, .cancel-button', 'Esta ação estará disponível quando o agendamento estiver conectado ao sistema.');
-  botoes('.new-appointment, .schedule-button', 'O agendamento on-line ainda não está conectado.');
   botoes('.shop-button', 'A loja ainda não está conectada.');
 
   const busca = document.querySelector('.search-button');
