@@ -61,37 +61,5 @@
   botoes('.danger-zone button', 'A exclusão de conta requer confirmação e integração com o serviço de conta.');
   botoes('.details-button, .card-button, .details-link', 'Os detalhes serão exibidos quando houver dados conectados à conta.');
   botoes('.reschedule-button, .cancel-button', 'Esta ação estará disponível quando o agendamento estiver conectado ao sistema.');
-  botoes('.shop-button', 'A loja ainda não está conectada.');
   botoes('.resgatar-button', 'O resgate de recompensas estará disponível quando a pontuação estiver conectada ao sistema.');
-
-  const busca = document.querySelector('.search-button');
-  if (busca) busca.addEventListener('click', () => {
-    const campo = document.querySelector('.search-bar input');
-    const resultado = document.querySelector('.no-results');
-    if (resultado) resultado.textContent = campo && campo.value.trim()
-      ? 'Consulta indisponível: os pedidos ainda não estão conectados ao sistema.'
-      : 'Digite o número do pedido para consultar.';
-  });
-
-  document.querySelectorAll('.quantity').forEach((grupo) => {
-    const botoesQuantidade = grupo.querySelectorAll('button');
-    const valor = grupo.querySelector('span');
-    if (!valor || botoesQuantidade.length < 2) return;
-    botoesQuantidade.forEach((botao, indice) => botao.addEventListener('click', () => {
-      const atual = Number.parseInt(valor.textContent, 10) || 1;
-      valor.textContent = String(Math.max(1, atual + (indice === 0 ? -1 : 1)));
-    }));
-  });
-
-  const copiar = document.querySelector('.copy-button');
-  if (copiar) copiar.addEventListener('click', async () => {
-    const codigo = document.querySelector('.code-box')?.innerText.trim();
-    if (!codigo) return;
-    try {
-      await navigator.clipboard.writeText(codigo);
-      copiar.textContent = 'Código demonstrativo copiado';
-    } catch {
-      notificar('Não foi possível acessar a área de transferência neste navegador.');
-    }
-  });
 })();
