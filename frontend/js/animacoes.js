@@ -100,11 +100,14 @@
     };
 
     // Ao terminar, devolve o controle ao CSS (hover e estados dependem disso).
+    // Ao fim da animação a Motion grava os valores finais no estilo inline do elemento.
+    // A limpeza espera o quadro seguinte para acontecer depois dessa gravação; caso
+    // contrário, "transform: none" pode ficar preso e anular o hover dos cartões.
     const devolverAoCss = (elementos, props = ['opacity', 'transform']) => {
-        elementos.forEach((el) => {
-            props.forEach((p) => el.style.removeProperty(p));
-            delete el.dataset.motionOpacidade;
-        });
+        elementos.forEach((el) => { delete el.dataset.motionOpacidade; });
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            elementos.forEach((el) => props.forEach((p) => el.style.removeProperty(p)));
+        }));
     };
 
     const aoTerminar = (controle, callback) => {
@@ -235,7 +238,7 @@
                     ]
                 }, { duration: 1.6, ease: 'easeInOut' })
                 : animate(cartao, { scale: [1, 1.025, 1] }, { duration: 1.1, ease: 'easeInOut' });
-            aoTerminar(controle, () => devolverAoCss([cartao], ['box-shadow', 'transform']));
+            aoTerminar(controle, () => devolverAoCss([cartao], ['box-shadow', 'transform', 'opacity']));
         }
 
         /* ---------- Segurança para pulos de rolagem ---------- */
