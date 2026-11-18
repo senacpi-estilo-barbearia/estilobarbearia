@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <script src="../js/navegacao.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfólio da Estilo Barbearia: cortes, barbas, degradês e pigmentação realizados em nossa casa.">
     <title>Portfólio | Estilo Barbearia</title>
@@ -9,33 +10,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Instrument+Sans:wght@400;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="../css/navegacao.css">
     <link rel="stylesheet" href="../css/animacoes.css">
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
     <script src="../js/animacoes.js"></script>
 </head>
 <body>
-    <header class="site-topo">
-        <div class="site-menu">
-            <a class="site-marca" href="index.html">
-                <img src="../assets/logos/mini-logo.png" alt="" width="40" height="40">
-                ESTILO
-            </a>
-            <button class="site-alternar" type="button" aria-expanded="false" aria-controls="site-navegacao">
-                <span aria-hidden="true"></span><span class="sr-only">Abrir menu</span>
-            </button>
-            <div class="site-navegacao" id="site-navegacao">
-                <nav aria-label="Navegação principal">
-                    <ul class="site-links">
-                        <li><a href="index.html">Início</a></li>
-                        <li><a href="escolha-serviço.html">Serviços</a></li>
-                        <li><a href="pontuacao.html">Pontuação</a></li>
-                        <li><a href="portfolio.html" aria-current="page">Portfólio</a></li>
-                    </ul>
-                </nav>
-                <a class="site-cta" href="escolha-serviço.html">Agendar Consulta</a>
-            </div>
-        </div>
-    </header>
+    <script>EstiloNavegacao.topo()</script>
 
     <main id="conteudo">
         <div class="portfolio-cabecalho">

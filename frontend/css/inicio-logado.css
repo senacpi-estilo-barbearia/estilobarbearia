@@ -14,49 +14,6 @@ body.inicio-logado {
 }
 
 /* =========================
-   MENU (Header-Section 335:7347)
-========================= */
-
-.site-topo--logado { position: sticky; top: 0; width: 100%; margin: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #0a0a0a; }
-.site-topo--logado .site-menu { padding: 20px 80px; border-radius: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.site-topo--logado .site-marca { font-size: 22px; text-transform: uppercase; white-space: nowrap; }
-.marca-icone { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--site-ouro); }
-.marca-icone img { width: 24px; height: 24px; }
-.site-topo--logado .site-links { gap: 32px; font-family: var(--fonte-texto); font-size: 15px; }
-.site-topo--logado .site-links a[aria-current='page'] { color: var(--site-texto); }
-.usuario { display: flex; align-items: center; gap: 16px; }
-.pontos-selo { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: var(--site-ouro); color: #0a0a0a; font-size: 13px; font-weight: 700; white-space: nowrap; }
-.usuario-dados { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; line-height: normal; white-space: nowrap; }
-.usuario-dados strong { font-size: 14px; }
-.usuario-dados span { color: var(--site-ouro); font-size: 12px; font-weight: 600; }
-.usuario-foto img { width: 40px; height: 40px; border-radius: 50%; }
-
-@media (max-width: 1200px) {
-    .site-topo--logado .site-menu { padding: 16px 32px; }
-    .site-topo--logado .site-links { gap: 20px; }
-}
-
-@media (max-width: 1024px) {
-    .site-topo--logado .site-marca { font-size: 18px; }
-    .pontos-selo { display: none; }
-}
-
-@media (max-width: 860px) {
-    .site-topo--logado { top: 0; width: 100%; margin-top: 0; }
-    .site-topo--logado .site-menu { padding: 12px 16px; }
-    .site-topo--logado .site-navegacao { left: 16px; right: 16px; }
-    .site-topo--logado .site-links { gap: 4px; font-size: 16px; }
-    .usuario { padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-    .pontos-selo { display: inline-flex; order: 3; margin-left: auto; }
-    .usuario-dados { align-items: flex-start; order: 2; }
-    .usuario-foto { order: 1; }
-}
-
-@media (max-width: 420px) {
-    .site-topo--logado .site-marca { font-size: 15px; }
-}
-
-/* =========================
    RESUMO (User-Dashboard-Summary 335:7371)
 ========================= */
 

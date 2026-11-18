@@ -53,41 +53,6 @@ body.home {
 }
 
 /* =========================
-   MENU DA HOME
-========================= */
-
-.home .site-topo {
-    position: fixed;
-    top: 24px;
-    left: 0;
-    right: 0;
-    width: min(1408px, calc(100% - 32px));
-    margin: 0 auto;
-}
-
-.home .site-menu {
-    padding: 14px 72px;
-    background: rgba(25, 25, 25, 0.5);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-}
-
-.home .site-links {
-    gap: 50px;
-    align-items: center;
-}
-
-.home .site-links a[aria-current='page'] {
-    color: var(--site-texto);
-    font-size: 18px;
-    font-weight: 700;
-}
-
-.home .site-marca {
-    display: none;
-}
-
-/* =========================
    HERO
 ========================= */
 
@@ -789,14 +754,6 @@ body.home {
         width: calc(100% - 64px);
     }
 
-    .home .site-menu {
-        padding: 12px 24px;
-    }
-
-    .home .site-links {
-        gap: 28px;
-    }
-
     .servicos-grade {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -819,13 +776,6 @@ body.home {
 }
 
 @media (max-width: 860px) {
-    .home .site-topo {
-        top: 12px;
-    }
-
-    .home .site-marca {
-        display: flex;
-    }
 
     .hero {
         padding-top: 110px;

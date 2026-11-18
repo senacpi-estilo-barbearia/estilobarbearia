@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <script src="../js/navegacao.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estilo Barbearia | Minha Rotina</title>
     <link rel="stylesheet" href="../css/rotine.css">
@@ -9,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/navegacao.css">
     <link rel="stylesheet" href="../css/animacoes.css">
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
     <script src="../js/animacoes.js"></script>
@@ -18,68 +20,7 @@
 <div class="dashboard">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="brand">
-            <div class="brand-icon">✂</div>
-            <div class="brand-name">
-                ESTILO<br>BARBEARIA
-            </div>
-        </div>
-
-        <nav class="navigation">
-
-            <a href="#" class="nav-item active">
-                <span>▦</span> Minha rotina
-            </a>
-
-            <a href="#" class="nav-item">
-                <span>♙</span> Meu perfil
-            </a>
-
-            <a href="#" class="nav-item">
-                <span>▣</span> Meus agendamentos
-            </a>
-
-            <a href="#" class="nav-item">
-                <span>⌖</span> Endereços
-            </a>
-
-            <a href="#" class="nav-item">
-                <span>▱</span> Meu plano
-            </a>
-
-            <a href="#" class="nav-item">
-                <span>♜</span> Pontuação
-            </a>
-
-            <a href="#" class="nav-item">
-                <span>♧</span> Segurança
-            </a>
-
-            <a href="#" class="nav-item">
-                <span>♧</span> Notificações
-            </a>
-
-            <a href="#" class="nav-item">
-                <span>▧</span> Privacidade e conta
-            </a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-
-            <a href="#" class="footer-button">
-                ↩ Voltar ao início
-            </a>
-
-            <a href="#" class="footer-button logout">
-                ⇥ Sair da conta
-            </a>
-
-        </div>
-
-    </aside>
+    <script>EstiloNavegacao.menuConta('rotina')</script>
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
