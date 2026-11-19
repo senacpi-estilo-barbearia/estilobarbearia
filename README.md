@@ -105,66 +105,85 @@ As funcionalidades estão divididas entre recursos previstos para a aplicação 
 - Área administrativa.
 - Indicadores e informações sobre o negócio.
 
-> A disponibilidade de cada funcionalidade deverá ser atualizada conforme sua implementação e validação no projeto.
 
 ## 📋 Regras de negócio
 
-1. Gestão de Clientes (RN-CLI)
-RN-CLI-01 (Cadastro Único): Todo cliente deve possuir um cadastro único no sistema identificado preferencialmente por e-mail ou CPF, evitando duplicidade de contas.
+Esta seção estabelece as diretrizes lógicas e funcionais que governam o comportamento do sistema, garantindo a integridade dos dados entre o **Front-end**, **Back-end (PHP)** e o **Banco de Dados (MySQL)**.
 
-RN-CLI-02 (Obrigatoriedade de Dados): O cadastro do cliente exige obrigatoriamente: Nome completo, E-mail, Telefone/WhatsApp e Senha.
+> 💡 **Padrão de Identificação:** As regras estão categorizadas por módulo (`CLI` = Clientes, `PRO` = Profissionais, `SER` = Serviços, `AGE` = Agendamentos, `SEG` = Segurança).
 
-RN-CLI-03 (Histórico do Cliente): O sistema deve manter o registro histórico de todos os agendamentos realizados pelo cliente (concluídos, cancelados ou pendentes).
+---
 
-2. Gestão de Profissionais (RN-PRO)
-RN-PRO-01 (Associação de Especialidades): Cada profissional cadastrado na barbearia pode estar associado a um ou mais serviços que ele está apto a realizar.
+### 👤 1. Gestão de Clientes (`RN-CLI`)
 
-RN-PRO-02 (Expediente e Disponibilidade): O profissional possui horários de expediente definidos (ex: terça a sábado, das 09:00 às 19:00), e o sistema não deve permitir agendamentos fora dessa faixa horária ou em seus dias de folga/férias.
+| Código | Regra | Descrição Funcional |
+| :--- | :--- | :--- |
+| **`RN-CLI-01`** | **Cadastro Único** | Todo cliente deve possuir um registro único identificado por **e-mail** ou **CPF**, impedindo duplicidade de contas no banco. |
+| **`RN-CLI-02`** | **Dados Obrigatórios** | O cadastro exige obrigatoriamente: *Nome completo*, *E-mail*, *Telefone/WhatsApp* e *Senha*. |
+| **`RN-CLI-03`** | **Histórico de Atendimentos** | O sistema deve preservar o histórico completo de agendamentos do cliente (`Concluídos`, `Cancelados` e `Pendentes`). |
 
-RN-PRO-03 (Exclusão Lógica): Um profissional que possua agendamentos futuros vinculados não pode ser excluído diretamente do sistema; seu perfil deve ser desativado (inativo).
+---
 
-3. Catálogo de Serviços (RN-SER)
-RN-SER-01 (Atributos Obrigatórios): Todo serviço oferecido deve conter obrigatoriamente: Nome, Descrição, Preço (em formato monetário R$) e Duração estimada (em minutos).
+### 💈 2. Gestão de Profissionais (`RN-PRO`)
 
-RN-SER-02 (Status de Atendimento): Apenas serviços com status Ativo podem ser selecionados pelos clientes no momento de realizar um novo agendamento.
+| Código | Regra | Descrição Funcional |
+| :--- | :--- | :--- |
+| **`RN-PRO-01`** | **Especialidades** | Cada barbeiro/profissional pode ser vinculado a um ou mais serviços específicos que está apto a realizar. |
+| **`RN-PRO-02`** | **Grade de Expediente** | O profissional possui dias e horários de trabalho definidos; o sistema bloqueia agendamentos fora do expediente ou em folgas. |
+| **`RN-PRO-03`** | **Inativação Lógica** | Profissionais com histórico ou agendamentos futuros não podem ser excluídos fisicamente do banco, devendo ter o status alterado para **Inativo**. |
 
-4. Agendamentos e Horários (RN-AGE)
-RN-AGE-01 (Composição do Agendamento): Todo agendamento deve estar obrigatoriamente vinculado a:
+---
 
-Um Cliente (quem solicitou).
+### ✂️ 3. Catálogo de Serviços (`RN-SER`)
 
-Um Profissional (quem irá executar).
+| Código | Regra | Descrição Funcional |
+| :--- | :--- | :--- |
+| **`RN-SER-01`** | **Atributos do Serviço** | Todo serviço cadastrado deve conter: *Nome*, *Descrição*, *Preço (R$)* e *Duração estimada (em minutos)*. |
+| **`RN-SER-02`** | **Disponibilidade na Vitrine** | Apenas serviços com status **Ativo** ficam visíveis e selecionáveis para novos agendamentos pelos clientes. |
 
-Pelo menos um Serviço (o que será feito).
+---
 
-Uma Data e Horário de início.
+### 📅 4. Agendamentos e Horários (`RN-AGE`)
 
-RN-AGE-02 (Prevenção de Conflito de Horários): O sistema não pode permitir que o mesmo profissional possua dois agendamentos confirmados no mesmo intervalo de tempo (calculado com base na soma da duração dos serviços).
+| Código | Regra | Descrição Funcional |
+| :--- | :--- | :--- |
+| **`RN-AGE-01`** | **Vínculo Obrigatório** | Todo agendamento deve associar obrigatoriamente: **1 Cliente** + **1 Profissional** + **1 ou mais Serviços** + **Data e Hora**. |
+| **`RN-AGE-02`** | **Bloqueio de Conflitos** | O sistema **não permite** dois agendamentos simultâneos ou sobrepostos para o mesmo profissional no mesmo intervalo de tempo. |
+| **`RN-AGE-03`** | **Cálculo de Término** | O horário de encerramento do atendimento é calculado automaticamente somando a duração dos serviços escolhidos ao horário de início. |
+| **`RN-AGE-04`** | **Antecedência Mínima** | Não são permitidos agendamentos em datas/horários retroativos ou fora da janela mínima de antecedência configurada pela barbearia. |
+| **`RN-AGE-05`** | **Cancelamento e Liberação** | Ao cancelar um agendamento, o status é atualizado e o horário volta a ficar imediatamente disponível na agenda do profissional. |
 
-RN-AGE-03 (Cálculo Automático de Término): O horário de término do agendamento deve ser calculado automaticamente pelo sistema somando a duração estimada do serviço escolhido ao horário de início.
+#### 🔄 Ciclo de Vida do Agendamento (`RN-AGE-06`)
 
-RN-AGE-04 (Antecedência Mínima para Agendamento): Não será permitido realizar agendamentos retroativos (em datas/horários passados) ou com menos de X minutos de antecedência (conforme regra de conforto do estabelecimento).
+```text
+[ Pendente ] ──▶ [ Confirmado ] ──▶ [ Concluído ]
+      │                 │
+      └──▶ [ Cancelado ] ◀┘
 
-RN-AGE-05 (Política de Cancelamento):
 
-O cliente poderá solicitar o cancelamento do seu agendamento através da plataforma.
+### 🔐 Segurança
 
-Agendamentos cancelados liberam imediatamente o horário na agenda do profissional correspondente.
+As diretrizes abaixo garantem a proteção dos dados dos clientes, o controle de acesso às rotas administrativas e a integridade das operações realizadas entre o **Front-end**, **Back-end (PHP)** e o **MySQL**.
 
-RN-AGE-06 (Ciclo de Vida do Agendamento): Um agendamento deve transitar pelos seguintes status no sistema: Pendente (ou Agendado), Confirmado, Concluído e Cancelado.
+| Código | Diretriz | Aplicação Técnica no Projeto |
+| :--- | :--- | :--- |
+| **`SEG-01`** | **Validação em Duas Camadas** | Validações feitas no navegador via **JavaScript** (foco em UX) devem ser obrigatoriamente revalidadas no **PHP** antes de qualquer operação no banco. |
+| **`SEG-02`** | **Prevenção contra SQL Injection** | Todas as consultas e manipulações no MySQL devem utilizar **Prepared Statements** (`PDO` ou `MySQLi` parametrizado), proibindo concatenação direta de variáveis nas queries. |
+| **`SEG-03`** | **Proteção contra XSS** | Dados inseridos por usuários devem ser sanitizados e escapados na exibição (`htmlspecialchars()`) para evitar execução de scripts maliciosos. |
+| **`SEG-04`** | **Criptografia de Senhas** | Senhas nunca são armazenadas em texto puro; o sistema utiliza hash criptográfico seguro (`password_hash()` com `PASSWORD_DEFAULT` e verificação via `password_verify()`). |
+| **`SEG-05`** | **Autenticação e Controle de Sessão** | O acesso às áreas restritas é controlado via sessões PHP (`$_SESSION`), verificando o perfil do usuário (`Cliente`, `Profissional` ou `Administrador`) antes de carregar páginas ou executar ações. |
+| **`SEG-06`** | **Proteção de Credenciais** | Arquivos de configuração com senhas e chaves de conexão com o banco de dados não devem ser expostos no repositório público (controlados via `.gitignore`). |
 
-5. Segurança, Acessos e Usuários (RN-SEG)
-RN-SEG-01 (Níveis de Acesso / Perfis): O sistema deve diferenciar os usuários por papéis (Roles):
+<details>
+<summary><b>🛡️ Boas práticas aplicadas na arquitetura</b></summary>
+<br>
 
-Cliente: Acessa a vitrine, realiza agendamentos e visualiza o próprio histórico.
+* **Princípio do Menor Privilégio:** Cada perfil de usuário acessa apenas os recursos e dados estritamente necessários para sua função.
+* **Separação de Ambiente:** Credenciais locais do ambiente **XAMPP** são mantidas isoladas em arquivos de configuração dedicados dentro de `backend/config/`.
+* **Integridade Referencial:** Chaves estrangeiras (`FOREIGN KEY`) e restrições (`UNIQUE`, `NOT NULL`) no **MySQL** atuam como última barreira de proteção dos dados.
 
-Barbeiro/Profissional: Visualiza sua própria agenda e status dos atendimentos.
+</details>
 
-Administrador / Proprietário: Possui controle total sobre o cadastro de serviços, profissionais, relatórios e todos os agendamentos da barbearia.
-
-RN-SEG-02 (Proteção de Senhas): Nenhuma senha de usuário poderá ser armazenada em texto plano no banco de dados MySQL; obrigatoriamente deve ser utilizada criptografia de mão única com funções seguras de hash em PHP (como password_hash() e password_verify()).
-
-RN-SEG-03 (Validação em Duas Camadas): Toda validação crítica de regras de negócio (como checagem de conflito de horários e unicidade de e-mail) realizada no Front-end com JavaScript deve ser revalidada obrigatoriamente no Back-end (PHP) para garantir a integridade dos dados e evitar burlas.
 
 
 ## 🎨 Identidade visual
@@ -197,20 +216,20 @@ As tecnologias abaixo representam a stack definida ou planejada para o desenvolv
 
 As versões exatas deverão ser registradas após a configuração dos respectivos ambientes.
 
-| Tecnologia / Ferramenta | Versão               | Finalidade                                                                                                                                        |
-| ----------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Git**                 | A definir            | Controle de versão do código-fonte, gerenciamento de alterações e colaboração entre os integrantes.                                               |
-| **GitHub**              | Plataforma on-line   | Hospedagem do repositório, acompanhamento de alterações e gerenciamento de Issues e Pull Requests.                                                |
-| **Figma**               | Atualização contínua | Criação de protótipos, definição da identidade visual e planejamento das interfaces.                                                              |
-| **Trello**              | Atualização contínua | Organização das tarefas, distribuição de atividades e acompanhamento do desenvolvimento.                                                          |
-| **HTML5**               | Padrão HTML          | Estruturação do conteúdo e dos elementos que compõem as páginas da aplicação.                                                                     |
-| **CSS3**                | Padrões CSS          | Estilização, organização dos elementos e adaptação das páginas a diferentes dispositivos.                                                         |
-| **JavaScript**          | ECMAScript           | Implementação de funcionalidades interativas e comportamentos dinâmicos na interface.                                                             |
-| **PHP**                 | A definir            | Processamento das informações, comunicação com o banco de dados e geração dinâmica do conteúdo das páginas.                                       |
-| **XAMPP**               | A definir            | Ambiente de desenvolvimento local para executar e testar a aplicação PHP e seus serviços associados.                                              |
-| **MySQL**               | A definir            | Sistema de gerenciamento de banco de dados responsável pelo armazenamento e consulta das informações da aplicação.                                |
-| **MySQL Workbench**     | A definir            | Ferramenta para modelagem, administração e gerenciamento do banco de dados.                                                                       |
-| **OpenCode**            | A definir            | Agente de programação com inteligência artificial utilizado como ferramenta de apoio à geração, análise, manutenção e otimização do código-fonte. |
+| Tecnologia / Ferramenta | Versão | Finalidade |
+| :--- | :--- | :--- |
+| **Git** | `2.56.1` | Controle de versão do código-fonte, gerenciamento de alterações e colaboração entre os integrantes. |
+| **GitHub** | Plataforma Web (Cloud) (Atualização contínua)| Hospedagem do repositório, acompanhamento de alterações e gerenciamento de Issues e Pull Requests. |
+| **Figma** | Plataforma Web / Desktop (Atualização contínua) | Criação de protótipos, definição da identidade visual e planejamento das interfaces. |
+| **Trello** | Plataforma Web (Atualização contínua) | Organização das tarefas, distribuição de atividades e acompanhamento do desenvolvimento. |
+| **HTML5** | Living Standard (WHATWG) | Estruturação semântica do conteúdo e dos elementos que compõem as páginas da aplicação. |
+| **CSS3** | CSS Snapshot (W3C) | Estilização, layout responsivo e adaptação das páginas a diferentes dispositivos. |
+| **JavaScript** | ECMAScript 2026 (ES17) | Implementação de funcionalidades interativas e comportamentos dinâmicos na interface. |
+| **PHP** | `8.5.x` | Processamento das informações, comunicação com o banco de dados e geração dinâmica das páginas. |
+| **XAMPP** | `8.2.x` (ou superior) | Ambiente de desenvolvimento local para executar e testar a aplicação PHP e o servidor Apache/MariaDB. |
+| **MySQL** | `8.4 LTS` | Sistema de gerenciamento de banco de dados responsável pelo armazenamento e consulta das informações. |
+| **MySQL Workbench** | `8.0.x` | Ferramenta visual para modelagem (DER), administração e execução de scripts no banco de dados. |
+| **OpenCode** | Atualização contínua (CLI) | Agente de programação com inteligência artificial utilizado como apoio à geração, análise e manutenção do código. |
 
 ### Stack de desenvolvimento
 
@@ -221,29 +240,25 @@ As versões exatas deverão ser registradas após a configuração dos respectiv
 - JavaScript
 
 **Back-end**
-
 - PHP
 
 **Banco de dados**
-
 - MySQL
 
 **Ambiente local**
-
 - XAMPP
 
 **Modelagem e administração do banco**
-
 - MySQL Workbench
 
 **Apoio ao desenvolvimento**
-
 - OpenCode
 
 
 ## 🏗️ Arquitetura da aplicação
 
-A arquitetura planejada utiliza uma estrutura web tradicional, separando as responsabilidades de interface, processamento e armazenamento de informações.
+A arquitetura utiliza uma estrutura web tradicional, separando as responsabilidades de interface, processamento e armazenamento de informações.
+
 
 ### Front-end
 
@@ -267,6 +282,7 @@ Responsável pelo armazenamento e gerenciamento das informações da aplicação
 
 Tecnologia: - MySQL.
 
+
 ### Fluxo geral de funcionamento
 
 1. O usuário acessa a aplicação pelo navegador.
@@ -281,7 +297,7 @@ Tecnologia: - MySQL.
 
 O projeto está em desenvolvimento e sua estrutura de diretórios ainda será consolidada durante a integração do Front-end, Back-end e banco de dados.
 
-### Estrutura de referência planejada
+### Estrutura atual
 
 ```text
 estilo-barbearia/
@@ -313,7 +329,6 @@ estilo-barbearia/
 └── .gitignore
 ```
 
-**Observação:** essa estrutura é uma proposta de organização. Ela não representa necessariamente os diretórios já existentes no repositório.
 
 ### Organização e gerenciamento
 
@@ -327,6 +342,7 @@ O quadro do Trello utiliza as seguintes etapas:
 - **Done:** tarefas concluídas.
 
 Cada tarefa deverá possuir, sempre que possível, uma descrição clara, uma pessoa responsável e critérios para considerar o trabalho concluído.
+
 
 ## 🗄️ Banco de dados
 
@@ -344,6 +360,7 @@ A modelagem deverá considerar as principais entidades necessárias para o funci
 | **Agendamentos**  | Armazenar os atendimentos solicitados pelos clientes.          |
 | **Usuários**      | Gerenciar os acessos ao sistema, conforme os perfis definidos. |
 
+
 ### Ferramentas de banco de dados
 
 - **MySQL:** gerenciamento e armazenamento dos dados.
@@ -354,11 +371,9 @@ A modelagem deverá considerar as principais entidades necessárias para o funci
 > A estrutura definitiva do banco deverá ser documentada após a validação da modelagem pela equipe.
 
 ## 📐 Diretrizes de desenvolvimento
-
 Esta seção estabelece orientações iniciais para manter a consistência do código durante o desenvolvimento.
 
 ### Front-end
-
 - Utilizar HTML5 para estruturar as páginas.
 - Utilizar CSS3 para estilização e responsividade.
 - Utilizar JavaScript para funcionalidades interativas.
@@ -367,7 +382,6 @@ Esta seção estabelece orientações iniciais para manter a consistência do c�
 - Organizar imagens, folhas de estilo e scripts em diretórios específicos.
 
 ### Back-end
-
 - Utilizar PHP como linguagem principal do servidor.
 - Separar, sempre que possível, a lógica de processamento da apresentação das páginas.
 - Centralizar as configurações de conexão com o banco.
@@ -376,7 +390,6 @@ Esta seção estabelece orientações iniciais para manter a consistência do c�
 - Não armazenar senhas em texto puro.
 
 ### Banco de dados
-
 - Utilizar nomes de tabelas e colunas consistentes.
 - Definir chaves primárias e estrangeiras.
 - Evitar duplicação desnecessária de informações.
@@ -384,13 +397,13 @@ Esta seção estabelece orientações iniciais para manter a consistência do c�
 - Documentar alterações na estrutura do banco.
 
 ### Segurança
-
 - Validar informações tanto no Front-end quanto no Back-end.
 - Utilizar consultas preparadas para prevenir SQL Injection.
 - Proteger páginas e operações administrativas por autenticação e autorização.
 - Armazenar senhas utilizando mecanismos seguros de hash.
 - Evitar publicar credenciais e informações sensíveis no GitHub.
 - Manter arquivos de configuração e credenciais fora do controle de versão quando necessário.
+- 
 
 ## 🤖 Desenvolvimento assistido por inteligência artificial
 
@@ -408,8 +421,7 @@ A ferramenta poderá auxiliar nas seguintes atividades:
 ### Diretrizes para utilização dos agentes
 
 Os agentes de programação deverão:
-
-1. Consultar a documentação do projeto antes de implementar novas funcionalidades.
+1. Consultar a documentação e o arquivos AGENTS.MD, README.MD E RULES.MD do projeto antes de implementar novas funcionalidades.
 2. Respeitar as tecnologias definidas na stack.
 3. Preservar a identidade visual estabelecida no Figma.
 4. Não introduzir frameworks ou bibliotecas sem autorização da equipe.
@@ -448,30 +460,25 @@ As instruções definitivas de execução serão atualizadas após a conclusão 
 ### 1. Pré-requisitos
 
 Para o desenvolvimento atual do Front-end:
-
 - Git instalado.
 - Visual Studio Code ou outro editor de código.
 - Navegador atualizado.
 
 Para o backend:
-
 - PHP.
 - XAMPP ou ambiente equivalente.
 - MySQL , para a criação e consulta ao banco de dados.
 - MySQL Workbench, interface para gerenciar o banco e criar as regras de negócio.
 
 ### 2. Clonar o repositório
-
 Inicie o Visual Studio Code, abra um novo terminal bash
 git clone https://github.com/senacpi-estilo-barbearia/estilo-barbearia.git
-Acesse a pasta:
-cd estilobarbearia. 
+Acesse a pasta: cd estilobarbearia. 
 
 ### 3. Abrir o projeto no Visual Studio Code
 code .
 
 ### 4. Execução do sistema
-
 A execução definitiva dependerá da estrutura de arquivos e da configuração do ambiente PHP.
 
 Após a implementação do Back-end, deverão ser documentados:
