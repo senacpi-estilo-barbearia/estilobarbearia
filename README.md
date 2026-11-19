@@ -109,32 +109,62 @@ As funcionalidades estão divididas entre recursos previstos para a aplicação 
 
 ## 📋 Regras de negócio
 
-Esta seção reúne as diretrizes funcionais iniciais que deverão orientar o desenvolvimento da aplicação.
+1. Gestão de Clientes (RN-CLI)
+RN-CLI-01 (Cadastro Único): Todo cliente deve possuir um cadastro único no sistema identificado preferencialmente por e-mail ou CPF, evitando duplicidade de contas.
 
-### Clientes
+RN-CLI-02 (Obrigatoriedade de Dados): O cadastro do cliente exige obrigatoriamente: Nome completo, E-mail, Telefone/WhatsApp e Senha.
 
-- O sistema deverá permitir o cadastro de clientes.
-- As informações cadastradas deverão ser armazenadas no banco de dados.
-- Os dados dos clientes deverão estar disponíveis para consulta conforme as permissões estabelecidas.
+RN-CLI-03 (Histórico do Cliente): O sistema deve manter o registro histórico de todos os agendamentos realizados pelo cliente (concluídos, cancelados ou pendentes).
 
-### Serviços
+2. Gestão de Profissionais (RN-PRO)
+RN-PRO-01 (Associação de Especialidades): Cada profissional cadastrado na barbearia pode estar associado a um ou mais serviços que ele está apto a realizar.
 
-- O sistema deverá apresentar os serviços oferecidos pela barbearia.
-- Cada serviço deverá possuir informações próprias, como nome, descrição e preço.
-- Os serviços deverão estar relacionados aos agendamentos realizados.
+RN-PRO-02 (Expediente e Disponibilidade): O profissional possui horários de expediente definidos (ex: terça a sábado, das 09:00 às 19:00), e o sistema não deve permitir agendamentos fora dessa faixa horária ou em seus dias de folga/férias.
 
-### Profissionais
+RN-PRO-03 (Exclusão Lógica): Um profissional que possua agendamentos futuros vinculados não pode ser excluído diretamente do sistema; seu perfil deve ser desativado (inativo).
 
-- O sistema deverá permitir o gerenciamento dos profissionais da barbearia.
-- Os profissionais deverão estar associados aos atendimentos realizados.
-- A disponibilidade de horários deverá considerar a agenda de cada profissional.
+3. Catálogo de Serviços (RN-SER)
+RN-SER-01 (Atributos Obrigatórios): Todo serviço oferecido deve conter obrigatoriamente: Nome, Descrição, Preço (em formato monetário R$) e Duração estimada (em minutos).
 
-### Agendamentos
+RN-SER-02 (Status de Atendimento): Apenas serviços com status Ativo podem ser selecionados pelos clientes no momento de realizar um novo agendamento.
 
-- O sistema deverá permitir a solicitação de agendamentos.
-- Cada agendamento deverá estar relacionado a um cliente, profissional e serviço.
-- O sistema deverá evitar conflitos de horários para um mesmo profissional.
-- Os agendamentos deverão possuir informações de data, horário e situação.
+4. Agendamentos e Horários (RN-AGE)
+RN-AGE-01 (Composição do Agendamento): Todo agendamento deve estar obrigatoriamente vinculado a:
+
+Um Cliente (quem solicitou).
+
+Um Profissional (quem irá executar).
+
+Pelo menos um Serviço (o que será feito).
+
+Uma Data e Horário de início.
+
+RN-AGE-02 (Prevenção de Conflito de Horários): O sistema não pode permitir que o mesmo profissional possua dois agendamentos confirmados no mesmo intervalo de tempo (calculado com base na soma da duração dos serviços).
+
+RN-AGE-03 (Cálculo Automático de Término): O horário de término do agendamento deve ser calculado automaticamente pelo sistema somando a duração estimada do serviço escolhido ao horário de início.
+
+RN-AGE-04 (Antecedência Mínima para Agendamento): Não será permitido realizar agendamentos retroativos (em datas/horários passados) ou com menos de X minutos de antecedência (conforme regra de conforto do estabelecimento).
+
+RN-AGE-05 (Política de Cancelamento):
+
+O cliente poderá solicitar o cancelamento do seu agendamento através da plataforma.
+
+Agendamentos cancelados liberam imediatamente o horário na agenda do profissional correspondente.
+
+RN-AGE-06 (Ciclo de Vida do Agendamento): Um agendamento deve transitar pelos seguintes status no sistema: Pendente (ou Agendado), Confirmado, Concluído e Cancelado.
+
+5. Segurança, Acessos e Usuários (RN-SEG)
+RN-SEG-01 (Níveis de Acesso / Perfis): O sistema deve diferenciar os usuários por papéis (Roles):
+
+Cliente: Acessa a vitrine, realiza agendamentos e visualiza o próprio histórico.
+
+Barbeiro/Profissional: Visualiza sua própria agenda e status dos atendimentos.
+
+Administrador / Proprietário: Possui controle total sobre o cadastro de serviços, profissionais, relatórios e todos os agendamentos da barbearia.
+
+RN-SEG-02 (Proteção de Senhas): Nenhuma senha de usuário poderá ser armazenada em texto plano no banco de dados MySQL; obrigatoriamente deve ser utilizada criptografia de mão única com funções seguras de hash em PHP (como password_hash() e password_verify()).
+
+RN-SEG-03 (Validação em Duas Camadas): Toda validação crítica de regras de negócio (como checagem de conflito de horários e unicidade de e-mail) realizada no Front-end com JavaScript deve ser revalidada obrigatoriamente no Back-end (PHP) para garantir a integridade dos dados e evitar burlas.
 
 
 ## 🎨 Identidade visual
