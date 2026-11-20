@@ -33,27 +33,27 @@
 
     // Páginas que exigem o cliente de demonstração. Visitante é levado ao login.
     const SOMENTE_CLIENTE = new Set([
-        'inicio-logado.html', 'pontuacao.html', 'meu-plano.html', 'rotine.html', 'meuPerfil.html',
-        'meusAgendamentos.html', 'notificacao.html', 'seguranca.html', 'privacidadeConta.html',
-        'privacidadeContaConfirmar.html', 'sair-da-conta.html'
+        'inicio-logado.php', 'pontuacao.php', 'meu-plano.php', 'rotine.php', 'meuPerfil.php',
+        'meusAgendamentos.php', 'notificacao.php', 'seguranca.php', 'privacidadeConta.php',
+        'privacidadeContaConfirmar.php', 'sair-da-conta.php'
     ]);
 
     // Telas "não logado": quem já entrou vê a versão da própria conta.
     const SOMENTE_VISITANTE = {
-        'visitante-minha-rotina.html': 'rotine.html',
-        'visitante-meu-perfil.html': 'meuPerfil.html',
-        'visitante-alterar-foto.html': 'meuPerfil.html',
-        'visitante-meus-agendamentos.html': 'meusAgendamentos.html',
-        'visitante-enderecos.html': 'rotine.html',
-        'visitante-seguranca.html': 'seguranca.html',
-        'visitante-notificacoes.html': 'notificacao.html',
-        'visitante-privacidade.html': 'privacidadeConta.html',
-        'sessao-encerrada.html': 'inicio-logado.html'
+        'visitante-minha-rotina.php': 'rotine.php',
+        'visitante-meu-perfil.php': 'meuPerfil.php',
+        'visitante-alterar-foto.php': 'meuPerfil.php',
+        'visitante-meus-agendamentos.php': 'meusAgendamentos.php',
+        'visitante-enderecos.php': 'rotine.php',
+        'visitante-seguranca.php': 'seguranca.php',
+        'visitante-notificacoes.php': 'notificacao.php',
+        'visitante-privacidade.php': 'privacidadeConta.php',
+        'sessao-encerrada.php': 'inicio-logado.php'
     };
 
     const html = document.documentElement;
     const caminho = decodeURIComponent(window.location.pathname);
-    const pagina = caminho.split('/').pop() || 'index.html';
+    const pagina = caminho.split('/').pop() || 'index.php';
     // O painel administrativo tem contexto e login próprios.
     const areaAdmin = /\/admin\//.test(caminho);
 
@@ -78,7 +78,7 @@
     /* ---------- Proteção das páginas ---------- */
     if (!areaAdmin) {
         if (!logado && SOMENTE_CLIENTE.has(pagina)) {
-            redirecionar(`login.html?destino=${encodeURIComponent(pagina)}`);
+            redirecionar(`login.php?destino=${encodeURIComponent(pagina)}`);
         } else if (logado && SOMENTE_VISITANTE[pagina]) {
             redirecionar(SOMENTE_VISITANTE[pagina]);
         }
@@ -91,8 +91,8 @@
     });
 
     /* ---------- API usada pelos formulários demonstrativos ---------- */
-    const destinoSeguro = (destino) => (destino && SOMENTE_CLIENTE.has(destino) && destino !== 'sair-da-conta.html'
-        ? destino : 'inicio-logado.html');
+    const destinoSeguro = (destino) => (destino && SOMENTE_CLIENTE.has(destino) && destino !== 'sair-da-conta.php'
+        ? destino : 'inicio-logado.php');
 
     window.SessaoDemo = Object.freeze({
         logado,
@@ -117,17 +117,17 @@
 
     // Navbar pública (Figma › wireframe › "Estilo-Barbearia" › Home).
     function topoVisitante() {
-        const naHome = pagina === 'index.html';
+        const naHome = pagina === 'index.php';
         const itens = [
-            { id: 'inicio', texto: 'Início', href: naHome ? '#inicio' : 'index.html' },
-            { id: 'servicos', texto: 'Serviços', href: naHome ? '#servicos' : 'index.html#servicos' },
-            { id: 'portfolio', texto: 'Portfólio', href: 'portfolio.html' },
-            { id: 'planos', texto: 'Meu Plano', href: naHome ? '#planos' : 'index.html#planos' }
+            { id: 'inicio', texto: 'Início', href: naHome ? '#inicio' : 'index.php' },
+            { id: 'servicos', texto: 'Serviços', href: naHome ? '#servicos' : 'index.php#servicos' },
+            { id: 'portfolio', texto: 'Portfólio', href: 'portfolio.php' },
+            { id: 'planos', texto: 'Meu Plano', href: naHome ? '#planos' : 'index.php#planos' }
         ];
         return `
 <header class="site-topo site-topo--visitante">
     <div class="site-menu">
-        <a class="site-marca" href="${naHome ? '#inicio' : 'index.html'}" aria-label="Estilo Barbearia — início">
+        <a class="site-marca" href="${naHome ? '#inicio' : 'index.php'}" aria-label="Estilo Barbearia — início">
             <img src="${raizAssets}logos/mini-logo.png" alt="" width="40" height="40">
             ESTILO
         </a>
@@ -138,7 +138,7 @@
             <nav aria-label="Navegação principal">
                 <ul class="site-links">${itens.map((i) => link(i, (i.id === 'inicio' && naHome) || paginaDo(i.href) === pagina)).join('')}</ul>
             </nav>
-            <a class="site-cta" href="login.html">Entrar/Registrar</a>
+            <a class="site-cta" href="login.php">Entrar/Registrar</a>
         </div>
     </div>
 </header>`;
@@ -147,18 +147,18 @@
     // Navbar da área do cliente (Figma › "estilo-barbearia-logado-usuario-comum" › Header-Section).
     function topoCliente() {
         const itens = [
-            { id: 'inicio', texto: 'Início', href: 'inicio-logado.html' },
-            { id: 'servicos', texto: 'Serviços', href: 'escolha-serviço.html' },
-            { id: 'pontuacao', texto: 'Pontuação', href: 'pontuacao.html' },
+            { id: 'inicio', texto: 'Início', href: 'inicio-logado.php' },
+            { id: 'servicos', texto: 'Serviços', href: 'escolha-serviço.php' },
+            { id: 'pontuacao', texto: 'Pontuação', href: 'pontuacao.php' },
             // No Figma, "Resgatar" leva à troca de pontos: seção "Resgate suas recompensas".
-            { id: 'resgatar', texto: 'Resgatar', href: 'inicio-logado.html#recompensas' },
-            { id: 'portfolio', texto: 'Portfólio', href: 'portfolio.html' },
-            { id: 'planos', texto: 'Meu Plano', href: 'meu-plano.html' }
+            { id: 'resgatar', texto: 'Resgatar', href: 'inicio-logado.php#recompensas' },
+            { id: 'portfolio', texto: 'Portfólio', href: 'portfolio.php' },
+            { id: 'planos', texto: 'Meu Plano', href: 'meu-plano.php' }
         ];
         return `
 <header class="site-topo site-topo--logado">
     <div class="site-menu">
-        <a class="site-marca" href="inicio-logado.html" aria-label="Estilo Barbearia — início">
+        <a class="site-marca" href="inicio-logado.php" aria-label="Estilo Barbearia — início">
             <span class="marca-icone"><img src="${raizAssets}icons/logado/logo-circulo-x.svg" alt="" width="24" height="24"></span>
             ESTILO BARBEARIA
         </a>
@@ -174,11 +174,11 @@
                     <img src="${raizAssets}icons/logado/estrela-topo.svg" alt="" width="14" height="14">
                     ${esc(CLIENTE.pontos)} PTS
                 </span>
-                <a class="usuario-dados" href="rotine.html" aria-label="Minha conta: ${esc(CLIENTE.nome)}, ${esc(CLIENTE.nivel)}">
+                <a class="usuario-dados" href="rotine.php" aria-label="Minha conta: ${esc(CLIENTE.nome)}, ${esc(CLIENTE.nivel)}">
                     <strong>${esc(CLIENTE.nome)}</strong>
                     <span>${esc(CLIENTE.nivel.toUpperCase())}</span>
                 </a>
-                <a class="usuario-foto" href="rotine.html" aria-hidden="true" tabindex="-1">
+                <a class="usuario-foto" href="rotine.php" aria-hidden="true" tabindex="-1">
                     <img src="${raizAssets}images/logado/${CLIENTE.avatar}" alt="" width="40" height="40">
                 </a>
             </div>
@@ -191,15 +191,15 @@
     // frame "Meus agendamentos" do Figma), com gaveta em telas menores.
     function menuCliente(ativo) {
         const itens = [
-            { id: 'rotina', texto: 'Minha rotina', href: 'rotine.html', icone: 'rotina' },
-            { id: 'perfil', texto: 'Meu perfil', href: 'meuPerfil.html', icone: 'perfil' },
-            { id: 'agendamentos', texto: 'Meus agendamentos', href: 'meusAgendamentos.html', icone: 'agendamentos' },
+            { id: 'rotina', texto: 'Minha rotina', href: 'rotine.php', icone: 'rotina' },
+            { id: 'perfil', texto: 'Meu perfil', href: 'meuPerfil.php', icone: 'perfil' },
+            { id: 'agendamentos', texto: 'Meus agendamentos', href: 'meusAgendamentos.php', icone: 'agendamentos' },
             { id: 'enderecos', texto: 'Endereços', href: null, icone: 'enderecos' },
-            { id: 'plano', texto: 'Meu plano', href: 'meu-plano.html', icone: 'planos' },
-            { id: 'pontuacao', texto: 'Pontuação', href: 'pontuacao.html', icone: 'beneficios' },
-            { id: 'seguranca', texto: 'Segurança', href: 'seguranca.html', icone: 'seguranca' },
-            { id: 'notificacoes', texto: 'Notificações', href: 'notificacao.html', icone: 'notificacoes' },
-            { id: 'privacidade', texto: 'Privacidade e conta', href: 'privacidadeConta.html', icone: 'privacidade' }
+            { id: 'plano', texto: 'Meu plano', href: 'meu-plano.php', icone: 'planos' },
+            { id: 'pontuacao', texto: 'Pontuação', href: 'pontuacao.php', icone: 'beneficios' },
+            { id: 'seguranca', texto: 'Segurança', href: 'seguranca.php', icone: 'seguranca' },
+            { id: 'notificacoes', texto: 'Notificações', href: 'notificacao.php', icone: 'notificacoes' },
+            { id: 'privacidade', texto: 'Privacidade e conta', href: 'privacidadeConta.php', icone: 'privacidade' }
         ];
         const item = (i) => {
             const icone = `<span class="mc-icone mc-i-${i.icone}" aria-hidden="true"></span>`;
@@ -208,7 +208,7 @@
             return `<a class="mc-link" href="${i.href}"${i.id === ativo ? ' aria-current="page"' : ''}>${icone}${esc(i.texto)}</a>`;
         };
         const marca = `
-        <a class="mc-marca" href="inicio-logado.html" aria-label="Estilo Barbearia — início">
+        <a class="mc-marca" href="inicio-logado.php" aria-label="Estilo Barbearia — início">
             <span class="mc-emblema"><span class="mc-icone mc-i-tesoura" aria-hidden="true"></span></span>
             <span class="mc-marca-nome">ESTILO<br>BARBEARIA</span>
         </a>`;
@@ -221,8 +221,8 @@
 <aside class="mc-barra" id="menu-conta">${marca}
     <nav class="mc-nav" aria-label="Navegação da conta">${itens.map(item).join('')}</nav>
     <div class="mc-acoes">
-        <a class="mc-botao" href="inicio-logado.html"><span class="mc-icone mc-i-voltar" aria-hidden="true"></span>Voltar ao início</a>
-        <a class="mc-botao mc-botao--ouro" href="sair-da-conta.html"><span class="mc-icone mc-i-sair" aria-hidden="true"></span>Sair da conta</a>
+        <a class="mc-botao" href="inicio-logado.php"><span class="mc-icone mc-i-voltar" aria-hidden="true"></span>Voltar ao início</a>
+        <a class="mc-botao mc-botao--ouro" href="sair-da-conta.php"><span class="mc-icone mc-i-sair" aria-hidden="true"></span>Sair da conta</a>
     </div>
 </aside>
 <div class="mc-fundo" aria-hidden="true"></div>`;

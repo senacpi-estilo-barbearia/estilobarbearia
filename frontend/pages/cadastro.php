@@ -223,8 +223,8 @@
             </header>
 
             <nav class="register-tabs">
-                <a href="login.html">Entrar</a>
-                <a href="cadastro.html" class="active">Criar conta</a>
+                <a href="login.php">Entrar</a>
+                <a href="cadastro.php" class="active">Criar conta</a>
             </nav>
 
             <section class="avatar-section">
@@ -282,7 +282,7 @@
                     <a href="#">Política de Privacidade</a>.
                 </p>
 
-                <a href="login.html" class="login-link">Já tem conta? Entrar</a>
+                <a href="login.php" class="login-link">Já tem conta? Entrar</a>
             </footer>
 
         </main>

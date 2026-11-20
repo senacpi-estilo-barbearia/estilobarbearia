@@ -11,7 +11,7 @@
 
   // Agendar sempre começa pelo fluxo de escolha de serviço.
   document.querySelectorAll('.new-appointment, .schedule-button').forEach((botao) => {
-    botao.addEventListener('click', () => { window.location.href = 'escolha-serviço.html'; });
+    botao.addEventListener('click', () => { window.location.href = 'escolha-serviço.php'; });
   });
 
   // Login e cadastro demonstrativos: marcam o cliente de demonstração (js/navegacao.js).
@@ -21,7 +21,7 @@
       event.preventDefault();
       if (!formulario.reportValidity()) return;
       if (window.SessaoDemo) window.SessaoDemo.entrar();
-      else window.location.href = 'inicio-logado.html';
+      else window.location.href = 'inicio-logado.php';
     });
   });
 

@@ -650,9 +650,9 @@
         <!-- BOTÕES -->
         <div class="navigation-buttons">
 
-            <a href="index.html" data-href-cliente="inicio-logado.html" class="btn-back">Voltar</a>
+            <a href="index.php" data-href-cliente="inicio-logado.php" class="btn-back">Voltar</a>
 
-            <a href="escolha-profissional.html" class="btn-next">PRÓXIMO →</a>
+            <a href="escolha-profissional.php" class="btn-next">PRÓXIMO →</a>
 
         </div>
 

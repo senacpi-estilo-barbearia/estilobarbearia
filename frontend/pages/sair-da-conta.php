@@ -34,7 +34,7 @@
                 <section class="painel" aria-labelledby="sair-titulo">
                     <div class="cartao-topo">
                         <span class="emblema"><span class="icone i-sair-grande" aria-hidden="true"></span></span>
-                        <a class="fechar" href="rotine.html" data-voltar aria-label="Fechar e permanecer na conta"><span class="icone i-fechar" aria-hidden="true"></span></a>
+                        <a class="fechar" href="rotine.php" data-voltar aria-label="Fechar e permanecer na conta"><span class="icone i-fechar" aria-hidden="true"></span></a>
                     </div>
                     <div class="acesso-texto">
                         <h2 id="sair-titulo">Já vai, Rafael?</h2>
@@ -50,8 +50,8 @@
                     <p style="font-size:14px;line-height:1.5">Sua conta continuará existindo. Para acessar novamente seus agendamentos e configurações, será necessário entrar.</p>
                     <hr class="divisor">
                     <div class="acoes">
-                        <a class="btn-ouro" href="rotine.html" data-voltar>Permanecer na conta</a>
-                        <a class="btn" href="sessao-encerrada.html" data-sair-demo><span class="icone i-sair-branco" aria-hidden="true"></span>Sair e voltar ao início</a>
+                        <a class="btn-ouro" href="rotine.php" data-voltar>Permanecer na conta</a>
+                        <a class="btn" href="sessao-encerrada.php" data-sair-demo><span class="icone i-sair-branco" aria-hidden="true"></span>Sair e voltar ao início</a>
                     </div>
                 </section>
             </div>

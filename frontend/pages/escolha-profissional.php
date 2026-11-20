@@ -638,9 +638,9 @@
             <!-- BOTÕES -->
             <div class="navigation-buttons">
 
-                <a href="escolha-serviço.html" class="btn-back">Voltar</a>
+                <a href="escolha-serviço.php" class="btn-back">Voltar</a>
 
-                <a href="escolha-data.html" class="btn-next">PRÓXIMO →</a>
+                <a href="escolha-data.php" class="btn-next">PRÓXIMO →</a>
 
             </div>
 

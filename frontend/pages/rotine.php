@@ -49,7 +49,7 @@
 
                 <p>Corte + Barba · Lucas “Razor”</p>
 
-                <button class="card-button" data-href="meusAgendamentos.html">
+                <button class="card-button" data-href="meusAgendamentos.php">
                     Ver detalhes
                 </button>
 
@@ -63,7 +63,7 @@
 
                 <p>Último em 30 jul · 45 min</p>
 
-                <button class="card-button" data-href="escolha-serviço.html">
+                <button class="card-button" data-href="escolha-serviço.php">
                     Agendar novamente
                 </button>
 

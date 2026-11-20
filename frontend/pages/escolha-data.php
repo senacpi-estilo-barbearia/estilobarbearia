@@ -623,11 +623,11 @@
         <!-- BOTÕES -->
         <div class="navigation-buttons">
 
-            <a class="button button-back" href="escolha-profissional.html">
+            <a class="button button-back" href="escolha-profissional.php">
                 Voltar
             </a>
 
-            <a class="button button-next" href="escolha-horario.html">
+            <a class="button button-next" href="escolha-horario.php">
                 Próximo <span>→</span>
             </a>
 

@@ -39,7 +39,7 @@
 
     <div class="summary">
       <p>1 próximo agendamento · 3 no histórico</p>
-      <a class="btn-outline" href="escolha-serviço.html">Novo agendamento</a>
+      <a class="btn-outline" href="escolha-serviço.php">Novo agendamento</a>
     </div>
 
     <section class="panel next-appointment" aria-labelledby="proximo-titulo">

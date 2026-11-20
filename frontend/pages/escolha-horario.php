@@ -612,11 +612,11 @@
         <!-- NAVEGAÇÃO -->
         <div class="navigation-buttons">
 
-            <a href="escolha-data.html" class="btn btn-back">
+            <a href="escolha-data.php" class="btn btn-back">
                 Voltar
             </a>
 
-            <a class="btn btn-next" href="Finalização-de-agendamento.html">
+            <a class="btn btn-next" href="Finalização-de-agendamento.php">
                 Confirmar Agendamento
                 <span>✓</span>
             </a>

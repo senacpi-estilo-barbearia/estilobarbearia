@@ -28,7 +28,7 @@
                     <p class="slogan">Corte, Estilo e Atitude</p>
                 </div>
             </div>
-            <a class="hero-acao" href="escolha-serviço.html">Fazer Agendamento</a>
+            <a class="hero-acao" href="escolha-serviço.php">Fazer Agendamento</a>
         </section>
 
         <section class="servicos" id="servicos" aria-labelledby="titulo-servicos">
@@ -47,7 +47,7 @@
                         <p>Corte de cabelo tradicional à máquina ou tesoura, finalizado com lavagem e pomada modeladora.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">30 minutos</span>
-                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Corte Simples</span></a>
+                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Corte Simples</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -58,7 +58,7 @@
                         <p>Barboterapia premium com toalha quente, óleo hidratante, massagem facial e navalha afiada.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">25 minutos</span>
-                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Barba Completa</span></a>
+                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Barba Completa</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -69,7 +69,7 @@
                         <p>O combo clássico de respeito. Alinhamento de cabelo e barba completo com toalha quente inclusa.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">50 minutos</span>
-                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Corte + Barba</span></a>
+                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Corte + Barba</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -80,7 +80,7 @@
                         <p>Corte premium, barba detalhada e design de sobrancelha para um visual totalmente renovado.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">60 minutos</span>
-                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Combo Imperial</span></a>
+                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Combo Imperial</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -91,7 +91,7 @@
                         <p>Atendimento paciente e especializado para crianças. Estilo garantido com muita descontração.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">30 minutos</span>
-                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Corte Infantil</span></a>
+                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Corte Infantil</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -102,7 +102,7 @@
                         <p>Camuflagem de fios brancos e preenchimento de falhas na barba com pigmento importado de longa duração.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">40 minutos</span>
-                            <a class="agendar" href="escolha-serviço.html">Agendar<span class="sr-only"> Pigmentação</span></a>
+                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Pigmentação</span></a>
                         </div>
                     </li>
                 </ul>
@@ -128,7 +128,7 @@
                     <p>Informe seus dados e confirme seu agendamento</p>
                 </li>
             </ol>
-            <a class="btn-destaque" href="escolha-serviço.html">Iniciar agora</a>
+            <a class="btn-destaque" href="escolha-serviço.php">Iniciar agora</a>
         </section>
 
 
@@ -155,7 +155,7 @@
                             <li><span>Indicação de amigo</span><strong>—</strong></li>
                             <li><span>Benefício de aniversário</span><strong>5% OFF</strong></li>
                         </ul>
-                        <a class="assinar" href="login.html" data-href-cliente="meu-plano.html">Assinar<span class="sr-only"> o plano Bronze</span></a>
+                        <a class="assinar" href="login.php" data-href-cliente="meu-plano.php">Assinar<span class="sr-only"> o plano Bronze</span></a>
                     </div>
                 </li>
                 <li class="plano plano--prata">
@@ -175,7 +175,7 @@
                             <li><span>Indicação de amigo</span><strong>5% desc.</strong></li>
                             <li><span>Benefício de aniversário</span><strong>15% OFF</strong></li>
                         </ul>
-                        <a class="assinar" href="login.html" data-href-cliente="meu-plano.html">Assinar<span class="sr-only"> o plano Prata</span></a>
+                        <a class="assinar" href="login.php" data-href-cliente="meu-plano.php">Assinar<span class="sr-only"> o plano Prata</span></a>
                     </div>
                 </li>
                 <li class="plano plano--ouro">
@@ -196,7 +196,7 @@
                             <li><span>Indicação de amigo</span><strong>10% desc.</strong></li>
                             <li><span>Benefício de aniversário</span><strong>Serviço grátis</strong></li>
                         </ul>
-                        <a class="assinar" href="login.html" data-href-cliente="meu-plano.html">Assinar<span class="sr-only"> o plano Ouro</span></a>
+                        <a class="assinar" href="login.php" data-href-cliente="meu-plano.php">Assinar<span class="sr-only"> o plano Ouro</span></a>
                     </div>
                 </li>
             </ul>
@@ -239,76 +239,14 @@
             </ul>
         </section>
 
-        <section class="local" id="contato" aria-labelledby="titulo-local">
-            <h2 id="titulo-local">Onde tradição encontra estilo</h2>
-            <div class="local-grade">
-                <div class="mapa">
-                    <img src="../assets/images/home/mapa.jpg" alt="Mapa da região da Consolação com a localização da Estilo Barbearia" width="780" height="620" loading="lazy">
-                    <div class="rota">
-                        <p>Rua Augusta, 1420 · Consolação, São Paulo</p>
-                        <a href="https://www.google.com/maps/place/R.+Augusta,+1420+-+Consola%C3%A7%C3%A3o,+S%C3%A3o+Paulo+-+SP,+01304-001/@-23.5561429,-46.6582506,19z" target="_blank" rel="noopener noreferrer">Traçar rota<span class="sr-only"> (abre o Google Maps em nova aba)</span></a>
-                    </div>
-                </div>
-                <div class="local-info">
-                    <address class="cartao-info">
-                        <h3>Endereço</h3>
-                        <p>Rua Augusta, 1420 — Consolação<br>São Paulo — SP · 01304-001</p>
-                    </address>
-                    <div class="horarios">
-                        <h3>Horário de funcionamento</h3>
-                        <ul>
-                            <li>Segunda à sexta : 08h00 - 20h00</li>
-                            <li>Sábado as : 08h00 - 16h00</li>
-                            <li>Intervalo 13h00 - 14h00</li>
-                        </ul>
-                        <p class="fechado">Domingo fechado</p>
-                    </div>
-                    <div class="cartao-info">
-                        <h3>Contato direto</h3>
-                        <p>WhatsApp: (11) 99876-5432<br><a href="mailto:contato@estilobarbearia.com.br">contato@estilobarbearia.com.br</a></p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <?php require __DIR__ . '/../components/secao-localizacao.php'; ?>
     </main>
 
     <a class="whatsapp-flutuante" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp (abre em nova aba)">
         <img src="../assets/icons/home/whatsapp.png" alt="" width="44" height="44">
     </a>
 
-    <footer class="site-rodape">
-        <div class="site-rodape-interno">
-            <div class="rodape-colunas">
-                <section class="sobre">
-                    <h2>Estilo Barbearia</h2>
-                    <p>Desde 2018 moldando a autoestima e reforçando a masculinidade moderna de nossos clientes na base da navalha e da excelência.</p>
-                </section>
-                <section>
-                    <h2>Horários de Funcionamento</h2>
-                    <ul>
-                        <li>Segunda a Sexta: 09h às 20h</li>
-                        <li>Sábado: 09h às 18h</li>
-                        <li>Domingo: Fechado</li>
-                    </ul>
-                </section>
-                <section>
-                    <h2>Contato &amp; Localização</h2>
-                    <ul>
-                        <li><address>Rua Augusta, 1420 - Consolação, São Paulo - SP</address></li>
-                        <li class="whatsapp">WhatsApp: (11) 99876-5432</li>
-                    </ul>
-                </section>
-            </div>
-            <div class="rodape-direitos">
-                <p>© 2026 Estilo Barbearia. Todos os direitos reservados.</p>
-                <!-- Endereços dos perfis ainda não definidos no Figma: adicionar href quando disponíveis. -->
-                <ul aria-label="Redes sociais">
-                    <li class="destaque">Instagram</li>
-                    <li>Facebook</li>
-                </ul>
-            </div>
-        </div>
-    </footer>
+    <?php require __DIR__ . '/../components/rodape-site.php'; ?>
 
     <script src="../js/site.js" defer></script>
 </body>

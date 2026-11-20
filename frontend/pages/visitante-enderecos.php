@@ -16,37 +16,7 @@
 </head>
 <body>
     <div class="conta">
-        <header class="conta-topo">
-            <a class="marca" href="index.html" aria-label="Estilo Barbearia — início">
-                <span class="marca-emblema"><span class="icone i-tesoura" style="--tamanho:20px" aria-hidden="true"></span></span>
-                <span class="marca-nome">ESTILO<br>BARBEARIA</span>
-            </a>
-            <button class="botao-menu" type="button" aria-controls="menu-conta" aria-expanded="false">
-                <span></span><span class="sr-only">Abrir menu</span>
-            </button>
-        </header>
-
-        <aside class="conta-barra" id="menu-conta">
-            <a class="marca" href="index.html" aria-label="Estilo Barbearia — início">
-                <span class="marca-emblema"><span class="icone i-tesoura" style="--tamanho:20px" aria-hidden="true"></span></span>
-                <span class="marca-nome">ESTILO<br>BARBEARIA</span>
-            </a>
-            <nav class="conta-nav" aria-label="Navegação da conta">
-                <a href="visitante-minha-rotina.html"><span class="icone i-rotina" aria-hidden="true"></span>Minha rotina</a>
-                <a href="visitante-meu-perfil.html"><span class="icone i-perfil" aria-hidden="true"></span>Meu perfil</a>
-                <a href="visitante-meus-agendamentos.html"><span class="icone i-agendamentos" aria-hidden="true"></span>Meus agendamentos</a>
-                <a href="visitante-enderecos.html" aria-current="page"><span class="icone i-enderecos" aria-hidden="true"></span>Endereços</a>
-                <a href="index.html#planos"><span class="icone i-planos" aria-hidden="true"></span>Conhecer planos</a>
-                <a href="visitante-seguranca.html"><span class="icone i-seguranca" aria-hidden="true"></span>Segurança</a>
-                <a href="visitante-notificacoes.html"><span class="icone i-notificacoes" aria-hidden="true"></span>Notificações</a>
-                <a href="visitante-privacidade.html"><span class="icone i-privacidade" aria-hidden="true"></span>Privacidade e conta</a>
-            </nav>
-            <div class="conta-barra-acoes">
-                <a class="barra-botao barra-botao--voltar" href="index.html"><span class="icone i-voltar" style="--tamanho:20px" aria-hidden="true"></span>Voltar ao início</a>
-                <a class="barra-botao barra-botao--ouro" href="login.html"><span class="icone i-entrar" style="--tamanho:14px" aria-hidden="true"></span><span>Entrar / Criar conta</span></a>
-            </div>
-        </aside>
-        <div class="conta-fundo" aria-hidden="true"></div>
+        <?php $menuVisitanteAtivo = 'enderecos'; require __DIR__ . '/../components/menu-visitante.php'; ?>
 
         <main class="conta-conteudo" id="conteudo">
             <div class="conta-cabecalho">
@@ -74,8 +44,8 @@
                     <p>Consulte, cadastre ou atualize endereços somente depois de entrar na conta. Nenhum endereço pode ser salvo como visitante.</p>
                 </div>
                 <div class="acoes">
-                    <a class="btn-ouro" href="login.html">Entrar na conta</a>
-                    <a class="btn" href="cadastro.html">Criar conta</a>
+                    <a class="btn-ouro" href="login.php">Entrar na conta</a>
+                    <a class="btn" href="cadastro.php">Criar conta</a>
                 </div>
             </section>
             </div>
@@ -83,7 +53,7 @@
             <section class="painel">
                     <h2>Você pode continuar explorando</h2>
                     <p>Conheça os serviços e os profissionais da Estilo Barbearia sem acessar os dados da sua conta.</p>
-                    <a class="btn" href="index.html">Conhecer a barbearia</a>
+                    <a class="btn" href="index.php">Conhecer a barbearia</a>
                 </section>
         </main>
     </div>

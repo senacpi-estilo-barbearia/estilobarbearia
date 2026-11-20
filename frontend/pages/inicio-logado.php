@@ -153,76 +153,14 @@
             </div>
         </section>
 
-        <section class="local" id="contato" aria-labelledby="titulo-local">
-            <h2 id="titulo-local">Onde tradição encontra estilo</h2>
-            <div class="local-grade">
-                <div class="mapa">
-                    <img src="../assets/images/home/mapa.jpg" alt="Mapa da região da Consolação com a localização da Estilo Barbearia" width="780" height="620" loading="lazy">
-                    <div class="rota">
-                        <p>Rua Augusta, 1420 · Consolação, São Paulo</p>
-                        <a href="https://www.google.com/maps/place/R.+Augusta,+1420+-+Consola%C3%A7%C3%A3o,+S%C3%A3o+Paulo+-+SP,+01304-001/@-23.5561429,-46.6582506,19z" target="_blank" rel="noopener noreferrer">Traçar rota<span class="sr-only"> (abre o Google Maps em nova aba)</span></a>
-                    </div>
-                </div>
-                <div class="local-info">
-                    <address class="cartao-info">
-                        <h3>Endereço</h3>
-                        <p>Rua Augusta, 1420 — Consolação<br>São Paulo — SP · 01304-001</p>
-                    </address>
-                    <div class="horarios">
-                        <h3>Horário de funcionamento</h3>
-                        <ul>
-                            <li>Segunda à sexta : 08h00 - 20h00</li>
-                            <li>Sábado as : 08h00 - 16h00</li>
-                            <li>Intervalo 13h00 - 14h00</li>
-                        </ul>
-                        <p class="fechado">Domingo fechado</p>
-                    </div>
-                    <div class="cartao-info">
-                        <h3>Contato direto</h3>
-                        <p>WhatsApp: (11) 99876-5432<br><a href="mailto:contato@estilobarbearia.com.br">contato@estilobarbearia.com.br</a></p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <?php require __DIR__ . '/../components/secao-localizacao.php'; ?>
     </main>
 
     <a class="whatsapp-flutuante" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp (abre em nova aba)">
         <img src="../assets/icons/home/whatsapp.png" alt="" width="44" height="44">
     </a>
 
-    <footer class="site-rodape">
-        <div class="site-rodape-interno">
-            <div class="rodape-colunas">
-                <section class="sobre">
-                    <h2>Estilo Barbearia</h2>
-                    <p>Desde 2018 moldando a autoestima e reforçando a masculinidade moderna de nossos clientes na base da navalha e da excelência.</p>
-                </section>
-                <section>
-                    <h2>Horários de Funcionamento</h2>
-                    <ul>
-                        <li>Segunda a Sexta: 09h às 20h</li>
-                        <li>Sábado: 09h às 18h</li>
-                        <li>Domingo: Fechado</li>
-                    </ul>
-                </section>
-                <section>
-                    <h2>Contato &amp; Localização</h2>
-                    <ul>
-                        <li><address>Rua Augusta, 1420 - Consolação, São Paulo - SP</address></li>
-                        <li class="whatsapp">WhatsApp: (11) 99876-5432</li>
-                    </ul>
-                </section>
-            </div>
-            <div class="rodape-direitos">
-                <p>© 2026 Estilo Barbearia. Todos os direitos reservados.</p>
-                <!-- Endereços dos perfis ainda não definidos no Figma: adicionar href quando disponíveis. -->
-                <ul aria-label="Redes sociais">
-                    <li class="destaque">Instagram</li>
-                    <li>Facebook</li>
-                </ul>
-            </div>
-        </div>
-    </footer>
+    <?php require __DIR__ . '/../components/rodape-site.php'; ?>
 
     <script src="../js/site.js" defer></script>
     <script src="../js/main.js" defer></script>

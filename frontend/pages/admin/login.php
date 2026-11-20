@@ -18,7 +18,7 @@
 <body class="admin">
     <div class="login-admin">
         <section class="login-apresentacao" aria-label="Estilo Barbearia — área do administrador">
-            <a class="marca" href="../index.html" aria-label="Estilo Barbearia — início">
+            <a class="marca" href="../index.php" aria-label="Estilo Barbearia — início">
                 <span class="marca-emblema"><span class="icone i-admin-tesoura" style="--tamanho:20px" aria-hidden="true"></span></span>
                 <span class="marca-nome">ESTILO<br>BARBEARIA</span>
             </a>
@@ -33,9 +33,9 @@
         </section>
 
         <main class="login-acesso" id="conteudo">
-            <a class="voltar-site" href="../index.html"><span aria-hidden="true">←</span>&nbsp;Voltar para o site</a>
+            <a class="voltar-site" href="../index.php"><span aria-hidden="true">←</span>&nbsp;Voltar para o site</a>
 
-            <form class="login-formulario" id="form-login-admin" action="agendamentos.html" novalidate>
+            <form class="login-formulario" id="form-login-admin" action="agendamentos.php" novalidate>
                 <span class="restrito">ACESSO RESTRITO</span>
                 <h2>Bem-vindo de volta</h2>
                 <p>Entre com sua conta de administrador para gerenciar a Estilo Barbearia.</p>

@@ -216,7 +216,7 @@
 <body>
 
   <!-- Botão Voltar (Seta) -->
-  <a class="back-arrow-btn" href="escolha-horario.html" aria-label="Voltar">
+  <a class="back-arrow-btn" href="escolha-horario.php" aria-label="Voltar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="19" y1="12" x2="5" y2="12"></line>
       <polyline points="12 19 5 12 12 5"></polyline>
@@ -258,7 +258,7 @@
       </div>
 
       <!-- Botão para Voltar -->
-      <a class="btn-primary" href="index.html" data-href-cliente="inicio-logado.html">
+      <a class="btn-primary" href="index.php" data-href-cliente="inicio-logado.php">
         Voltar à página inicial
       </a>
     </div>
