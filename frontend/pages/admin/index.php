@@ -77,11 +77,10 @@ function escapar(string $valor): string
                 <small>Em breve</small>
             </span>
 
-            <span class="nav-item disabled" aria-disabled="true">
+            <a href="clientes.php" class="nav-item">
                 <span>♙</span>
                 Clientes
-                <small>Em breve</small>
-            </span>
+            </a>
 
             <span class="nav-item disabled" aria-disabled="true">
                 <span>✂</span>

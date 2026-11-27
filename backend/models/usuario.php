@@ -101,4 +101,63 @@ class Usuario {
         ]);
     }
 
+    // Listar todos os clientes
+    public function listarClientes(): array
+    {
+        $sql = "SELECT
+                    id,
+                    nome_completo,
+                    nome_usuario,
+                    telefone,
+                    data_nascimento,
+                    email
+                FROM usuarios
+                WHERE tipo = 'cliente'
+                ORDER BY nome_completo ASC";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Atualizar dados de um cliente
+    public function atualizarCliente(int $id, array $dados): bool
+    {
+        $sql = "UPDATE usuarios SET
+                    nome_completo = :nome_completo,
+                    nome_usuario = :nome_usuario,
+                    telefone = :telefone,
+                    data_nascimento = :data_nascimento,
+                    email = :email
+                WHERE id = :id
+                AND tipo = 'cliente'";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([
+            ':nome_completo' => $dados['nome_completo'],
+            ':nome_usuario' => $dados['nome_usuario'] ?: null,
+            ':telefone' => $dados['telefone'] ?: null,
+            ':data_nascimento' => $dados['data_nascimento'] ?: null,
+            ':email' => $dados['email'],
+            ':id' => $id
+        ]);
+    }
+    
+    // Excluir um cliente
+    public function excluirCliente(int $id): bool
+    {
+        $sql = "DELETE FROM usuarios
+                WHERE id = :id
+                AND tipo = 'cliente'";
+    
+        $stmt = $this->pdo->prepare($sql);
+    
+        $stmt->execute([
+            ':id' => $id
+        ]);
+    
+        return $stmt->rowCount() > 0;
+    }
 }
