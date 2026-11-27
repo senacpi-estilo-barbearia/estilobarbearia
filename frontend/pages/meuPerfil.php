@@ -238,7 +238,7 @@ $inicial = function_exists('mb_substr')
                 Meu perfil
             </a>
 
-            <a href="meusAgendamentos.html" class="nav-item">
+            <a href="meusAgendamentos.php" class="nav-item">
                 <span>▣</span>
                 Meus agendamentos
             </a>
