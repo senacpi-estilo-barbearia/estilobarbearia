@@ -1,11 +1,100 @@
+<?php
+
+session_start();
+
+require_once __DIR__ . '/../../backend/controllers/auth_controller.php';
+
+// Redirecionar usuários que já estão autenticados
+if (isset($_SESSION['usuario'])) {
+    if ($_SESSION['usuario']['tipo'] === 'admin') {
+        header('Location: admin/index.php');
+    } else {
+        header('Location: meuPerfil.php');
+    }
+
+    exit;
+}
+
+// Gerar token CSRF
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$mensagem = '';
+$tipoMensagem = '';
+
+$email = '';
+
+// Processar login
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $email = strtolower(trim($_POST['email'] ?? ''));
+    $senha = $_POST['senha'] ?? '';
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_token'], $token)
+    ) {
+        $mensagem = 'Solicitação inválida. Atualize a página.';
+        $tipoMensagem = 'erro';
+
+    } else {
+
+        try {
+
+            $authController = new AuthController();
+
+            $resultado = $authController->login($email, $senha);
+
+            if ($resultado['sucesso']) {
+
+                // Gerar novo token após autenticação
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+                // Redirecionar conforme o tipo de usuário
+                if ($resultado['tipo'] === 'admin') {
+                    header('Location: admin/index.php');
+                } else {
+                    header('Location: meuPerfil.php');
+                }
+
+                exit;
+
+            } else {
+
+                $mensagem = $resultado['mensagem'];
+                $tipoMensagem = 'erro';
+
+            }
+
+        } catch (PDOException $e) {
+
+            $mensagem = 'Não foi possível realizar o login. Tente novamente.';
+            $tipoMensagem = 'erro';
+
+        }
+
+    }
+}
+
+function escapar(string $valor): string
+{
+    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+}
+
+?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-sessao-real="nenhuma">
 
 <head>
     <meta charset="UTF-8">
     <script src="../js/navegacao.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Estilo Barbearia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -165,6 +254,19 @@
             text-decoration: none;
         }
 
+        .mensagem {
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .mensagem.erro {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid #dc3545;
+            color: #ff8b94;
+        }
+
         /* Botão de acesso */
         .submit-button {
             width: 100%;
@@ -264,17 +366,42 @@
                 <a href="cadastro.php">Criar conta</a>
             </nav>
 
+            <!-- Mensagens -->
+            <?php if ($mensagem !== ''): ?>
+                <div class="mensagem <?= escapar($tipoMensagem) ?>" role="alert">
+                    <?= escapar($mensagem) ?>
+                </div>
+            <?php endif; ?>
+
             <!-- Formulário -->
-            <form class="login-form" id="login-form">
+            <form class="login-form" id="login-form" method="POST" action="login.php">
+
+                <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
 
                 <div class="form-group">
                     <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" required>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="<?= escapar($email) ?>"
+                        placeholder="seuemail@exemplo.com"
+                        maxlength="191"
+                        autocomplete="username"
+                        required
+                    >
                 </div>
 
                 <div class="form-group">
                     <label for="password">Senha</label>
-                    <input type="password" id="password" name="password" required>
+                    <input
+                        type="password"
+                        id="password"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
                 </div>
 
                 <!-- Opções -->

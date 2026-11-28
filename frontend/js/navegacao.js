@@ -67,6 +67,12 @@
         } catch { /* armazenamento bloqueado: segue como visitante */ }
     };
 
+    // Páginas que só o servidor entrega a quem tem (ou não tem) login real declaram esse estado em
+    // data-sessao-real ("cliente" ou "nenhuma"): a demonstração acompanha o login real, para a
+    // área do cliente continuar navegável. Sem o atributo, vale o estado demonstrativo.
+    if (html.dataset.sessaoReal === 'cliente') gravar(true);
+    else if (html.dataset.sessaoReal === 'nenhuma') gravar(false);
+
     const logado = ler();
     html.dataset.sessao = logado ? 'cliente' : 'visitante';
 
@@ -104,7 +110,12 @@
             const destino = new URLSearchParams(window.location.search).get('destino');
             window.location.href = destinoSeguro(destino);
         },
-        sair() { gravar(false); }
+        // Encerra a demonstração e também a sessão real, caso exista (logout.php responde com um
+        // redirecionamento; o resultado não é usado).
+        sair() {
+            gravar(false);
+            try { window.fetch('logout.php', { credentials: 'same-origin', keepalive: true }).catch(() => {}); } catch { /* sem rede */ }
+        }
     });
 
     /* ---------- Modelos das navbars ---------- */

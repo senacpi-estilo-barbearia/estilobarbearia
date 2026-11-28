@@ -1,3 +1,90 @@
+<?php
+
+session_start();
+
+require_once __DIR__ . '/../../backend/controllers/auth_controller.php';
+
+// Token de proteção CSRF
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$mensagem = '';
+$tipoMensagem = '';
+
+$valores = [
+    'nome_completo' => '',
+    'telefone' => '',
+    'data_nascimento' => '',
+    'email' => ''
+];
+
+// Recuperar mensagem após redirecionamento
+if (isset($_SESSION['flash_cadastro'])) {
+    $mensagem = $_SESSION['flash_cadastro']['mensagem'];
+    $tipoMensagem = $_SESSION['flash_cadastro']['tipo'];
+
+    unset($_SESSION['flash_cadastro']);
+}
+
+// Processar formulário
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $valores = [
+        'nome_completo' => trim($_POST['nome_completo'] ?? ''),
+        'telefone' => trim($_POST['telefone'] ?? ''),
+        'data_nascimento' => trim($_POST['data_nascimento'] ?? ''),
+        'email' => strtolower(trim($_POST['email'] ?? ''))
+    ];
+
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_token'], $token)
+    ) {
+        $mensagem = 'Solicitação inválida. Atualize a página e tente novamente.';
+        $tipoMensagem = 'erro';
+
+    } else {
+
+        $authController = new AuthController();
+
+        $resultado = $authController->cadastrar([
+            'nome_completo' => $valores['nome_completo'],
+            'nome_usuario' => '',
+            'telefone' => $valores['telefone'],
+            'data_nascimento' => $valores['data_nascimento'],
+            'email' => $valores['email'],
+            'senha' => $_POST['senha'] ?? ''
+        ]);
+
+        if ($resultado['sucesso']) {
+
+            // Gerar novo token após o cadastro
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+            $_SESSION['flash_cadastro'] = [
+                'mensagem' => $resultado['mensagem'],
+                'tipo' => 'sucesso'
+            ];
+
+            header('Location: cadastro.php');
+            exit;
+
+        } else {
+            $mensagem = $resultado['mensagem'];
+            $tipoMensagem = 'erro';
+        }
+    }
+}
+
+function escapar(string $valor): string
+{
+    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+}
+
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -201,6 +288,25 @@
                 font-size: 32px;
             }
         }
+
+        .mensagem {
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .mensagem.sucesso {
+            background: rgba(46, 160, 67, 0.15);
+            border: 1px solid #2ea043;
+            color: #7ee787;
+        }
+
+        .mensagem.erro {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid #dc3545;
+            color: #ff8b94;
+        }
     </style>
     <link rel="stylesheet" href="../css/animacoes.css">
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
@@ -227,6 +333,18 @@
                 <a href="cadastro.php" class="active">Criar conta</a>
             </nav>
 
+            <?php if ($mensagem !== ''): ?>
+                <div class="mensagem <?= escapar($tipoMensagem) ?>" role="alert">
+                    <?= escapar($mensagem) ?>
+
+                    <?php if ($tipoMensagem === 'sucesso'): ?>
+                        <p style="margin-top: 8px;">
+                            <a href="login.php">Faça login para acessar sua conta.</a>
+                        </p>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+
             <section class="avatar-section">
                 <label>ESCOLHA SEU AVATAR</label>
 
@@ -238,35 +356,77 @@
                 </div>
             </section>
 
-            <form class="register-form">
+            <form class="register-form" method="POST" action="cadastro.php">
+
+                <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
 
                 <div class="form-group">
                     <label for="name">Nome completo</label>
-                    <input type="text" id="name" name="name">
+                    <input
+                        type="text"
+                        id="name"
+                        name="nome_completo"
+                        placeholder="Digite seu nome completo"
+                        value="<?= escapar($valores['nome_completo']) ?>"
+                        maxlength="150"
+                        autocomplete="name"
+                        required
+                    >
                 </div>
 
                 <div class="form-row">
 
                     <div class="form-group">
                         <label for="phone">Telefone</label>
-                        <input type="tel" id="phone" name="phone">
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="telefone"
+                            placeholder="(00) 00000-0000"
+                            value="<?= escapar($valores['telefone']) ?>"
+                            maxlength="20"
+                            autocomplete="tel"
+                        >
                     </div>
 
                     <div class="form-group">
                         <label for="birth">Data de nascimento</label>
-                        <input type="date" id="birth" name="birth">
+                        <input
+                            type="date"
+                            id="birth"
+                            name="data_nascimento"
+                            value="<?= escapar($valores['data_nascimento']) ?>"
+                            autocomplete="bday"
+                        >
                     </div>
 
                 </div>
 
                 <div class="form-group">
                     <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email">
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        value="<?= escapar($valores['email']) ?>"
+                        maxlength="191"
+                        autocomplete="email"
+                        required
+                    >
                 </div>
 
                 <div class="form-group">
                     <label for="password">Senha</label>
-                    <input type="password" id="password" name="password">
+                    <input
+                        type="password"
+                        id="password"
+                        name="senha"
+                        placeholder="Mínimo de 8 caracteres"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
                 </div>
 
                 <button type="submit" class="submit-button">

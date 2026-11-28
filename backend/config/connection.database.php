@@ -3,7 +3,7 @@
 $host = 'localhost';
 $dbname = 'estilobarbearia';
 $username = 'root'; // Altere conforme o seu usuário do MySQL
-$password = 'root';     // Altere conforme a sua senha do MySQL
+$password = '';     // Altere conforme a sua senha do MySQL
 
 try {
     // Criação da instância PDO para conexão segura

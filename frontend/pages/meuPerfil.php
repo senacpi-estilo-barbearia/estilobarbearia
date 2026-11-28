@@ -1,6 +1,172 @@
+<?php
 
+session_start();
+
+require_once __DIR__ . '/../../backend/models/usuario.php';
+
+// Verificar autenticação
+if (!isset($_SESSION['usuario'])) {
+    header('Location: login.php');
+    exit;
+}
+
+// Esta página é destinada aos clientes
+if ($_SESSION['usuario']['tipo'] !== 'cliente') {
+    header('Location: admin/index.php');
+    exit;
+}
+
+$usuarioModel = new Usuario();
+
+$idUsuario = (int) $_SESSION['usuario']['id'];
+
+// Buscar dados reais do usuário
+$usuario = $usuarioModel->buscarPorId($idUsuario);
+
+if (!$usuario) {
+    $_SESSION = [];
+    session_destroy();
+
+    header('Location: login.php');
+    exit;
+}
+
+// Token CSRF
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$mensagem = '';
+$tipoMensagem = '';
+
+// Função para proteger a saída HTML
+function escapar(string $valor): string
+{
+    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+}
+
+// Processar atualização do perfil
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (
+        !is_string($token) ||
+        !hash_equals($_SESSION['csrf_token'], $token)
+    ) {
+
+        $mensagem = 'Solicitação inválida. Atualize a página.';
+        $tipoMensagem = 'erro';
+
+    } else {
+
+        $dados = [
+            'nome_completo' => trim($_POST['nome_completo'] ?? ''),
+            'nome_usuario' => trim($_POST['nome_usuario'] ?? ''),
+            'email' => strtolower(trim($_POST['email'] ?? '')),
+            'telefone' => trim($_POST['telefone'] ?? ''),
+            'data_nascimento' => trim($_POST['data_nascimento'] ?? '')
+        ];
+
+        // Validar nome
+        if ($dados['nome_completo'] === '') {
+
+            $mensagem = 'Informe seu nome completo.';
+
+        // Validar e-mail
+        } elseif (!filter_var($dados['email'], FILTER_VALIDATE_EMAIL)) {
+
+            $mensagem = 'Informe um e-mail válido.';
+
+        // Validar nome de usuário
+        } elseif (
+            $dados['nome_usuario'] !== '' &&
+            !preg_match('/^[a-zA-Z0-9._]+$/', $dados['nome_usuario'])
+        ) {
+
+            $mensagem = 'Nome de usuário inválido.';
+
+        // Validar data
+        } elseif ($dados['data_nascimento'] !== '' && (
+            !DateTime::createFromFormat(
+                '!Y-m-d',
+                $dados['data_nascimento']
+            ) ||
+            DateTime::createFromFormat(
+                '!Y-m-d',
+                $dados['data_nascimento']
+            )->format('Y-m-d') !== $dados['data_nascimento']
+        )) {
+
+            $mensagem = 'Informe uma data de nascimento válida.';
+
+        } else {
+
+            // Verificar se o e-mail pertence a outro usuário
+            $emailExistente = $usuarioModel->buscarPorEmail(
+                $dados['email']
+            );
+
+            if (
+                $emailExistente &&
+                (int) $emailExistente['id'] !== $idUsuario
+            ) {
+
+                $mensagem = 'Este e-mail já está sendo utilizado por outra conta.';
+
+            } else {
+
+                try {
+
+                    $usuarioModel->atualizarPerfil(
+                        $idUsuario,
+                        $dados
+                    );
+
+                    // Atualizar dados da sessão
+                    $_SESSION['usuario']['nome'] = $dados['nome_completo'];
+                    $_SESSION['usuario']['email'] = $dados['email'];
+
+                    // Atualizar dados exibidos
+                    $usuario = $usuarioModel->buscarPorId($idUsuario);
+
+                    // Renovar token
+                    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+                    $mensagem = 'Seus dados foram atualizados com sucesso!';
+                    $tipoMensagem = 'sucesso';
+
+                } catch (PDOException $e) {
+
+                    $mensagem = 'Não foi possível atualizar seus dados. Verifique se o nome de usuário já está sendo utilizado.';
+                    $tipoMensagem = 'erro';
+
+                }
+
+            }
+        }
+
+        if ($mensagem !== '' && $tipoMensagem === '') {
+            $tipoMensagem = 'erro';
+        }
+
+    }
+}
+
+// Dados para exibição
+$nome = $usuario['nome_completo'];
+$nomeUsuario = $usuario['nome_usuario'] ?? '';
+$email = $usuario['email'];
+$telefone = $usuario['telefone'] ?? '';
+$nascimento = $usuario['data_nascimento'] ?? '';
+
+$inicial = function_exists('mb_substr')
+    ? mb_strtoupper(mb_substr($nome, 0, 1, 'UTF-8'), 'UTF-8')
+    : strtoupper(substr($nome, 0, 1));
+
+?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-sessao-real="cliente">
 <head>
     <meta charset="UTF-8">
     <script src="../js/navegacao.js"></script>
@@ -16,6 +182,23 @@
     <link rel="stylesheet" href="../css/animacoes.css">
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
     <script src="../js/animacoes.js"></script>
+    <style>
+        .profile-message {
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .profile-message.sucesso {
+            background: rgba(46, 160, 67, 0.15);
+            border: 1px solid #2ea043;
+            color: #7ee787;
+        }
+        .profile-message.erro {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid #dc3545;
+            color: #ff8b94;
+        }
+    </style>
 </head>
 
 <body>
@@ -35,12 +218,17 @@
             <span class="section-label">[ SUA CONTA ]</span>
 
             <div class="user-info">
-                <div class="user-avatar-small">R</div>
-                <span>Rafael</span>
+                <div class="user-avatar-small"><?= escapar($inicial) ?></div>
+                <span><?= escapar($nome) ?></span>
             </div>
 
         </header>
 
+        <?php if ($mensagem !== ''): ?>
+            <div class="profile-message <?= escapar($tipoMensagem) ?>" role="alert">
+                <?= escapar($mensagem) ?>
+            </div>
+        <?php endif; ?>
 
         <!-- TÍTULO -->
         <section class="page-title">
@@ -57,11 +245,11 @@
         <!-- FOTO DE PERFIL -->
         <section class="profile-card">
 
-            <div class="profile-photo">R</div>
+            <div class="profile-photo"><?= escapar($inicial) ?></div>
 
             <div class="profile-description">
 
-                <h2>Rafael</h2>
+                <h2><?= escapar($nome) ?></h2>
 
                 <p>
                     Sem foto de perfil. Sua inicial aparece no lugar da imagem.
@@ -71,17 +259,15 @@
 
             <div class="photo-actions">
 
-                <label for="photo-upload" class="photo-button">
+                <button
+                    type="button"
+                    class="photo-button"
+                    disabled
+                    title="Funcionalidade ainda não implementada"
+                >
                     <span>▧</span>
                     Trocar foto
-                </label>
-
-                <input
-                    type="file"
-                    id="photo-upload"
-                    accept="image/*"
-                    hidden
-                >
+                </button>
 
                 <button class="remove-photo" type="button" disabled>
                     Remover foto
@@ -93,14 +279,16 @@
 
 
         <!-- DADOS PESSOAIS -->
-        <form class="personal-card">
+        <form class="personal-card" method="POST" action="meuPerfil.php">
+
+            <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
 
             <div class="card-heading">
 
                 <h2>Dados pessoais</h2>
 
                 <p>
-                    Preencha apenas com suas informações. Os campos vazios ainda não foram informados.
+                    Atualize suas informações pessoais.
                 </p>
 
             </div>
@@ -116,14 +304,13 @@
                     <input
                         type="text"
                         id="fullname"
-                        name="fullname"
-                        value="Rafael"
+                        name="nome_completo"
+                        value="<?= escapar($nome) ?>"
                         placeholder="Digite seu nome completo"
+                        maxlength="150"
+                        autocomplete="name"
+                        required
                     >
-
-                    <small>
-                        Sobrenome não informado. Complete seu nome, se desejar.
-                    </small>
 
                 </div>
 
@@ -135,8 +322,10 @@
                     <input
                         type="text"
                         id="username"
-                        name="username"
+                        name="nome_usuario"
+                        value="<?= escapar($nomeUsuario) ?>"
                         placeholder="Não informado"
+                        maxlength="50"
                     >
 
                     <small>
@@ -159,7 +348,11 @@
                         type="email"
                         id="email"
                         name="email"
+                        value="<?= escapar($email) ?>"
                         placeholder="Adicione seu e-mail"
+                        maxlength="191"
+                        autocomplete="email"
+                        required
                     >
 
                 </div>
@@ -172,8 +365,11 @@
                     <input
                         type="tel"
                         id="phone"
-                        name="phone"
+                        name="telefone"
+                        value="<?= escapar($telefone) ?>"
                         placeholder="(DDD) + número"
+                        maxlength="20"
+                        autocomplete="tel"
                     >
 
                 </div>
@@ -189,10 +385,11 @@
                     <label for="birthdate">Data de nascimento</label>
 
                     <input
-                        type="text"
+                        type="date"
                         id="birthdate"
-                        name="birthdate"
-                        placeholder="DD/MM/AAAA"
+                        name="data_nascimento"
+                        value="<?= escapar($nascimento) ?>"
+                        autocomplete="bday"
                     >
 
                 </div>
@@ -203,7 +400,7 @@
                     <span>ⓘ</span>
 
                     <p>
-                        Nome de usuário, contato e nascimento ainda não informados.
+                        Suas informações são utilizadas para personalizar sua experiência na Estilo Barbearia.
                     </p>
 
                 </div>

@@ -14,9 +14,9 @@
     botao.addEventListener('click', () => { window.location.href = 'escolha-serviço.php'; });
   });
 
-  // Login e cadastro demonstrativos: marcam o cliente de demonstração (js/navegacao.js).
-  // Não há autenticação real: nenhum dado é verificado nem enviado.
-  document.querySelectorAll('form.login-form, form.register-form').forEach((formulario) => {
+  // Formulários de login e cadastro demonstrativos (sem atributo action): marcam o cliente de
+  // demonstração (js/navegacao.js). Os formulários com action são enviados ao servidor.
+  document.querySelectorAll('form.login-form:not([action]), form.register-form:not([action])').forEach((formulario) => {
     formulario.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!formulario.reportValidity()) return;
@@ -27,7 +27,8 @@
 
   const notificar = (mensagem) => window.alert(mensagem);
   const botoes = (seletor, mensagem) => document.querySelectorAll(seletor).forEach((botao) => {
-    if (botao.dataset.href) return;
+    // Botões de formulários enviados ao servidor (com action) não são de demonstração.
+    if (botao.dataset.href || botao.closest('form[action]')) return;
     botao.addEventListener('click', (event) => { event.preventDefault(); notificar(mensagem); });
   });
 
