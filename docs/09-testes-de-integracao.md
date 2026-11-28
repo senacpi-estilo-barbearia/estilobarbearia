@@ -399,3 +399,86 @@ Pasta externa ao repositório: `<diretório local de evidências>\regressao-comp
 estrutura da seção 7.6 (`capturas\`, `relatorio\capturas.json` e `relatorio\funcionais.json`) e a
 subpasta `repeticoes\` com as 15 capturas repetidas (`relatorio\repeticoes.json`). As evidências da linha
 de base e da regressão da conversão não foram alteradas.
+
+## 9. Regressão da integração com a `main` (27/11/2026)
+
+Comparação do projeto depois do merge da `main` (`962b381`: PR #18, login e perfil reais, e PR #19, gestão de
+clientes) na branch `frontend-integracao-main` (`12-plano-implementacao-frontend.md`, Fase 3c).
+Navegador: Microsoft Edge 158.0.4370.45 (as seções 7 e 8 usaram a 157.0.4341.60).
+
+**Ambiente desta regressão (diferente das anteriores).** O Apache do XAMPP não estava em execução e o MySQL
+também não. Para não alterar o XAMPP, os testes usaram o servidor embutido do PHP, só no endereço local, com
+um roteador de teste que reproduz a raiz `frontend/pages/` e os atalhos `/css`, `/js` e `/assets`. As páginas
+que dependem do banco (`login.php`, `cadastro.php`, `meuPerfil.php` e as do painel da `main`) foram testadas
+em **cópias fora do repositório, com um Back-end de mentira** que imita só as assinaturas usadas pelas
+páginas. Portanto: **o Back-end real, o banco e o Apache não foram testados** nesta regressão.
+
+### 9.1 Saída das 33 páginas
+
+| Resultado | Páginas |
+|---|---|
+| Saída idêntica byte a byte à da seção 8 | 27 |
+| Diferem só na troca `css/admin.css` → `css/admin-painel.css` (7 bytes) | 3: `admin/login`, `admin/agendamentos`, `admin/profissionais` (conferido) |
+| Não comparáveis: com o MySQL desligado devolvem só a mensagem de erro de conexão (145 bytes) | 3: `login`, `cadastro`, `meuPerfil` |
+
+O arquivo `backend/config/connection.database.php` conecta ao ser incluído e interrompe a página com uma
+mensagem simples quando o banco não responde (comportamento do Back-end, `Q-18`).
+
+### 9.2 Roteiro de interface (T1 a T9, ambiente de teste)
+
+| # | Verificação | Resultado |
+|---|---|---|
+| T1 | Login inválido: formulário enviado ao servidor, mensagem de erro na página, sem entrar na demonstração | OK |
+| T2 | Login válido de cliente: abre `meuPerfil.php` com os dados do usuário e marca a sessão da demonstração | OK |
+| T3 | Com login real, as 7 páginas do cliente testadas abrem sem voltar ao login | OK |
+| T4 | Salvar o perfil (POST): mensagem de sucesso e dados atualizados | OK |
+| T5 | Com sessão real, `login.php` redireciona para `meuPerfil.php` | OK |
+| T6 | "Sair da conta": abre `sessao-encerrada.php`, apaga a demonstração e a sessão real | OK |
+| T7 | Visitante em página do cliente continua indo para `login.php?destino=...` | OK |
+| T8 | Cadastro válido: mensagem de sucesso com link para o login, sem entrar na demonstração | OK |
+| T9 | Administrador real abre `admin/index.php` (`admin.css`); o painel demonstrativo usa `admin-painel.css` | OK |
+
+**Defeito encontrado e corrigido nesta regressão:** na primeira execução, T4 falhou, porque `main.js` ainda
+capturava `.save-button` e `.cancel-button` (um `alert` de demonstração) e o perfil nunca era enviado ao
+servidor. Corrigido: `main.js` ignora botões dentro de formulários com `action`. T1 a T9 foram repetidos
+depois da correção: 9 de 9.
+
+### 9.3 Testes funcionais (F1 a F20, ambiente de teste)
+
+**15 APROVADO e 6 OBSERVADO**, o mesmo total da seção 8. Mudanças em relação à seção 8:
+
+| Teste | Antes | Agora |
+|---|---|---|
+| F2 Login com `?destino=` | APROVADO (demonstrativo) | OBSERVADO (real): o login do servidor ignora `?destino=` e leva a `meuPerfil.php` |
+| F3 Destino externo | APROVADO (demonstrativo) | APROVADO (real): vai a `meuPerfil.php`, sem sair do site |
+| F4 Cadastro vazio | OBSERVADO (entrava como cliente) | APROVADO: os campos obrigatórios impedem o envio |
+| F15 Ações que só exibem `alert()` | incluía `meuPerfil.php .save-button` | o botão de `meuPerfil.php` envia o formulário e não exibe `alert`; os demais continuam |
+
+Nos demais (F1, F1b, F5 a F14, F16 a F20) o resultado é o mesmo da seção 8. Para o roteiro, o login usou o
+usuário do Back-end de mentira e `visitante()` passou a encerrar também a sessão do servidor.
+
+### 9.4 Visual
+
+Capturadas e examinadas `login` (1440 e 390 px, e com mensagem de erro), `cadastro` (1440 e 390 px) e
+`meuPerfil` (1440 e 390 px). O layout do Figma foi preservado. Diferenças: o `login` agora carrega as fontes
+do projeto (o PR #18 acrescentou o link do Google Fonts; o `cadastro` continua sem elas); campos com
+`placeholder`, mensagens de erro e sucesso; e, no `meuPerfil`, dados e inicial do usuário real e textos de
+apoio atualizados pelo PR #18. **As 315 combinações de captura não foram refeitas:** a saída de 27 páginas é
+idêntica, e o que mudou nas demais foi o nome do CSS do painel e dois scripts (`navegacao.js` e `main.js`).
+
+### 9.5 Limitações e testes não executados
+
+- Back-end real, MySQL, Apache e a política de proteção de pastas (`11-execucao-no-xampp.md`, seção 7.5):
+  **não testados** nesta regressão.
+- Login, cadastro, perfil e as páginas do painel da `main` só foram testados com o Back-end de mentira; o
+  código e o contrato reais dependem do responsável pelo Back-end (`Q-18`).
+- `admin/clientes.php`, `cliente.php`, `editar_cliente.php` e `excluir_cliente.php` não foram abertos no
+  navegador; só passaram pela troca de link e pela checagem de sintaxe.
+- Console, rede, imagens e fontes não foram refeitos para as 33 páginas.
+- Continuam não testados: outros navegadores, celular real e a transição entre páginas (seção 1.1).
+
+### 9.6 Evidências
+
+Pasta externa ao repositório: `<diretório local de evidências>\regressao-integracao-main-2026-11-27\`, com
+`relatorio\funcionais.json` (21 testes), `relatorio\roteiro-integracao.txt` (T1 a T9) e `capturas\` (7 imagens).
+As evidências anteriores não foram alteradas.

@@ -4,9 +4,11 @@ Documentação de arquitetura, inventário e necessidades de integração do Fro
 Ela descreve **o que a interface precisa** para funcionar com um Back-end ainda não definido,
 sem escolher tecnologias, endpoints ou regras de negócio em nome da equipe.
 
-> **Estado do projeto:** o Front-end é um protótipo navegável baseado no Figma. Não há Back-end,
-> banco de dados nem autenticação real. Login, sessão, pontos, planos e agendamentos são
-> simulações feitas no navegador, com dados fictícios.
+> **Estado do projeto:** o Front-end é um protótipo navegável baseado no Figma. Desde a integração de
+> 27/11/2026, o login, o cadastro, o perfil do cliente, o logout e a área administrativa de clientes usam o
+> Back-end em PHP e o banco de dados da `main` (PRs #18 e #19, de outra pessoa). O restante — pontos,
+> planos, agendamentos, a área do cliente e o painel de agendamentos e profissionais — continua simulado no
+> navegador, com dados fictícios (`12-plano-implementacao-frontend.md`, Fase 3c).
 
 ## Documentos
 

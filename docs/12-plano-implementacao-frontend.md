@@ -4,7 +4,9 @@
 > (auditoria)**, o **ambiente local** (`Q-16`), a **linha de base de testes**, a **Fase 3a (conversão
 > das 33 páginas para `.php`)**, com regressão aprovada, e, em 20/11/2026, a **implementação dos cinco
 > componentes compartilhados** (Fase 2 na autorização da equipe; seção 3, Fase 3b), com regressão
-> aprovada. As demais fases continuam **PROPOSTAS**; cada fase depende de autorização explícita.
+> aprovada. Em 27/11/2026, a `main` (PR #18 e PR #19) foi integrada na branch `frontend-integracao-main`,
+> publicada no PR #20 (Fase 3c). As demais fases continuam **PROPOSTAS**; cada fase depende de autorização
+> explícita.
 
 ## 1. Direção arquitetural (decisão E-07)
 
@@ -77,7 +79,7 @@ Para dizer que um bloco é "idêntico", comparei o texto do bloco entre as pági
 | Final comum do `<head>`: `animacoes.css`, Motion (CDN com SRI) e `animacoes.js` | 33 páginas | **Componente PHP — candidato**, com o prefixo de caminho como parâmetro | A tag do Motion é idêntica nas 33 páginas. O prefixo muda entre `frontend/pages/` (`../`) e `frontend/pages/admin/` (`../../`) |
 | `navegacao.js` no `<head>` | 30 páginas (todas fora de `admin/`) | Fica em cada página ou entra no componente do `<head>` só para páginas fora de `admin/` | Precisa continuar **antes dos demais scripts e sem `defer`**: a proteção demonstrativa age antes da primeira pintura |
 | Google Fonts | 31 páginas (não aparece em `login` nem em `cadastro`) | **Não unificar nesta etapa** | Há 6 variações da tag, com famílias e pesos diferentes. Unificar mudaria as fontes carregadas e pode alterar o visual |
-| CSS específicos de cada página | Variam por página | Mantidos em cada página | Cada grupo carrega um conjunto diferente (`site.css`, `home.css`, `conta.css`, `admin.css`, CSS por página) |
+| CSS específicos de cada página | Variam por página | Mantidos em cada página | Cada grupo carrega um conjunto diferente (`site.css`, `home.css`, `conta.css`, `admin-painel.css`, CSS por página; `admin.css` é o do PR #18, só das páginas dele) |
 | Estilos embutidos (`<style>`) | `Finalização-de-agendamento`, `anallise`, `cadastro`, `escolha-data`, `escolha-horario`, `escolha-profissional`, `escolha-serviço`, `login`, `meu-plano`, `pontuacao` (10; de 196 a 818 linhas) | Não extrair nesta etapa | Movê-los para arquivos `.css` é uma melhoria futura, separada da conversão (`OPCIONAL`) |
 | Scripts no fim da página (`main.js`, `conta.js`, `admin.js`, `site.js`) | Variam por grupo | Mantidos em cada página | A combinação muda conforme o grupo (seção 5 de `02-inventario-frontend.md`) |
 | Diálogo de confirmação (`dialogo`) | `visitante-privacidade` (1) | Não compartilhar | Aparece numa única página |
@@ -340,6 +342,37 @@ Além disso, os cinco componentes respondem 404 por HTTP (`/components/<nome>.ph
 
 A lógica de navegação em JavaScript não é substituída sem decisão específica.
 
+### Fase 3c — Integração com a `main`: PR #18 e PR #19 (EXECUTADA em 27/11/2026; PR #20)
+
+Depois da Fase 3b, a `main` recebeu o PR #18 (login, cadastro, perfil e logout reais, com sessão PHP e
+banco) e o PR #19 (gestão de clientes no painel), de outra pessoa. A branch e a `main` divergiram, com
+conflito em 4 arquivos. A integração foi feita numa branch nova, `frontend-integracao-main`, a partir da
+branch dos componentes, com o merge de `origin/main` (`962b381`), e publicada no PR #20, que contém também
+os commits do PR #17. O PR #17 foi fechado em favor do #20.
+
+Decisões tomadas (recomendações aprovadas em 27/11/2026; o que depende do Back-end está em `Q-18`):
+
+| # | Decisão | Aplicação |
+|---|---|---|
+| 1 | Base de `login`, `cadastro` e `meuPerfil`: o PHP da `main` com a interface do Figma | O bloco PHP inicial de cada página é idêntico ao da `main`; a marcação, o visual e os scripts são os da branch, com os campos, mensagens e `csrf_token` da `main` |
+| 2 | `admin.css` | O da `main` mantém o nome (as páginas dele já o usam); o do painel demonstrativo passou a `admin-painel.css` (nenhum seletor em comum), nas 3 páginas dele |
+| 3 | Modelo demonstrativo | Continua nas demais páginas do cliente; acompanha o login real por `data-sessao-real` (`07-autenticacao-e-sessao.md`, seção 1.1) |
+| 4 | Área administrativa | Nada foi unificado: o login real leva o administrador a `admin/index.php`; o painel demonstrativo segue sem proteção no servidor (`Q-18`) |
+| 5 | Ordem | A branch de integração contém também os commits do PR #17 |
+
+Alterações do Front-end: `login.php`, `cadastro.php` e `meuPerfil.php` (3 páginas integradas);
+`navegacao.js` (`data-sessao-real` e chamada a `logout.php` em `SessaoDemo.sair()`); `main.js` (formulários e
+botões com `action` seguem para o servidor); `admin-painel.css`; e a troca de `../index.html` por
+`../index.php` em 5 páginas do painel da `main`. Back-end, `README.md` da raiz, `logout.php` e demais
+páginas da `main` ficaram idênticos aos dela.
+
+Resultado dos testes: `09-testes-de-integracao.md`, seção 9 (ambiente de teste, sem o Back-end real). Um
+defeito de `main.js` foi encontrado e corrigido na regressão.
+
+Pendências: `Q-18`, `Q-11` e `Q-17`; testar com o Back-end e o MySQL reais no XAMPP; decidir a ordem de
+revisão e merge do PR #20; documentos `01`, `03`, `04`, `05` e `06` ainda não revisados para a
+integração.
+
 ### Testes de regressão (após cada conjunto de alterações)
 
 Após a Fase 3a e após cada componente da Fase 3b, os resultados são comparados com a linha de base. Os
@@ -406,7 +439,9 @@ Nesta fase **não** são implementados endpoints, banco de dados, autenticação
    aprovada)
 7. Fase 3b — Componentes, com testes de regressão após cada um (**concluída em 20/11/2026**: cinco
    componentes implementados; regressão aprovada)
-8. Fase 4 — Preparação para integração
+8. Fase 3c — Integração com a `main` (PR #18 e PR #19): **executada em 27/11/2026**; publicada no
+   PR #20; pendências em `Q-18`
+9. Fase 4 — Preparação para integração
 
 Cada fase começa somente com autorização explícita. Nem a aprovação da E-06, nem a conclusão da `Q-16`,
 nem a conversão concluída autorizam a criação de componentes. A conversão (3a) e a aplicação de componentes (3b)

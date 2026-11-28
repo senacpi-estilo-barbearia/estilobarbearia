@@ -11,6 +11,26 @@ deve se comportar** em cada situação.
 - O login e o cadastro do cliente apenas gravam o marcador; nenhum dado é verificado ou enviado.
 - O painel administrativo tem login independente, que só valida o formato, e **nenhuma proteção** de páginas.
 
+### 1.1 Integração com o login real (27/11/2026)
+
+A `main` trouxe login, cadastro, perfil e logout reais (sessão PHP, CSRF e banco; PRs #18 e #19). A
+branch passou a conviver com os dois modelos:
+
+- `login.php`, `cadastro.php` e `meuPerfil.php` enviam os formulários ao servidor. A interface é a do Figma;
+  a lógica PHP é a da `main`, sem alteração.
+- `login.php` só é exibido a quem **não** tem sessão (o servidor redireciona quem tem) e declara
+  `data-sessao-real="nenhuma"`; `meuPerfil.php` só é exibido a um cliente logado e declara
+  `data-sessao-real="cliente"`. O `navegacao.js` lê esse atributo e acerta o marcador da demonstração, para
+  a área do cliente continuar navegável com o login real e voltar ao modo visitante depois de sair.
+  Isso **não é segurança**: a proteção real é a do servidor, e o atributo é estático.
+- `SessaoDemo.sair()` também chama `logout.php` (quando existe sessão real) para encerrar a sessão.
+- `main.js` não intercepta formulários nem botões de formulários com `action`.
+- Limites: o login do servidor ignora `?destino=` (o cliente sempre vai para `meuPerfil.php`); "Lembrar de
+  mim" e "Esqueceu a senha?" continuam sem função; o nome e os pontos das demais páginas do cliente (navbar,
+  `inicio-logado`) seguem sendo os do cliente fictício; o login do painel demonstrativo
+  (`admin/login.php`) e as telas de agendamentos e profissionais **não** têm proteção no servidor.
+- Pendente com o Back-end: `Q-11`, `Q-17` e `Q-18`.
+
 Interface pública já existente, que a integração deve preservar:
 
 | Elemento | Função |

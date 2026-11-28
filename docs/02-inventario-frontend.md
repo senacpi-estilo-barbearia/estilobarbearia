@@ -24,8 +24,8 @@ uma tela do projeto (ver seção 6). O `frontend/pages/login.php` atual é a tel
 > nomes atuais preservados (inclusive acentos e `anallise`) e o conteúdo inalterado, salvo a troca de
 > extensão nas referências. A correspondência dos nomes está em `10-conversao-para-php.md`, seção 2.
 
-O acesso é controlado apenas no navegador por `frontend/js/navegacao.js` (listas `SOMENTE_CLIENTE` e
-`SOMENTE_VISITANTE`). Não há proteção no servidor.
+O acesso às 33 páginas é controlado apenas no navegador por `frontend/js/navegacao.js` (listas
+`SOMENTE_CLIENTE` e `SOMENTE_VISITANTE`). Só as páginas da seção 1.5 têm proteção no servidor.
 
 ### 1.1 Públicas (9)
 
@@ -92,13 +92,34 @@ não devem ser confundidos:
 A finalidade, as permissões e a localização definitivas da página **não foram decididas** (`Q-10`).
 Esta divergência não autoriza mover, renomear ou alterar a navegação da página.
 
+### 1.5 Páginas com sessão real, vindas da `main` (PRs #18 e #19) — 27/11/2026
+
+Estas 7 páginas **não fazem parte das 33**. Foram criadas por outra pessoa, em PHP com acesso ao banco, e
+entraram na branch pelo merge de 27/11/2026. O Front-end apenas trocou os links `../index.html` por
+`../index.php`. Não usam `navegacao.js`, `animacoes.js` nem os componentes compartilhados, e carregam
+`frontend/css/admin.css` (o do PR #18; o do painel demonstrativo agora é `admin-painel.css`).
+
+| Arquivo | Função | Acesso |
+|---|---|---|
+| `frontend/pages/logout.php` | Encerra a sessão PHP e volta ao `login.php` | Qualquer |
+| `frontend/pages/admin/index.php` | Painel inicial do administrador | Administrador (sessão) |
+| `frontend/pages/admin/meuPerfil.php` | Perfil do administrador | Administrador (sessão) |
+| `frontend/pages/admin/clientes.php` | Lista de clientes, com busca | Administrador (sessão) |
+| `frontend/pages/admin/cliente.php` | Detalhe do cliente | Administrador (sessão) |
+| `frontend/pages/admin/editar_cliente.php` | Edição do cliente (POST, CSRF) | Administrador (sessão) |
+| `frontend/pages/admin/excluir_cliente.php` | Exclusão do cliente (POST, CSRF); sem tela | Administrador (sessão) |
+
+Observações: `clientes.php` tem um link para `cards.php`, que **não existe** na `main`; e todas essas
+páginas, mais `login.php`, `cadastro.php` e `meuPerfil.php`, dependem do MySQL: com o banco desligado, a
+página mostra apenas a mensagem de erro de conexão (comportamento do Back-end, `Q-18`).
+
 ## 2. Formulários e campos
 
 | Tela | Estrutura | Campos (`name` ou `id`) | Situação atual |
 |---|---|---|---|
-| `frontend/pages/login.php` | `<form class="login-form">` | `email` (email, required), `password` (password, required), `remember` (checkbox) | Envio demonstrativo: marca o cliente e redireciona |
+| `frontend/pages/login.php` | `<form class="login-form" method="POST" action="login.php">` | `csrf_token` (hidden), `email` (email, required), `senha` (password, required), `remember` (checkbox, **ignorado pelo servidor**) | **Login real** (`AuthController`): erro na própria página; cliente vai para `meuPerfil.php` e administrador para `admin/index.php` |
 | `frontend/pages/cadastro.php` | `<form class="register-form">` | `name` (text), `phone` (tel), `birth` (date), `email` (email), `password` (password); avatar por botões | **Nenhum campo obrigatório no HTML**; o envio passa mesmo vazio |
-| `frontend/pages/meuPerfil.php` | `<form>` | `photo-upload` (file), `fullname`, `username`, `email` (email), `phone` (tel), `birthdate` (**text**) | Botão salvar exibe `alert` de demonstração |
+| `frontend/pages/meuPerfil.php` | `<form class="personal-card" method="POST" action="meuPerfil.php">` | `csrf_token`, `nome_completo`, `nome_usuario`, `email`, `telefone`, `data_nascimento` (date); "Trocar foto" desativado | **Perfil real**: exige cliente logado e grava no banco |
 | `frontend/pages/seguranca.php` | sem `<form>` | `current-password`, `new-password`, `confirm-password` | Botão exibe `alert` com mensagem de preferências (texto inadequado) |
 | `frontend/pages/notificacao.php` | sem `<form>` | 6 interruptores sem `name` | `alert` de demonstração |
 | `frontend/pages/privacidadeConta.php` e `frontend/pages/privacidadeContaConfirmar.php` | sem `<form>` | 4 interruptores sem `name`; botões "solicitar dados" e "excluir conta" | `alert` de demonstração |
