@@ -101,8 +101,10 @@ As funcionalidades estão divididas entre recursos previstos para a aplicação 
 - Agendamento, consulta do histórico e cancelamento pelo cliente.
 - Painel administrativo com visão geral, clientes, agendamentos, serviços, profissionais e produtos.
 - Catálogo administrativo de produtos com preço e indicação de retirada presencial.
+- Loja autenticada com carrinho persistido por cliente, finalização transacional e consulta de pedidos pelo cliente e pela administração.
+- Upload de imagens de perfil e de produtos com validação de formato e tamanho.
 
-Como evoluções, ainda podem ser avaliadas a configuração de expediente por profissional, a seleção de múltiplos serviços por agendamento e a integração de pedidos e pagamentos on-line.
+Como evoluções, ainda podem ser avaliadas a configuração de expediente por profissional, a seleção de múltiplos serviços por agendamento e a integração de pagamentos on-line. Os pedidos registram snapshots dos produtos e não processam pagamentos.
 
 
 ## 📋 Regras de negócio
@@ -487,7 +489,9 @@ code .
    C:\xampp\php\php.exe backend\migrations\apply.php
    ```
 
-5. Acesse `http://localhost/estilobarbearia/frontend/pages/index.html`.
+   O script aplica `003_produtos_detalhes.sql` (descrição e imagem do produto) e `004_carrinho_pedidos.sql` (carrinho persistente, pedidos e itens). As migrações podem ser executadas novamente com segurança.
+
+5. Acesse `http://localhost/estilobarbearia/frontend/pages/index.html` e entre com uma conta de cliente para abrir a loja. Na administração, produtos podem receber descrição, URL HTTPS ou uma imagem enviada. Clientes e administradores podem enviar uma foto no próprio perfil. Uploads aceitam JPG, PNG e WEBP de até 5 MB; conceda ao Apache permissão de escrita na pasta `frontend/uploads`.
 
 Para entrar no painel administrativo, crie uma conta pela tela de cadastro e, no phpMyAdmin, conceda o perfil administrativo somente a uma conta autorizada:
 
@@ -495,7 +499,7 @@ Para entrar no painel administrativo, crie uma conta pela tela de cadastro e, no
 UPDATE usuarios SET tipo = 'admin' WHERE email = 'email_autorizado@exemplo.com';
 ```
 
-Depois, entre em `http://localhost/estilobarbearia/frontend/pages/login.php`. O catálogo de produtos do painel exibe o preço e informa que a retirada é presencial; entrega e pagamento on-line não fazem parte deste módulo.
+Depois, entre em `http://localhost/estilobarbearia/frontend/pages/login.php`. A loja, o carrinho e os pedidos são exclusivos de clientes autenticados. Produtos inativos não podem ser adicionados nem finalizados. Pedidos ficam com pagamento pendente, para retirada presencial; não há pagamento on-line.
 
 ## 🤝 Contribuição e fluxo de trabalho
 

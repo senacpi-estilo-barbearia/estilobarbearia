@@ -266,6 +266,11 @@ if (!empty($cliente['data_nascimento'])) {
                 Agendamentos
             </a>
 
+            <a href="pedidos.php" class="nav-item">
+                <span>▤</span>
+                Pedidos
+            </a>
+
             <a href="clientes.php" class="nav-item active">
                 <span>♙</span>
                 Clientes

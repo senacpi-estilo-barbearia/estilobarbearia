@@ -633,6 +633,131 @@
         width: 100%;
       }
     }
+
+    @media (max-width: 768px) {
+      .header {
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 18px 20px;
+      }
+
+      .brand-logo,
+      .user-area {
+        justify-content: center;
+      }
+
+      .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 16px;
+      }
+
+      .nav-item {
+        gap: 4px;
+      }
+
+      .nav-underline {
+        top: 26px;
+      }
+
+      .hero-section,
+      .content-section {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .hero-content {
+        gap: 24px;
+      }
+
+      .hero-title {
+        font-size: clamp(32px, 8vw, 42px);
+      }
+
+      .hero-banner {
+        height: min(230px, 55vw);
+        min-height: 160px;
+      }
+
+      .periods-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .period-card {
+        gap: 16px;
+      }
+
+      .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .podium-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+      }
+
+      .podium-card {
+        height: auto;
+        min-height: 220px;
+      }
+
+      .ranking-table-container {
+        overflow-x: auto;
+      }
+
+      .table-header-title,
+      .table-col-headers,
+      .table-row,
+      .table-footer-note {
+        min-width: 600px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 16px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .nav-menu {
+        justify-content: flex-start;
+        gap: 10px 14px;
+      }
+
+      .hero-section,
+      .content-section {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero-banner {
+        height: 180px;
+      }
+
+      .period-card {
+        padding: 18px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .table-header-title,
+      .table-col-headers,
+      .table-row,
+      .table-footer-note {
+        min-width: 560px;
+      }
+    }
   </style>
 </head>
 <body>

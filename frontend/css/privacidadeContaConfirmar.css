@@ -1,3 +1,9 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: 'Instrument Sans', sans-serif;
@@ -79,6 +85,98 @@ body {
     font-size: 42px;
     font-family: 'Kadwa', sans-serif;
     font-weight: 700;
+  }
+
+  @media (max-width: 1100px) {
+    .main-grid {
+      flex-direction: column;
+    }
+
+    .right-column {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .dashboard {
+      flex-direction: column;
+    }
+
+    .sidebar {
+      width: 100%;
+      min-width: 0;
+      min-height: auto;
+      padding: 20px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .menu a {
+      min-width: 0;
+    }
+
+    .sidebar-footer {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar-footer button {
+      width: 100%;
+      min-width: 0;
+      justify-content: center;
+      padding: 0 10px;
+    }
+
+    .content {
+      padding: 24px 18px;
+    }
+
+    .page-heading h1 {
+      font-size: 30px;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .danger-zone {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .danger-zone button {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .menu,
+    .sidebar-footer {
+      grid-template-columns: 1fr;
+    }
+
+    .setting {
+      gap: 12px;
+    }
+
+    .actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .save-button {
+      width: 100%;
+    }
+
+    .topbar {
+      gap: 12px;
+    }
   }
   
   .main-grid {

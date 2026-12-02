@@ -64,6 +64,11 @@ function escapar(string $valor): string
                 Agendamentos
             </a>
 
+            <a href="pedidos.php" class="nav-item">
+                <span>▤</span>
+                Pedidos
+            </a>
+
             <a href="clientes.php" class="nav-item">
                 <span>♙</span>
                 Clientes
@@ -124,7 +129,7 @@ function escapar(string $valor): string
             <div class="user-info">
 
                 <div class="user-avatar-small">
-                    <?= escapar($inicial) ?>
+                    <?php if ($adminPhotoUrl): ?><img src="<?= escapar($adminPhotoUrl) ?>" alt=""><?php else: ?><?= escapar($inicial) ?><?php endif; ?>
                 </div>
 
                 <div class="user-details">

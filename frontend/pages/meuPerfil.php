@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . '/../../backend/models/usuario.php';
+require_once __DIR__ . '/../../backend/services/image_upload_service.php';
 
 // Verificar autenticação
 if (!isset($_SESSION['usuario'])) {
@@ -17,6 +18,7 @@ if ($_SESSION['usuario']['tipo'] !== 'cliente') {
 }
 
 $usuarioModel = new Usuario();
+$imageService = new ImageUploadService();
 
 $idUsuario = (int) $_SESSION['usuario']['id'];
 
@@ -58,6 +60,60 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mensagem = 'Solicitação inválida. Atualize a página.';
         $tipoMensagem = 'erro';
 
+    } elseif (($_POST['acao'] ?? '') === 'atualizar_foto') {
+        $novaFoto = null;
+        try {
+            $novaFoto = $imageService->upload($_FILES['foto_perfil'] ?? null, 'perfis');
+            if ($novaFoto === null) {
+                throw new RuntimeException('Selecione uma imagem para enviar.');
+            }
+            $fotoAnterior = (string) ($usuario['foto_perfil'] ?? '');
+            $usuarioModel->atualizarFotoPerfil($idUsuario, $novaFoto);
+            $usuario = $usuarioModel->buscarPorId($idUsuario);
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+            $avisoLimpeza = '';
+            if ($fotoAnterior !== '' && $fotoAnterior !== $novaFoto && $imageService->publicUrl($fotoAnterior)) {
+                try {
+                    $imageService->delete($fotoAnterior);
+                } catch (RuntimeException $e) {
+                    $avisoLimpeza = ' A imagem anterior não pôde ser removida.';
+                }
+            }
+            $mensagem = 'Foto de perfil atualizada.' . $avisoLimpeza;
+            $tipoMensagem = 'sucesso';
+        } catch (PDOException $e) {
+            if ($novaFoto !== null) {
+                $imageService->delete($novaFoto);
+            }
+            $mensagem = 'Não foi possível salvar a foto de perfil. Tente novamente.';
+            $tipoMensagem = 'erro';
+        } catch (InvalidArgumentException | RuntimeException $e) {
+            if ($novaFoto !== null) {
+                $imageService->delete($novaFoto);
+            }
+            $mensagem = $e->getMessage();
+            $tipoMensagem = 'erro';
+        }
+    } elseif (($_POST['acao'] ?? '') === 'remover_foto') {
+        $fotoAnterior = (string) ($usuario['foto_perfil'] ?? '');
+        try {
+            $usuarioModel->atualizarFotoPerfil($idUsuario, null);
+            $usuario = $usuarioModel->buscarPorId($idUsuario);
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            $mensagem = 'Foto de perfil removida.';
+            $tipoMensagem = 'sucesso';
+            if ($fotoAnterior !== '' && $imageService->publicUrl($fotoAnterior)) {
+                try {
+                    $imageService->delete($fotoAnterior);
+                } catch (RuntimeException $e) {
+                    $mensagem .= ' O arquivo antigo não pôde ser removido.';
+                }
+            }
+        } catch (PDOException $e) {
+            $mensagem = 'Não foi possível remover a foto de perfil. Tente novamente.';
+            $tipoMensagem = 'erro';
+        }
     } else {
 
         $dados = [
@@ -163,6 +219,7 @@ $nascimento = $usuario['data_nascimento'] ?? '';
 $inicial = function_exists('mb_substr')
     ? mb_strtoupper(mb_substr($nome, 0, 1, 'UTF-8'), 'UTF-8')
     : strtoupper(substr($nome, 0, 1));
+$fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''));
 
 ?>
 
@@ -243,7 +300,12 @@ $inicial = function_exists('mb_substr')
                 Meus agendamentos
             </a>
 
-            <a href="meusPedidos.html" class="nav-item">
+            <a href="loja.php" class="nav-item">
+                <span>▤</span>
+                Loja
+            </a>
+
+            <a href="meusPedidos.php" class="nav-item">
                 <span>▤</span>
                 Meus pedidos
             </a>
@@ -305,7 +367,11 @@ $inicial = function_exists('mb_substr')
             <div class="user-info">
 
                 <div class="user-avatar-small">
-                    <?= escapar($inicial) ?>
+                    <?php if ($fotoPerfil): ?>
+                        <img src="<?= escapar($fotoPerfil) ?>" alt="">
+                    <?php else: ?>
+                        <?= escapar($inicial) ?>
+                    <?php endif; ?>
                 </div>
 
                 <span>
@@ -343,7 +409,11 @@ $inicial = function_exists('mb_substr')
         <section class="profile-card">
 
             <div class="profile-photo">
-                <?= escapar($inicial) ?>
+                <?php if ($fotoPerfil): ?>
+                    <img src="<?= escapar($fotoPerfil) ?>" alt="Foto de perfil de <?= escapar($nome) ?>">
+                <?php else: ?>
+                    <?= escapar($inicial) ?>
+                <?php endif; ?>
             </div>
 
             <div class="profile-description">
@@ -353,31 +423,25 @@ $inicial = function_exists('mb_substr')
                 </h2>
 
                 <p>
-                    Sem foto de perfil. Sua inicial aparece no lugar da imagem.
+                    <?= $fotoPerfil ? 'Sua foto de perfil está atualizada.' : 'Sem foto de perfil. Sua inicial aparece no lugar da imagem.' ?>
                 </p>
 
             </div>
 
             <div class="photo-actions">
-
-                <button
-                    type="button"
-                    class="photo-button"
-                    disabled
-                    title="Funcionalidade ainda não implementada"
-                >
-                    <span>▧</span>
-                    Trocar foto
-                </button>
-
-                <button
-                    type="button"
-                    class="remove-photo"
-                    disabled
-                >
-                    Remover foto
-                </button>
-
+                <form method="POST" action="meuPerfil.php" enctype="multipart/form-data" class="photo-upload-form">
+                    <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
+                    <input type="hidden" name="acao" value="atualizar_foto">
+                    <input type="file" id="foto_perfil" name="foto_perfil" accept="image/jpeg,image/png,image/webp" required>
+                    <button type="submit" class="photo-button">Enviar foto</button>
+                </form>
+                <?php if ($fotoPerfil): ?>
+                    <form method="POST" action="meuPerfil.php">
+                        <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
+                        <input type="hidden" name="acao" value="remover_foto">
+                        <button type="submit" class="remove-photo">Remover foto</button>
+                    </form>
+                <?php endif; ?>
             </div>
 
         </section>
@@ -394,6 +458,7 @@ $inicial = function_exists('mb_substr')
                 name="csrf_token"
                 value="<?= escapar($_SESSION['csrf_token']) ?>"
             >
+            <input type="hidden" name="acao" value="salvar_perfil">
 
             <div class="card-heading">
 

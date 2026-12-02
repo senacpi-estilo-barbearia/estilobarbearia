@@ -46,7 +46,8 @@ $inicial = function_exists('mb_substr')
 <a href="rotine.php">▦ <span>Minha rotina</span></a>
 <a href="meuPerfil.php">♙ <span>Meu perfil</span></a>
 <a class="active" href="meusAgendamentos.php" aria-current="page">▣ <span>Meus agendamentos</span></a>
-<a href="meusPedidos.html">▤ <span>Meus pedidos</span></a>
+<a href="loja.php">▤ <span>Loja</span></a>
+<a href="meusPedidos.php">▤ <span>Meus pedidos</span></a>
 <span class="disabled" aria-disabled="true" title="Funcionalidade ainda não implementada">⌖ <span>Endereços</span></span>
 <a href="meu-plano.html">▱ <span>Meu plano</span></a>
 <a href="pontuacao.html">♜ <span>Pontuação</span></a>

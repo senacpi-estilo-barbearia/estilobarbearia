@@ -309,6 +309,11 @@ $inicialAdmin = function_exists('mb_substr')
                 Agendamentos
             </a>
 
+            <a href="pedidos.php" class="nav-item">
+                <span>▤</span>
+                Pedidos
+            </a>
+
             <a href="clientes.php" class="nav-item active">
                 <span>♙</span>
                 Clientes

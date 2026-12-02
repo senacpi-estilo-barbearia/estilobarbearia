@@ -101,6 +101,14 @@ class Usuario {
         ]);
     }
 
+    public function atualizarFotoPerfil(int $id, ?string $caminho): bool
+    {
+        $stmt = $this->pdo->prepare(
+            "UPDATE usuarios SET foto_perfil = :foto_perfil WHERE id = :id"
+        );
+        return $stmt->execute([':foto_perfil' => $caminho, ':id' => $id]);
+    }
+
     // Listar todos os clientes
     public function listarClientes(): array
     {

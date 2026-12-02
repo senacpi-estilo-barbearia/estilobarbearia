@@ -5,6 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/../../../backend/models/usuario.php';
+require_once __DIR__ . '/../../../backend/services/image_upload_service.php';
 
 if (!isset($_SESSION['usuario']) || !is_array($_SESSION['usuario'])) {
     header('Location: ../login.php');
@@ -36,6 +37,7 @@ if ($adminName === '') {
 $adminInitial = function_exists('mb_substr')
     ? mb_strtoupper(mb_substr($adminName, 0, 1, 'UTF-8'), 'UTF-8')
     : strtoupper(substr($adminName, 0, 1));
+$adminPhotoUrl = (new ImageUploadService())->publicUrl((string) ($adminAccount['foto_perfil'] ?? ''));
 
 function admin_e(mixed $value): string
 {
@@ -64,7 +66,7 @@ function admin_take_flash(): array
 
 function admin_render_header(string $title, string $activePage, string $description): void
 {
-    global $adminName, $adminInitial;
+    global $adminName, $adminInitial, $adminPhotoUrl;
     ?>
     <!DOCTYPE html>
     <html lang="pt-BR">
@@ -90,6 +92,7 @@ function admin_render_header(string $title, string $activePage, string $descript
             <nav class="navigation" aria-label="Navegação administrativa">
                 <a href="index.php" class="nav-item <?= $activePage === 'inicio' ? 'active' : '' ?>"><span>▦</span>Visão geral</a>
                 <a href="agendamentos.php" class="nav-item <?= $activePage === 'agendamentos' ? 'active' : '' ?>"><span>▣</span>Agendamentos</a>
+                <a href="pedidos.php" class="nav-item <?= $activePage === 'pedidos' ? 'active' : '' ?>"><span>▤</span>Pedidos</a>
                 <a href="clientes.php" class="nav-item <?= $activePage === 'clientes' ? 'active' : '' ?>"><span>♙</span>Clientes</a>
                 <a href="servicos.php" class="nav-item <?= $activePage === 'servicos' ? 'active' : '' ?>"><span>✂</span>Serviços</a>
                 <a href="produtos.php" class="nav-item <?= $activePage === 'produtos' ? 'active' : '' ?>"><span>▤</span>Produtos</a>
@@ -111,7 +114,9 @@ function admin_render_header(string $title, string $activePage, string $descript
                     <p class="header-subtitle">Gerenciamento da barbearia</p>
                 </div>
                 <div class="user-info">
-                    <div class="user-avatar-small"><?= admin_e($adminInitial) ?></div>
+                    <div class="user-avatar-small">
+                        <?php if ($adminPhotoUrl): ?><img src="<?= admin_e($adminPhotoUrl) ?>" alt=""><?php else: ?><?= admin_e($adminInitial) ?><?php endif; ?>
+                    </div>
                     <div class="user-details"><strong><?= admin_e($adminName) ?></strong><span>Administrador</span></div>
                 </div>
             </header>

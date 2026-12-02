@@ -404,7 +404,8 @@ button {
     }
 
     .sidebar-bottom {
-        display: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .main-content {
@@ -445,6 +446,10 @@ button {
 
 @media (max-width: 420px) {
     .navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-bottom {
         grid-template-columns: 1fr;
     }
 

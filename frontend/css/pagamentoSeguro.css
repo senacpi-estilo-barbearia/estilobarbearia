@@ -5,6 +5,12 @@ body {
   color: white;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 .dashboard {
   display: flex;
   flex-direction: column;
@@ -209,4 +215,62 @@ body {
   font-size: 12px;
   color: #999999;
   margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 24px;
+  }
+
+  .topbar .menu {
+    order: 3;
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .menu a {
+    margin-right: 0;
+  }
+
+  .content {
+    padding: 32px 24px;
+  }
+
+  .main-grid {
+    flex-direction: column;
+  }
+
+  .form-section,
+  .summary {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    padding: 16px;
+  }
+
+  .content {
+    padding: 24px 16px;
+    gap: 22px;
+  }
+
+  .page-heading h1 {
+    font-size: 32px;
+  }
+
+  .form-card,
+  .summary {
+    padding: 18px;
+  }
+
+  .payment-options {
+    flex-direction: column;
+  }
 }

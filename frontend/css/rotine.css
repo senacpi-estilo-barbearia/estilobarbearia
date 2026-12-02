@@ -461,19 +461,16 @@ button {
 }
 
 .recommendation-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 16px;
     background: var(--card-hover);
     border-radius: 8px;
     color: var(--white);
     font-size: 12px;
     font-weight: 700;
-}
-
-.recommendation-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
 }
 
 .recommendation-item span {

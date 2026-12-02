@@ -78,7 +78,8 @@ $produtos = array_values(array_filter(
             <a href="rotine.php" class="nav-item active" aria-current="page"><span>▦</span>Minha rotina</a>
             <a href="meuPerfil.php" class="nav-item"><span>♙</span>Meu perfil</a>
             <a href="meusAgendamentos.php" class="nav-item"><span>▣</span>Meus agendamentos</a>
-            <a href="meusPedidos.html" class="nav-item"><span>▤</span>Meus pedidos</a>
+            <a href="loja.php" class="nav-item"><span>▤</span>Loja</a>
+            <a href="meusPedidos.php" class="nav-item"><span>▤</span>Meus pedidos</a>
             <span class="nav-item disabled" aria-disabled="true" title="Funcionalidade ainda não implementada"><span>⌖</span>Endereços</span>
             <a href="meu-plano.html" class="nav-item"><span>▱</span>Meu plano</a>
             <a href="pontuacao.html" class="nav-item"><span>♜</span>Pontuação</a>
@@ -187,6 +188,7 @@ $produtos = array_values(array_filter(
                     <?php endforeach; ?>
                 </div>
                 <p class="pickup-note">Retirada presencial na barbearia. Não há entrega.</p>
+                <a class="text-link" href="loja.php">Ver todos os produtos</a>
             <?php else: ?>
                 <p class="empty-state">Os produtos disponíveis serão exibidos aqui.</p>
             <?php endif; ?>

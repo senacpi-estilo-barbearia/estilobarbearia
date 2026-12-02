@@ -311,6 +311,11 @@ unset(
                 Agendamentos
             </a>
 
+            <a href="pedidos.php" class="nav-item">
+                <span>▤</span>
+                Pedidos
+            </a>
+
             <a href="clientes.php" class="nav-item active" aria-current="page">
                 <span>♙</span>
                 Clientes

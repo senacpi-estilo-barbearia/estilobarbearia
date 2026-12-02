@@ -65,6 +65,19 @@
     outline: none;
 }
 
+.admin-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-check-label input {
+    accent-color: var(--gold);
+}
+
 .admin-checklist {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

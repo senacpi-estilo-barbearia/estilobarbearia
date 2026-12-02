@@ -254,6 +254,13 @@ input {
     font-size: 12px;
 }
 
+.user-avatar-small img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 
 /* TÍTULO */
 
@@ -310,6 +317,14 @@ input {
     font-family: 'Kadwa', serif;
     font-size: 32px;
     font-weight: 700;
+    overflow: hidden;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .profile-description {
@@ -336,6 +351,19 @@ input {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.photo-upload-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.photo-upload-form input[type="file"] {
+    max-width: 220px;
+    color: var(--gray);
+    font-size: 12px;
 }
 
 .photo-button,

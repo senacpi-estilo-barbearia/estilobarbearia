@@ -3,8 +3,8 @@
   'use strict';
 
   const paginas = {
-    'minha rotina': 'rotine.html', 'meu perfil': 'meuPerfil.php',
-    'meus agendamentos': 'meusAgendamentos.php', 'meus pedidos': 'meusPedidos.html',
+    'minha rotina': 'rotine.php', 'meu perfil': 'meuPerfil.php',
+    'meus agendamentos': 'meusAgendamentos.php', 'meus pedidos': 'meusPedidos.php',
     'segurança': 'seguranca.html', 'notificações': 'notificacao.html',
     'privacidade e conta': 'privacidadeConta.html'
   };
@@ -20,8 +20,8 @@
   });
 
   document.querySelectorAll('.home-button, .back-button, .footer-button:not(.logout)').forEach((el) => {
-    if (el.tagName === 'A') el.href = 'rotine.html';
-    else el.addEventListener('click', () => { window.location.href = 'rotine.html'; });
+    if (el.tagName === 'A') el.href = 'rotine.php';
+    else el.addEventListener('click', () => { window.location.href = 'rotine.php'; });
   });
 
   document.querySelectorAll('.logout, .logout-button').forEach((el) => {
