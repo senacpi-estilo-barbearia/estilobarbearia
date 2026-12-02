@@ -127,9 +127,20 @@ input {
     font-size: 18px;
 }
 
-.nav-item:hover {
+.nav-item:hover:not(.disabled) {
     background: var(--gold-bg);
     color: var(--gold);
+}
+
+.nav-item:focus-visible,
+.footer-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.nav-item.disabled {
+    cursor: not-allowed;
+    opacity: .55;
 }
 
 .nav-item.active {
@@ -166,12 +177,23 @@ input {
 
     font-size: 14px;
     font-weight: 700;
+
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.footer-button:hover {
+    border-color: rgba(233, 198, 100, 0.5);
+    color: var(--gold);
 }
 
 .footer-button.logout {
     background: var(--gold-bg);
     border-color: var(--gold);
     color: var(--gold);
+}
+
+.footer-button.logout:hover {
+    background: rgba(233, 198, 100, 0.22);
 }
 
 

@@ -121,6 +121,12 @@ class Usuario {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function contarClientes(): int
+    {
+        $stmt = $this->pdo->query("SELECT COUNT(*) FROM usuarios WHERE tipo = 'cliente'");
+        return (int) $stmt->fetchColumn();
+    }
+
     // Atualizar dados de um cliente
     public function atualizarCliente(int $id, array $dados): bool
     {

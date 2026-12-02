@@ -37,9 +37,9 @@ A **Estilo-Barbearia** é um projeto acadêmico desenvolvido no Centro Universit
 
 O projeto busca reunir informações sobre o estabelecimento em uma plataforma digital, apresentando seus serviços, produtos e identidade visual, com possibilidade de evolução para um sistema de agendamento e gerenciamento administrativo.
 
-A aplicação está sendo desenvolvida utilizando tecnologias web tradicionais, com HTML, CSS e JavaScript no Front-end. A implementação do Back-end em PHP e a integração com o banco de dados ainda fazem parte das próximas etapas do desenvolvimento.
+A aplicação utiliza HTML, CSS e JavaScript no Front-end, PHP no Back-end e MySQL para persistência dos dados.
 
-> **Estado atual do projeto:** o Front-end está em desenvolvimento. A implementação do Back-end em PHP, a estruturação do banco de dados e a integração entre essas camadas ainda estão pendentes.
+> **Estado atual do projeto:** cadastro e login, gerenciamento de clientes e agendamentos estão conectados ao MySQL. O painel administrativo permite acompanhar agendamentos, clientes, serviços, profissionais e produtos. A validação integrada deve ser feita com Apache e MySQL ativos.
 
 ## 🧩 Problema e proposta de solução
 
@@ -94,16 +94,15 @@ As funcionalidades estão divididas entre recursos previstos para a aplicação 
 - Navegação entre as seções disponíveis.
 - Apresentação das informações do estabelecimento.
 
-### Funcionalidades previstas para evolução
+### Funcionalidades implementadas e evoluções previstas
 
-- Consulta de profissionais disponíveis.
-- Consulta de horários para atendimento.
-- Agendamento e organização dos serviços.
-- Cadastro e gerenciamento de clientes.
-- Cadastro e gerenciamento de profissionais.
-- Gerenciamento de serviços.
-- Área administrativa.
-- Indicadores e informações sobre o negócio.
+- Cadastro, login e gerenciamento de clientes.
+- Consulta de serviços e profissionais, com vínculo entre profissionais e serviços.
+- Agendamento, consulta do histórico e cancelamento pelo cliente.
+- Painel administrativo com visão geral, clientes, agendamentos, serviços, profissionais e produtos.
+- Catálogo administrativo de produtos com preço e indicação de retirada presencial.
+
+Como evoluções, ainda podem ser avaliadas a configuração de expediente por profissional, a seleção de múltiplos serviços por agendamento e a integração de pedidos e pagamentos on-line.
 
 
 ## 📋 Regras de negócio
@@ -479,16 +478,24 @@ Acesse a pasta: cd estilobarbearia.
 code .
 
 ### 4. Execução do sistema
-A execução definitiva dependerá da estrutura de arquivos e da configuração do ambiente PHP.
+1. Inicie o Apache e o MySQL pelo XAMPP.
+2. Crie o banco de dados `estilobarbearia` no phpMyAdmin.
+3. Confira as credenciais em `backend/config/connection.database.php`.
+4. No terminal, a partir da raiz do projeto, aplique as migrações:
 
-Após a implementação do Back-end, deverão ser documentados:
+   ```powershell
+   C:\xampp\php\php.exe backend\migrations\apply.php
+   ```
 
-- Diretório de instalação do projeto.
-- Inicialização do Apache.
-- Inicialização do serviço de banco de dados.
-- Importação do script SQL.
-- Configuração da conexão PHP.
-- Endereço local de acesso pelo navegador.
+5. Acesse `http://localhost/estilobarbearia/frontend/pages/index.html`.
+
+Para entrar no painel administrativo, crie uma conta pela tela de cadastro e, no phpMyAdmin, conceda o perfil administrativo somente a uma conta autorizada:
+
+```sql
+UPDATE usuarios SET tipo = 'admin' WHERE email = 'email_autorizado@exemplo.com';
+```
+
+Depois, entre em `http://localhost/estilobarbearia/frontend/pages/login.php`. O catálogo de produtos do painel exibe o preço e informa que a retirada é presencial; entrega e pagamento on-line não fazem parte deste módulo.
 
 ## 🤝 Contribuição e fluxo de trabalho
 
@@ -530,7 +537,7 @@ Evite trabalhar diretamente na branch `main` quando a equipe estiver utilizando 
 - [ ] Atualizar as versões das tecnologias utilizadas.
 - [ ] Adicionar capturas de tela da interface atual.
 - [ ] Documentar a arquitetura definitiva da aplicação.
-- [ ] Criar instruções completas de instalação e execução.
+- [ ] Completar as instruções locais com solução de problemas e capturas do ambiente.
 
 ### Front-end
 
@@ -541,19 +548,14 @@ Evite trabalhar diretamente na branch `main` quando a equipe estiver utilizando 
 
 ### Back-end
 
-- [ ] Configurar o ambiente PHP.
-- [ ] Definir a arquitetura do Back-end.
-- [ ] Desenvolver a conexão com o banco de dados.
-- [ ] Implementar as funcionalidades de cadastro e gerenciamento.
-- [ ] Implementar as regras de negócio.
+- [ ] Testar os fluxos de cadastro, agendamento e administração com Apache e MySQL.
+- [ ] Avaliar expediente configurável por profissional e agendamento com múltiplos serviços.
+- [ ] Avaliar a integração de pedidos e pagamentos, caso entre no escopo.
 
 ### Banco de dados
 
-- [ ] Finalizar a modelagem MER e DER.
-- [ ] Definir as entidades, atributos e relacionamentos.
-- [ ] Criar o banco de dados.
-- [ ] Desenvolver o script SQL.
-- [ ] Integrar o banco de dados ao PHP.
+- [ ] Atualizar e validar o MER/DER com as tabelas de catálogo e os vínculos profissional-serviço.
+- [ ] Validar migrações em uma instalação limpa e em uma base com dados existentes.
 
 ### Inteligência artificial
 

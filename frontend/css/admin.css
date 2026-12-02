@@ -115,7 +115,7 @@ a {
     color: var(--gray);
     font-size: 14px;
     font-weight: 500;
-    transition: 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .nav-item > span {
@@ -132,6 +132,12 @@ a {
 
 .nav-item.active {
     font-weight: 700;
+}
+
+.nav-item:focus-visible,
+.footer-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
 }
 
 .nav-item.disabled {
@@ -166,12 +172,22 @@ a {
     color: var(--white);
     font-size: 14px;
     font-weight: 700;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.footer-button:hover {
+    border-color: rgba(233, 198, 100, 0.5);
+    color: var(--gold);
 }
 
 .footer-button.logout {
     background: var(--gold-bg);
     border-color: rgba(233, 198, 100, 0.5);
     color: var(--gold);
+}
+
+.footer-button.logout:hover {
+    background: rgba(233, 198, 100, 0.22);
 }
 
 /* =========================

@@ -42,7 +42,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } elseif ($acao === 'profissional') {
             $id = (int) ($_POST['profissional_id'] ?? 0);
-            if (isset($draft['servico_id']) && $model->buscarProfissional($id)) {
+            if (
+                isset($draft['servico_id']) &&
+                $model->buscarProfissional($id, (int) $draft['servico_id'])
+            ) {
                 $draft['profissional_id'] = $id;
                 $step = 3;
             } else {
@@ -86,9 +89,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $servicos = $model->listarServicos();
-$profissionais = $model->listarProfissionais();
+$profissionais = isset($draft['servico_id'])
+    ? $model->listarProfissionais((int) $draft['servico_id'])
+    : $model->listarProfissionais();
 $servico = isset($draft['servico_id']) ? $model->buscarServico((int) $draft['servico_id']) : null;
-$profissional = isset($draft['profissional_id']) ? $model->buscarProfissional((int) $draft['profissional_id']) : null;
+$profissional = isset($draft['profissional_id'], $draft['servico_id'])
+    ? $model->buscarProfissional((int) $draft['profissional_id'], (int) $draft['servico_id'])
+    : null;
 $step = max(1, min(4, $step));
 if ($step >= 2 && !$servico) {
     $step = 1;

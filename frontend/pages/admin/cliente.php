@@ -261,34 +261,30 @@ if (!empty($cliente['data_nascimento'])) {
                 Visão geral
             </a>
 
-            <span class="nav-item disabled" aria-disabled="true">
+            <a href="agendamentos.php" class="nav-item">
                 <span>▣</span>
                 Agendamentos
-                <small>Em breve</small>
-            </span>
+            </a>
 
             <a href="clientes.php" class="nav-item active">
                 <span>♙</span>
                 Clientes
             </a>
 
-            <span class="nav-item disabled" aria-disabled="true">
+            <a href="servicos.php" class="nav-item">
                 <span>✂</span>
                 Serviços
-                <small>Em breve</small>
-            </span>
+            </a>
 
-            <span class="nav-item disabled" aria-disabled="true">
+            <a href="produtos.php" class="nav-item">
                 <span>▤</span>
                 Produtos
-                <small>Em breve</small>
-            </span>
+            </a>
 
-            <span class="nav-item disabled" aria-disabled="true">
+            <a href="profissionais.php" class="nav-item">
                 <span>♧</span>
                 Profissionais
-                <small>Em breve</small>
-            </span>
+            </a>
 
         </nav>
 
