@@ -7,7 +7,7 @@
  */
 $projectName = 'Nome da Aplicação';
 $teamName = 'Nome da Equipe';
-?>git add .
+?>
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -22,7 +22,7 @@ $teamName = 'Nome da Equipe';
 <body>
     <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
         <div class="container">
-            <a class="navbar-brand fw-semibold" href="#"><?= htmlspecialchars($projectName) ?></a>
+            <a class="navbar-brand fw-semibold" href="#inicio"><?= htmlspecialchars($projectName) ?></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir navegação">
                 <span class="navbar-toggler-icon"></span>
             </button>

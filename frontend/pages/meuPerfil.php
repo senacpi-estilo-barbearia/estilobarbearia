@@ -228,7 +228,7 @@ $inicial = function_exists('mb_substr')
 
         <nav class="navigation">
 
-            <a href="index.html" class="nav-item">
+            <a href="rotine.php" class="nav-item">
                 <span>▦</span>
                 Minha rotina
             </a>
@@ -248,10 +248,10 @@ $inicial = function_exists('mb_substr')
                 Meus pedidos
             </a>
 
-            <a href="#" class="nav-item">
+            <span class="nav-item disabled" aria-disabled="true" title="Funcionalidade ainda não implementada">
                 <span>⌖</span>
                 Endereços
-            </a>
+            </span>
 
             <a href="meu-plano.html" class="nav-item">
                 <span>▱</span>
@@ -263,17 +263,17 @@ $inicial = function_exists('mb_substr')
                 Pontuação
             </a>
 
-            <a href="#" class="nav-item">
+            <a href="seguranca.html" class="nav-item">
                 <span>♧</span>
                 Segurança
             </a>
 
-            <a href="#" class="nav-item">
+            <a href="notificacao.html" class="nav-item">
                 <span>♧</span>
                 Notificações
             </a>
 
-            <a href="#" class="nav-item">
+            <a href="privacidadeConta.html" class="nav-item">
                 <span>▧</span>
                 Privacidade e conta
             </a>

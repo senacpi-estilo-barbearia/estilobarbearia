@@ -1,28 +1,16 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/_bootstrap.php';
+require_once __DIR__ . '/../../../backend/models/agendamento.php';
+require_once __DIR__ . '/../../../backend/models/servico.php';
+require_once __DIR__ . '/../../../backend/models/produto.php';
 
-// Impedir acesso de usuários não autenticados.
-if (!isset($_SESSION['usuario']) || !is_array($_SESSION['usuario'])) {
-    header('Location: ../login.php');
-    exit;
-}
-
-// Esta área é exclusiva para administradores.
-if (($_SESSION['usuario']['tipo'] ?? '') !== 'admin') {
-    header('Location: ../meuPerfil.php');
-    exit;
-}
-
-$nomeAdmin = trim((string) ($_SESSION['usuario']['nome'] ?? 'Administrador'));
-
-if ($nomeAdmin === '') {
-    $nomeAdmin = 'Administrador';
-}
-
-$inicial = function_exists('mb_substr')
-    ? mb_strtoupper(mb_substr($nomeAdmin, 0, 1, 'UTF-8'), 'UTF-8')
-    : strtoupper(substr($nomeAdmin, 0, 1));
+$nomeAdmin = $adminName;
+$inicial = $adminInitial;
+$agendamentosHoje = (new Agendamento())->contarConfirmadosHoje();
+$clientesAtivos = $adminModel->contarClientes();
+$servicosAtivos = (new Servico())->contarAtivos();
+$produtosAtivos = (new Produto())->contarAtivos();
 
 function escapar(string $valor): string
 {
@@ -71,34 +59,30 @@ function escapar(string $valor): string
                 Visão geral
             </a>
 
-            <span class="nav-item disabled" aria-disabled="true">
+            <a href="agendamentos.php" class="nav-item">
                 <span>▣</span>
                 Agendamentos
-                <small>Em breve</small>
-            </span>
+            </a>
 
             <a href="clientes.php" class="nav-item">
                 <span>♙</span>
                 Clientes
             </a>
 
-            <span class="nav-item disabled" aria-disabled="true">
+            <a href="servicos.php" class="nav-item">
                 <span>✂</span>
                 Serviços
-                <small>Em breve</small>
-            </span>
+            </a>
 
-            <span class="nav-item disabled" aria-disabled="true">
+            <a href="produtos.php" class="nav-item">
                 <span>▤</span>
                 Produtos
-                <small>Em breve</small>
-            </span>
+            </a>
 
-            <span class="nav-item disabled" aria-disabled="true">
+            <a href="profissionais.php" class="nav-item">
                 <span>♧</span>
                 Profissionais
-                <small>Em breve</small>
-            </span>
+            </a>
 
         </nav>
 
@@ -198,14 +182,14 @@ function escapar(string $valor): string
 
                 <div class="summary-card-top">
                     <span class="summary-icon">▣</span>
-                    <span class="summary-status">Em desenvolvimento</span>
+                    <span class="summary-status">Hoje</span>
                 </div>
 
                 <p class="summary-label">Agendamentos</p>
-                <strong class="summary-value">—</strong>
+                <strong class="summary-value"><?= $agendamentosHoje ?></strong>
 
                 <span class="summary-description">
-                    Aguardando módulo de agendamentos
+                    Atendimentos confirmados para hoje
                 </span>
 
             </article>
@@ -214,14 +198,14 @@ function escapar(string $valor): string
 
                 <div class="summary-card-top">
                     <span class="summary-icon">♙</span>
-                    <span class="summary-status">Em desenvolvimento</span>
+                    <span class="summary-status">Cadastrados</span>
                 </div>
 
                 <p class="summary-label">Clientes</p>
-                <strong class="summary-value">—</strong>
+                <strong class="summary-value"><?= $clientesAtivos ?></strong>
 
                 <span class="summary-description">
-                    Aguardando módulo de clientes
+                    Clientes com cadastro no sistema
                 </span>
 
             </article>
@@ -230,14 +214,14 @@ function escapar(string $valor): string
 
                 <div class="summary-card-top">
                     <span class="summary-icon">✂</span>
-                    <span class="summary-status">Em desenvolvimento</span>
+                    <span class="summary-status">Disponíveis</span>
                 </div>
 
                 <p class="summary-label">Serviços</p>
-                <strong class="summary-value">—</strong>
+                <strong class="summary-value"><?= $servicosAtivos ?></strong>
 
                 <span class="summary-description">
-                    Aguardando cadastro de serviços
+                    Serviços ativos para agendamento
                 </span>
 
             </article>
@@ -246,14 +230,14 @@ function escapar(string $valor): string
 
                 <div class="summary-card-top">
                     <span class="summary-icon">▤</span>
-                    <span class="summary-status">Em desenvolvimento</span>
+                    <span class="summary-status">Disponíveis</span>
                 </div>
 
                 <p class="summary-label">Produtos</p>
-                <strong class="summary-value">—</strong>
+                <strong class="summary-value"><?= $produtosAtivos ?></strong>
 
                 <span class="summary-description">
-                    Aguardando cadastro de produtos
+                    Produtos ativos para retirada na loja
                 </span>
 
             </article>
@@ -265,11 +249,11 @@ function escapar(string $valor): string
             <div class="development-indicator"></div>
 
             <div>
-                <h2>Próximas funcionalidades</h2>
+                <h2>Painel operacional</h2>
 
                 <p>
-                    O painel será ampliado com gerenciamento de agendamentos,
-                    clientes, serviços, produtos e profissionais.
+                    Use o menu para atualizar a agenda, os cadastros da equipe,
+                    os serviços e o catálogo de produtos disponíveis para retirada.
                 </p>
             </div>
 

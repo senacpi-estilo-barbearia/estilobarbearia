@@ -186,11 +186,11 @@ $inicial = function_exists('mb_substr')
         <span class="sidebar-section-label">PAINEL</span>
         <nav class="navigation" aria-label="Navegação administrativa">
             <a href="index.php" class="nav-item"><span>▦</span>Visão geral</a>
-            <span class="nav-item" style="opacity:.55;cursor:not-allowed;"><span>▣</span>Agendamentos</span>
-            <span class="nav-item" style="opacity:.55;cursor:not-allowed;"><span>♙</span>Clientes</span>
-            <span class="nav-item" style="opacity:.55;cursor:not-allowed;"><span>✂</span>Serviços</span>
-            <span class="nav-item" style="opacity:.55;cursor:not-allowed;"><span>▤</span>Produtos</span>
-            <span class="nav-item" style="opacity:.55;cursor:not-allowed;"><span>♧</span>Profissionais</span>
+            <a href="agendamentos.php" class="nav-item"><span>▣</span>Agendamentos</a>
+            <a href="clientes.php" class="nav-item"><span>♙</span>Clientes</a>
+            <a href="servicos.php" class="nav-item"><span>✂</span>Serviços</a>
+            <a href="produtos.php" class="nav-item"><span>▤</span>Produtos</a>
+            <a href="profissionais.php" class="nav-item"><span>♧</span>Profissionais</a>
         </nav>
 
         <span class="sidebar-section-label">CONTA</span>

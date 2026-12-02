@@ -18,8 +18,20 @@ class Agendamento
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function listarProfissionais(): array
+    public function listarProfissionais(?int $servicoId = null): array
     {
+        if ($servicoId !== null) {
+            $stmt = $this->pdo->prepare(
+                "SELECT p.*
+                 FROM profissionais p
+                 JOIN profissional_servicos ps ON ps.profissional_id = p.id
+                 WHERE p.ativo = 1 AND ps.servico_id = :servico_id
+                 ORDER BY p.id"
+            );
+            $stmt->execute([':servico_id' => $servicoId]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
         $stmt = $this->pdo->query("SELECT * FROM profissionais WHERE ativo = 1 ORDER BY id");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -31,10 +43,19 @@ class Agendamento
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function buscarProfissional(int $id): array|false
+    public function buscarProfissional(int $id, ?int $servicoId = null): array|false
     {
-        $stmt = $this->pdo->prepare("SELECT * FROM profissionais WHERE id = :id AND ativo = 1");
-        $stmt->execute([':id' => $id]);
+        $sql = "SELECT p.* FROM profissionais p WHERE p.id = :id AND p.ativo = 1";
+        $params = [':id' => $id];
+        if ($servicoId !== null) {
+            $sql .= " AND EXISTS (
+                SELECT 1 FROM profissional_servicos ps
+                WHERE ps.profissional_id = p.id AND ps.servico_id = :servico_id
+            )";
+            $params[':servico_id'] = $servicoId;
+        }
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
@@ -88,6 +109,9 @@ class Agendamento
         $servico = $this->buscarServico($servicoId);
         if (!$servico) {
             throw new InvalidArgumentException('Serviço inválido.');
+        }
+        if (!$this->buscarProfissional($profissionalId, $servicoId)) {
+            throw new InvalidArgumentException('O profissional não realiza este serviço.');
         }
 
         $dataHora = DateTime::createFromFormat('Y-m-d H:i', "$data $hora");
@@ -196,5 +220,64 @@ class Agendamento
         );
         $stmt->execute([':id' => $id, ':usuario_id' => $usuarioId]);
         return $stmt->rowCount() > 0;
+    }
+
+    public function listarParaAdmin(array $filtros = []): array
+    {
+        $where = [];
+        $params = [];
+
+        if (!empty($filtros['status'])) {
+            $where[] = 'a.status = :status';
+            $params[':status'] = $filtros['status'];
+        }
+        if (!empty($filtros['data'])) {
+            $where[] = 'a.data_agendamento = :data';
+            $params[':data'] = $filtros['data'];
+        }
+
+        $sql = "SELECT a.id, a.data_agendamento, a.hora_agendamento, a.status,
+                       u.nome_completo AS cliente, u.telefone,
+                       s.nome AS servico, s.preco, s.duracao_minutos,
+                       p.nome AS profissional
+                FROM agendamentos a
+                JOIN usuarios u ON u.id = a.usuario_id
+                JOIN servicos s ON s.id = a.servico_id
+                JOIN profissionais p ON p.id = a.profissional_id";
+        if ($where) {
+            $sql .= ' WHERE ' . implode(' AND ', $where);
+        }
+        $sql .= ' ORDER BY a.data_agendamento DESC, a.hora_agendamento DESC';
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function atualizarStatusAdmin(int $id, string $status): bool
+    {
+        if (!in_array($status, ['cancelado', 'concluido'], true)) {
+            throw new InvalidArgumentException('Status de agendamento inválido.');
+        }
+
+        $sql = "UPDATE agendamentos
+                SET status = :status
+                WHERE id = :id AND status = 'confirmado'";
+        if ($status === 'concluido') {
+            $sql .= " AND TIMESTAMP(data_agendamento, hora_agendamento) <= NOW()";
+        }
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':status' => $status, ':id' => $id]);
+        return $stmt->rowCount() > 0;
+    }
+
+    public function contarConfirmadosHoje(): int
+    {
+        $stmt = $this->pdo->query(
+            "SELECT COUNT(*) FROM agendamentos
+             WHERE status = 'confirmado' AND data_agendamento = CURRENT_DATE()"
+        );
+        return (int) $stmt->fetchColumn();
     }
 }

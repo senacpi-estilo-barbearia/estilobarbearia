@@ -42,18 +42,29 @@ $inicial = function_exists('mb_substr')
 <div class="dashboard">
 <aside class="sidebar">
 <div class="brand"><div class="brand-icon">✂</div><div>ESTILO<br>BARBEARIA</div></div>
-<nav class="menu"><a href="rotine.html">◷ <span>Minha rotina</span></a><a href="meuPerfil.php">♙ <span>Meu perfil</span></a><a class="active">▣ <span>Meus agendamentos</span></a></nav>
-<div class="sidebar-footer"><a class="home-button" href="rotine.html">⌂ <span>Voltar ao início</span></a><a class="logout-button" href="logout.php">⇥ <span>Sair da conta</span></a></div>
+<nav class="menu" aria-label="Navegação da conta">
+<a href="rotine.php">▦ <span>Minha rotina</span></a>
+<a href="meuPerfil.php">♙ <span>Meu perfil</span></a>
+<a class="active" href="meusAgendamentos.php" aria-current="page">▣ <span>Meus agendamentos</span></a>
+<a href="meusPedidos.html">▤ <span>Meus pedidos</span></a>
+<span class="disabled" aria-disabled="true" title="Funcionalidade ainda não implementada">⌖ <span>Endereços</span></span>
+<a href="meu-plano.html">▱ <span>Meu plano</span></a>
+<a href="pontuacao.html">♜ <span>Pontuação</span></a>
+<a href="seguranca.html">♧ <span>Segurança</span></a>
+<a href="notificacao.html">♧ <span>Notificações</span></a>
+<a href="privacidadeConta.html">▧ <span>Privacidade e conta</span></a>
+</nav>
+<div class="sidebar-footer"><a class="home-button" href="index.html">⌂ <span>Voltar ao início</span></a><a class="logout-button" href="logout.php">⇥ <span>Sair da conta</span></a></div>
 </aside>
 <main class="content">
 <header class="topbar"><span class="breadcrumb">[ SUA CONTA ]</span><div class="user"><div class="avatar"><?= escapar($inicial) ?></div><span><?= escapar($nome) ?></span></div></header>
 <section class="page-heading"><h1>Meus agendamentos</h1><p>Seu próximo encontro com o estilo e os atendimentos realizados.</p></section>
-<?php if ($mensagem): ?><div style="padding:14px;border:1px solid #e9c664;border-radius:8px;color:#e9c664"><?= escapar($mensagem) ?></div><?php endif; ?>
-<div class="main-grid"><section class="next-appointment"><div class="appointment-header"><span>Agendamentos da sua conta</span><a class="new-appointment" href="agendamento.php" style="text-decoration:none">Novo agendamento</a></div>
+<?php if ($mensagem): ?><div class="feedback-message" role="status"><?= escapar($mensagem) ?></div><?php endif; ?>
+<div class="main-grid"><section class="next-appointment"><div class="appointment-header"><span>Agendamentos da sua conta</span><a class="new-appointment" href="agendamento.php">Novo agendamento</a></div>
 <?php
 $proximos = array_values(array_filter($agendamentos, fn($a) => $a['status'] === 'confirmado' && strtotime($a['data_agendamento'].' '.$a['hora_agendamento']) >= time()));
 if (!$proximos): ?>
-<p style="color:#999;margin-top:20px">Você não possui próximos agendamentos.</p>
+<p class="empty-state">Você não possui próximos agendamentos.</p>
 <?php else: foreach ($proximos as $a): $data = new DateTimeImmutable($a['data_agendamento'].' '.$a['hora_agendamento']); ?>
 <div class="appointment-card"><div class="date"><span class="month"><?= strtoupper($data->format('M')) ?></span><span class="day"><?= $data->format('d') ?></span><span class="weekday"><?= strtoupper($data->format('l')) ?></span></div><div class="details"><span class="title">PRÓXIMO AGENDAMENTO</span><h2><?= escapar($data->format('d/m/Y')) ?> · <?= escapar(substr($a['hora_agendamento'],0,5)) ?></h2><p><?= escapar($a['servico']) ?> · <?= escapar($a['profissional']) ?></p></div></div>
 <div class="actions"><form method="POST" onsubmit="return confirm('Deseja cancelar este agendamento?')"><input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>"><input type="hidden" name="acao" value="cancelar"><input type="hidden" name="id" value="<?= (int) $a['id'] ?>"><button class="cancel-button" type="submit">Cancelar</button></form></div>
@@ -61,6 +72,6 @@ if (!$proximos): ?>
 </section><section class="history"><h2>Histórico de atendimentos</h2><div class="history-header"><span>DATA</span><span>SERVIÇO</span><span>PROFISSIONAL</span><span>STATUS</span></div>
 <?php foreach ($agendamentos as $a): $data = new DateTimeImmutable($a['data_agendamento'].' '.$a['hora_agendamento']); ?>
 <div class="history-item"><span><?= $data->format('d/m/Y') ?></span><span><?= escapar($a['servico']) ?></span><span><?= escapar($a['profissional']) ?></span><span><?= escapar(ucfirst($a['status'])) ?></span></div>
-<?php endforeach; if (!$agendamentos): ?><p style="color:#999">Nenhum agendamento encontrado.</p><?php endif; ?>
+<?php endforeach; if (!$agendamentos): ?><p class="empty-state">Nenhum agendamento encontrado.</p><?php endif; ?>
 </section></div></main></div>
 </body></html>
