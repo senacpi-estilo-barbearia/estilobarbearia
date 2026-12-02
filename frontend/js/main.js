@@ -3,8 +3,8 @@
   'use strict';
 
   const paginas = {
-    'minha rotina': 'rotine.html', 'meu perfil': 'meuPerfil.html',
-    'meus agendamentos': 'meusAgendamentos.html', 'meus pedidos': 'meusPedidos.html',
+    'minha rotina': 'rotine.html', 'meu perfil': 'meuPerfil.php',
+    'meus agendamentos': 'meusAgendamentos.php', 'meus pedidos': 'meusPedidos.html',
     'segurança': 'seguranca.html', 'notificações': 'notificacao.html',
     'privacidade e conta': 'privacidadeConta.html'
   };
@@ -25,10 +25,11 @@
   });
 
   document.querySelectorAll('.logout, .logout-button').forEach((el) => {
-    el.addEventListener('click', (event) => {
-      event.preventDefault();
-      window.alert('A opção de sair estará disponível quando a autenticação for implementada.');
-    });
+    if (el.tagName === 'A') {
+      el.href = 'logout.php';
+    } else {
+      el.addEventListener('click', () => { window.location.href = 'logout.php'; });
+    }
   });
 
   const notificar = (mensagem) => window.alert(mensagem);
@@ -41,7 +42,6 @@
   botoes('.danger-zone button', 'A exclusão de conta requer confirmação e integração com o serviço de conta.');
   botoes('.details-button, .card-button', 'Os detalhes serão exibidos quando houver dados conectados à conta.');
   botoes('.reschedule-button, .cancel-button', 'Esta ação estará disponível quando o agendamento estiver conectado ao sistema.');
-  botoes('.new-appointment, .schedule-button', 'O agendamento on-line ainda não está conectado.');
   botoes('.shop-button', 'A loja ainda não está conectada.');
 
   const busca = document.querySelector('.search-button');

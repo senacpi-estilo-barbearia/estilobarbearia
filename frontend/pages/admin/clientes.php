@@ -312,7 +312,7 @@ unset(
                 <small>Em breve</small>
             </span>
 
-            <a href="cards.php" class="nav-item active" aria-current="page">
+            <a href="clientes.php" class="nav-item active" aria-current="page">
                 <span>♙</span>
                 Clientes
             </a>
