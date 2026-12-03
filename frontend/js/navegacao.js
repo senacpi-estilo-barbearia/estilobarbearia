@@ -33,7 +33,7 @@
 
     // Páginas que exigem o cliente de demonstração. Visitante é levado ao login.
     const SOMENTE_CLIENTE = new Set([
-        'inicio-logado.php', 'pontuacao.php', 'meu-plano.php', 'rotine.php', 'meuPerfil.php',
+        'rotine.php', 'meuPerfil.php',
         'meusAgendamentos.php', 'notificacao.php', 'seguranca.php', 'privacidadeConta.php',
         'privacidadeContaConfirmar.php', 'sair-da-conta.php'
     ]);
@@ -48,7 +48,7 @@
         'visitante-seguranca.php': 'seguranca.php',
         'visitante-notificacoes.php': 'notificacao.php',
         'visitante-privacidade.php': 'privacidadeConta.php',
-        'sessao-encerrada.php': 'inicio-logado.php'
+        'sessao-encerrada.php': 'rotine.php'
     };
 
     const html = document.documentElement;
@@ -98,7 +98,7 @@
 
     /* ---------- API usada pelos formulários demonstrativos ---------- */
     const destinoSeguro = (destino) => (destino && SOMENTE_CLIENTE.has(destino) && destino !== 'sair-da-conta.php'
-        ? destino : 'inicio-logado.php');
+        ? destino : 'rotine.php');
 
     window.SessaoDemo = Object.freeze({
         logado,
@@ -158,18 +158,13 @@
     // Navbar da área do cliente (Figma › "estilo-barbearia-logado-usuario-comum" › Header-Section).
     function topoCliente() {
         const itens = [
-            { id: 'inicio', texto: 'Início', href: 'inicio-logado.php' },
             { id: 'servicos', texto: 'Serviços', href: 'escolha-serviço.php' },
-            { id: 'pontuacao', texto: 'Pontuação', href: 'pontuacao.php' },
-            // No Figma, "Resgatar" leva à troca de pontos: seção "Resgate suas recompensas".
-            { id: 'resgatar', texto: 'Resgatar', href: 'inicio-logado.php#recompensas' },
-            { id: 'portfolio', texto: 'Portfólio', href: 'portfolio.php' },
-            { id: 'planos', texto: 'Meu Plano', href: 'meu-plano.php' }
+            { id: 'portfolio', texto: 'Portfólio', href: 'portfolio.php' }
         ];
         return `
 <header class="site-topo site-topo--logado">
     <div class="site-menu">
-        <a class="site-marca" href="inicio-logado.php" aria-label="Estilo Barbearia — início">
+        <a class="site-marca" href="rotine.php" aria-label="Estilo Barbearia — minha conta">
             <span class="marca-icone"><img src="${raizAssets}icons/logado/logo-circulo-x.svg" alt="" width="24" height="24"></span>
             ESTILO BARBEARIA
         </a>
@@ -206,8 +201,6 @@
             { id: 'perfil', texto: 'Meu perfil', href: 'meuPerfil.php', icone: 'perfil' },
             { id: 'agendamentos', texto: 'Meus agendamentos', href: 'meusAgendamentos.php', icone: 'agendamentos' },
             { id: 'enderecos', texto: 'Endereços', href: null, icone: 'enderecos' },
-            { id: 'plano', texto: 'Meu plano', href: 'meu-plano.php', icone: 'planos' },
-            { id: 'pontuacao', texto: 'Pontuação', href: 'pontuacao.php', icone: 'beneficios' },
             { id: 'seguranca', texto: 'Segurança', href: 'seguranca.php', icone: 'seguranca' },
             { id: 'notificacoes', texto: 'Notificações', href: 'notificacao.php', icone: 'notificacoes' },
             { id: 'privacidade', texto: 'Privacidade e conta', href: 'privacidadeConta.php', icone: 'privacidade' }
@@ -219,7 +212,7 @@
             return `<a class="mc-link" href="${i.href}"${i.id === ativo ? ' aria-current="page"' : ''}>${icone}${esc(i.texto)}</a>`;
         };
         const marca = `
-        <a class="mc-marca" href="inicio-logado.php" aria-label="Estilo Barbearia — início">
+        <a class="mc-marca" href="rotine.php" aria-label="Estilo Barbearia — minha conta">
             <span class="mc-emblema"><span class="mc-icone mc-i-tesoura" aria-hidden="true"></span></span>
             <span class="mc-marca-nome">ESTILO<br>BARBEARIA</span>
         </a>`;
@@ -232,7 +225,7 @@
 <aside class="mc-barra" id="menu-conta">${marca}
     <nav class="mc-nav" aria-label="Navegação da conta">${itens.map(item).join('')}</nav>
     <div class="mc-acoes">
-        <a class="mc-botao" href="inicio-logado.php"><span class="mc-icone mc-i-voltar" aria-hidden="true"></span>Voltar ao início</a>
+        <a class="mc-botao" href="rotine.php"><span class="mc-icone mc-i-voltar" aria-hidden="true"></span>Voltar ao início</a>
         <a class="mc-botao mc-botao--ouro" href="sair-da-conta.php"><span class="mc-icone mc-i-sair" aria-hidden="true"></span>Sair da conta</a>
     </div>
 </aside>

@@ -58,7 +58,7 @@ O núcleo de autenticação, perfil, agendamento real, loja/carrinho/pedidos e p
 | **Autenticação e sessão** | Cadastro, login, logout e perfis `cliente`/`admin` integrados. O login do painel (`admin/login.php`) é demonstrativo. |
 | **Perfil e uploads** | Perfil de cliente e de administrador integrados, com foto. Upload de imagem de produto também integrado. |
 | **Agendamento real** (`agendamento.php`) | Fluxo em quatro etapas, um serviço por agendamento, validação do vínculo profissional-serviço e bloqueio de conflito. Ainda não está linkado na navegação pública. |
-| **Área do cliente** (`inicio-logado.php`, `rotine.php`, `pontuacao.php`, `meu-plano.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php`, `privacidadeContaConfirmar.php`, `meusAgendamentos.php`) | Telas demonstrativas com dados fictícios; a navegação usa o estado de demonstração do `localStorage`. |
+| **Área do cliente** (`rotine.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php`, `privacidadeContaConfirmar.php`, `meusAgendamentos.php`) | Telas demonstrativas com dados fictícios; a navegação usa o estado de demonstração do `localStorage`. |
 | **Loja e pedidos** (`loja.php`, `produto.php`, `carrinho.php`, `checkout.php`, `meusPedidos.php`) | Integrados, exclusivos de clientes autenticados. Em uma base limpa, o catálogo de produtos começa vazio. |
 | **Painel administrativo real** (`admin/index.php`, `clientes.php`, `cliente.php`, `editar_cliente.php`, `excluir_cliente.php`, `servicos.php`, `produtos.php`, `pedidos.php`, `meuPerfil.php`) | Integrado ao banco, com validação no servidor e CSRF nas operações que alteram estado. |
 | **Painel administrativo legado** (`admin/agendamentos.php`, `admin/profissionais.php`, `admin/login.php`) | Telas antigas/demonstrativas; não usam os models reais e não têm a mesma guarda das telas integradas. |
@@ -134,7 +134,7 @@ As funcionalidades estão divididas entre o que já está integrado ao PHP/MySQL
 
 ### Ainda demonstrativas ou estáticas
 
-- Páginas da área do cliente com dados fictícios: início logado, rotina, pontuação, plano, notificações, segurança, privacidade e meus agendamentos.
+- Páginas da área do cliente com dados fictícios: rotina, notificações, segurança, privacidade e meus agendamentos.
 - Fluxo antigo de agendamento (`escolha-serviço.php`, `escolha-profissional.php`, `escolha-data.php`, `escolha-horario.php` e `Finalização-de-agendamento.php`).
 - Telas administrativas de agendamentos e profissionais, além do login do painel.
 - Páginas de visitante e a página de sessão encerrada.
@@ -145,7 +145,7 @@ As funcionalidades estão divididas entre o que já está integrado ao PHP/MySQL
 ### Evoluções previstas
 
 - Linkar o fluxo real de agendamento (`agendamento.php`) na navegação pública e aposentar o fluxo antigo.
-- Integrar a área do cliente (rotina, pontos, plano, notificações, segurança, privacidade e histórico de agendamentos) aos dados reais.
+- Integrar a área do cliente (rotina, notificações, segurança, privacidade e histórico de agendamentos) aos dados reais.
 - Integrar as telas administrativas de agendamentos e profissionais aos models existentes.
 - Unificar o login do painel com o login único.
 - Avaliar a configuração de expediente por profissional.
@@ -782,7 +782,7 @@ As pendências abaixo afetam a experiência atual ou a segurança do projeto. Co
 | **`Q-18` / `S-03`** | `admin/agendamentos.php` e `admin/profissionais.php` são telas legadas sem guarda de sessão no topo; `admin/login.php` é demonstrativo. |
 | **Referências `.html`** | Ainda existem links para `privacidadeConta.html` em `cadastro.php`, `index.html` em `meusPedidos.php` e `../index.html` em `admin/_bootstrap.php`. |
 | **`meusAgendamentos.css`** | O arquivo ainda contém marcadores de conflito de merge (`<<<<<<<` e `>>>>>>>`). |
-| **Área do cliente** | Rotina, pontos, plano, notificações, segurança, privacidade e meus agendamentos ainda usam dados fictícios. |
+| **Área do cliente** | Rotina, notificações, segurança, privacidade e meus agendamentos ainda usam dados fictícios. |
 | **Painel legado** | Agendamentos e profissionais ainda não usam os models reais, embora os models existam. |
 
 ## 🚧 Próximos passos
@@ -791,7 +791,7 @@ As pendências abaixo afetam a experiência atual ou a segurança do projeto. Co
 
 - [ ] Linkar `agendamento.php` na navegação pública e substituir o fluxo antigo.
 - [ ] Integrar `meusAgendamentos.php` ao model real, com histórico e cancelamento.
-- [ ] Integrar rotina, pontuação, plano, notificações, segurança e privacidade aos dados reais.
+- [ ] Integrar rotina, notificações, segurança e privacidade aos dados reais.
 - [ ] Integrar as telas administrativas de agendamentos e profissionais.
 - [ ] Unificar o login do painel com o login único.
 

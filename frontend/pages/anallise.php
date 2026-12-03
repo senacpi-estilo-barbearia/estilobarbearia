@@ -487,10 +487,7 @@
         <nav class="navigation">
             <a href="index.php" class="active">Início</a>
             <a href="index.php#servicos">Serviços</a>
-            <a href="pontuacao.php">Pontuação</a>
-            <a href="#">Resgatar</a>
             <a href="portfolio.php">Portfólio</a>
-            <a href="meu-plano.php">Meu Plano</a>
         </nav>
 
         <div class="profile">

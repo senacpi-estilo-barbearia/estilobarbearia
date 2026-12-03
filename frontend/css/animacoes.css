@@ -21,7 +21,7 @@ html.motion-entrada body {
 :is(
     .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
     .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
-    .resgatar-button, .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
+    .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
     .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
     .cancel-button, .home-button, .logout-button, .footer-button, .chip
 ) {
@@ -38,7 +38,7 @@ html.motion-entrada body {
     :is(
         .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
         .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
-        .resgatar-button, .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
+        .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
         .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
         .cancel-button, .home-button, .logout-button, .footer-button, .chip
     ):not(:disabled):not([aria-disabled='true']):hover {
@@ -50,7 +50,7 @@ html.motion-entrada body {
 :is(
     .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
     .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
-    .resgatar-button, .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
+    .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
     .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
     .cancel-button, .home-button, .logout-button, .footer-button, .chip
 ):not(:disabled):not([aria-disabled='true']):active {
@@ -265,7 +265,7 @@ html:active-view-transition-type(voltar)::view-transition-new(root) {
     :is(
         .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
         .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
-        .resgatar-button, .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
+        .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
         .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
         .cancel-button, .home-button, .logout-button, .footer-button, .chip,
         .servico, .plano, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,

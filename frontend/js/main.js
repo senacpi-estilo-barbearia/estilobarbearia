@@ -21,7 +21,7 @@ git /** Comportamentos compartilhados das páginas do cliente. */
       event.preventDefault();
       if (!formulario.reportValidity()) return;
       if (window.SessaoDemo) window.SessaoDemo.entrar();
-      else window.location.href = 'inicio-logado.php';
+      else window.location.href = 'rotine.php';
     });
   });
 
@@ -37,5 +37,4 @@ git /** Comportamentos compartilhados das páginas do cliente. */
   botoes('.danger-zone button', 'A exclusão de conta requer confirmação e integração com o serviço de conta.');
   botoes('.details-button, .card-button, .details-link', 'Os detalhes serão exibidos quando houver dados conectados à conta.');
   botoes('.reschedule-button, .cancel-button', 'Esta ação estará disponível quando o agendamento estiver conectado ao sistema.');
-  botoes('.resgatar-button', 'O resgate de recompensas estará disponível quando a pontuação estiver conectada ao sistema.');
 })();

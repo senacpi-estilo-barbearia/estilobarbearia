@@ -155,7 +155,7 @@
                             <li><span>Indicação de amigo</span><strong>—</strong></li>
                             <li><span>Benefício de aniversário</span><strong>5% OFF</strong></li>
                         </ul>
-                        <a class="assinar" href="login.php" data-href-cliente="meu-plano.php">Assinar<span class="sr-only"> o plano Bronze</span></a>
+                        <a class="assinar" href="login.php">Assinar<span class="sr-only"> o plano Bronze</span></a>
                     </div>
                 </li>
                 <li class="plano plano--prata">
@@ -175,7 +175,7 @@
                             <li><span>Indicação de amigo</span><strong>5% desc.</strong></li>
                             <li><span>Benefício de aniversário</span><strong>15% OFF</strong></li>
                         </ul>
-                        <a class="assinar" href="login.php" data-href-cliente="meu-plano.php">Assinar<span class="sr-only"> o plano Prata</span></a>
+                        <a class="assinar" href="login.php">Assinar<span class="sr-only"> o plano Prata</span></a>
                     </div>
                 </li>
                 <li class="plano plano--ouro">
@@ -196,7 +196,7 @@
                             <li><span>Indicação de amigo</span><strong>10% desc.</strong></li>
                             <li><span>Benefício de aniversário</span><strong>Serviço grátis</strong></li>
                         </ul>
-                        <a class="assinar" href="login.php" data-href-cliente="meu-plano.php">Assinar<span class="sr-only"> o plano Ouro</span></a>
+                        <a class="assinar" href="login.php">Assinar<span class="sr-only"> o plano Ouro</span></a>
                     </div>
                 </li>
             </ul>

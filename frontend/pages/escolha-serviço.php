@@ -650,7 +650,7 @@
         <!-- BOTÕES -->
         <div class="navigation-buttons">
 
-            <a href="index.php" data-href-cliente="inicio-logado.php" class="btn-back">Voltar</a>
+            <a href="index.php" data-href-cliente="rotine.php" class="btn-back">Voltar</a>
 
             <a href="escolha-profissional.php" class="btn-next">PRÓXIMO →</a>
 

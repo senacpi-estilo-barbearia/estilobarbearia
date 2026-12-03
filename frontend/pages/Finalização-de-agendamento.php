@@ -258,7 +258,7 @@
       </div>
 
       <!-- Botão para Voltar -->
-      <a class="btn-primary" href="index.php" data-href-cliente="inicio-logado.php">
+      <a class="btn-primary" href="index.php" data-href-cliente="rotine.php">
         Voltar à página inicial
       </a>
     </div>
