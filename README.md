@@ -1,9 +1,8 @@
 # 💈 Estilo-Barbearia
 
-
 **Projeto Integrador • Centro Universitário Senac • 2026**
 
-Uma proposta digital para melhorar a presença on-line e apoiar a organização e rotina de atendimentos em barbearias.
+Uma aplicação web de várias páginas (MPA) para uma barbearia, com site institucional, área do cliente, agendamento on-line, loja de produtos e painel administrativo.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repositório-181717?logo=github)](https://github.com/senacpi-estilo-barbearia/estilo-barbearia) [![Figma](https://img.shields.io/badge/Design-Figma-A259FF?logo=figma&logoColor=white)](https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29) [![Trello](https://img.shields.io/badge/Gestão-Trello-0052CC?logo=trello&logoColor=white)](https://trello.com/b/6IMP5kc8/estilo-barbearia-pi)
 
@@ -12,6 +11,7 @@ Uma proposta digital para melhorar a presença on-line e apoiar a organização 
 ## 📚 Sumário
 
 - [Sobre o projeto](#-sobre-o-projeto)
+- [Estado atual](#-estado-atual)
 - [Problema e proposta de solução](#-problema-e-proposta-de-solução)
 - [Objetivos](#-objetivos)
 - [Público-alvo](#-público-alvo)
@@ -25,7 +25,9 @@ Uma proposta digital para melhorar a presença on-line e apoiar a organização 
 - [Diretrizes de desenvolvimento](#-diretrizes-de-desenvolvimento)
 - [Equipe](#-equipe)
 - [Como executar](#-como-executar)
+- [Testes e validação](#-testes-e-validação)
 - [Contribuição e fluxo de trabalho](#-contribuição-e-fluxo-de-trabalho)
+- [Pendências conhecidas](#-pendências-conhecidas)
 - [Próximos passos](#-próximos-passos)
 - [Contexto acadêmico](#-contexto-acadêmico)
 
@@ -33,26 +35,52 @@ Uma proposta digital para melhorar a presença on-line e apoiar a organização 
 
 ## 📌 Sobre o projeto
 
-A **Estilo-Barbearia** é um projeto acadêmico desenvolvido no Centro Universitário Senac, com a proposta de criar uma solução digital para uma barbearia, fortalecendo sua presença on-line e oferecendo recursos que possam auxiliar na organização dos atendimentos e na gestão do negócio.
+O **Estilo-Barbearia** é um projeto acadêmico desenvolvido no Centro Universitário Senac. A proposta é criar uma solução digital para uma barbearia, reunindo presença on-line, informações do estabelecimento, agendamento de serviços e recursos de gestão.
 
-O projeto busca reunir informações sobre o estabelecimento em uma plataforma digital, apresentando seus serviços, produtos e identidade visual, com possibilidade de evolução para um sistema de agendamento e gerenciamento administrativo.
+A aplicação atual é uma **MPA em PHP tradicional com MySQL/MariaDB**, executada no XAMPP, sem framework, sem etapa de build e sem front-end separado. Cada URL é uma página PHP que monta o HTML no servidor; os formulários enviam `POST` para a própria página ou para uma página PHP próxima. Grande parte do CSS e do JavaScript fica em arquivos próprios, embora algumas telas ainda usem blocos `<style>` internos. O JavaScript é clássico, sem módulos ES.
 
-A aplicação utiliza HTML, CSS e JavaScript no Front-end, PHP no Back-end e MySQL para persistência dos dados.
+O projeto reúne:
 
-> **Estado atual do projeto:** cadastro e login, gerenciamento de clientes e agendamentos estão conectados ao MySQL. O painel administrativo permite acompanhar agendamentos, clientes, serviços, profissionais e produtos. A validação integrada deve ser feita com Apache e MySQL ativos.
+- site institucional com serviços, planos, profissionais, portfólio e localização;
+- cadastro, login, logout e área do cliente;
+- agendamento real de serviços;
+- loja de produtos com carrinho, checkout e pedidos;
+- painel administrativo com visão geral, clientes, serviços, produtos e pedidos;
+- upload de foto de perfil e de imagem de produto.
+
+## 📦 Estado atual
+
+O núcleo de autenticação, perfil, agendamento real, loja/carrinho/pedidos e parte do painel administrativo está integrado ao PHP/MySQL. Ainda existem telas demonstrativas, um fluxo antigo de agendamento e telas administrativas legadas.
+
+| Área | Situação atual |
+|---|---|
+| **Site institucional** (`index.php`, `portfolio.php`) | Conteúdo estático montado em PHP, com componentes compartilhados. Os botões de agendamento ainda levam ao fluxo antigo. |
+| **Autenticação e sessão** | Cadastro, login, logout e perfis `cliente`/`admin` integrados. O login do painel (`admin/login.php`) é demonstrativo. |
+| **Perfil e uploads** | Perfil de cliente e de administrador integrados, com foto. Upload de imagem de produto também integrado. |
+| **Agendamento real** (`agendamento.php`) | Fluxo em quatro etapas, um serviço por agendamento, validação do vínculo profissional-serviço e bloqueio de conflito. Ainda não está linkado na navegação pública. |
+| **Área do cliente** (`inicio-logado.php`, `rotine.php`, `pontuacao.php`, `meu-plano.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php`, `privacidadeContaConfirmar.php`, `meusAgendamentos.php`) | Telas demonstrativas com dados fictícios; a navegação usa o estado de demonstração do `localStorage`. |
+| **Loja e pedidos** (`loja.php`, `produto.php`, `carrinho.php`, `checkout.php`, `meusPedidos.php`) | Integrados, exclusivos de clientes autenticados. Em uma base limpa, o catálogo de produtos começa vazio. |
+| **Painel administrativo real** (`admin/index.php`, `clientes.php`, `cliente.php`, `editar_cliente.php`, `excluir_cliente.php`, `servicos.php`, `produtos.php`, `pedidos.php`, `meuPerfil.php`) | Integrado ao banco, com validação no servidor e CSRF nas operações que alteram estado. |
+| **Painel administrativo legado** (`admin/agendamentos.php`, `admin/profissionais.php`, `admin/login.php`) | Telas antigas/demonstrativas; não usam os models reais e não têm a mesma guarda das telas integradas. |
+| **Fluxo antigo de agendamento** (`escolha-serviço.php` → `Finalização-de-agendamento.php`) | Estático, ainda linkado pelo site público. |
+| **Navbar e menu da conta** | Gerados por `navegacao.js` com estado demonstrativo no `localStorage`. `login.php` e `meuPerfil.php` declaram `data-sessao-real` para sincronizar a demonstração com a sessão real. |
+| **Páginas de visitante** (`visitante-*.php`, `sessao-encerrada.php`, `sair-da-conta.php`) | Demonstrativas. |
+| **Documentação** (`docs/01` a `docs/12`) | Registro histórico de decisões e auditorias; pode divergir do código atual. |
+
+> **Fonte de verdade:** o código atual é a referência mais confiável sobre o que está implementado. Os documentos em `docs/` registram decisões e o histórico do projeto, mas não substituem a leitura das páginas, models e scripts SQL.
 
 ## 🧩 Problema e proposta de solução
 
 Barbearias podem enfrentar desafios relacionados à organização dos atendimentos, como:
 
-- Filas e superlotação em determinados horários.
-- Dificuldade para prever a demanda de serviços.
-- Conflitos de horários entre profissionais.
-- Pouca visibilidade dos serviços e produtos oferecidos.
-- Dificuldade de organização das informações dos clientes.
-- Falta de ferramentas centralizadas para acompanhar a rotina do estabelecimento.
+- filas e superlotação em determinados horários;
+- dificuldade para prever a demanda de serviços;
+- conflitos de horários entre profissionais;
+- pouca visibilidade dos serviços e produtos oferecidos;
+- dificuldade de organização das informações dos clientes;
+- falta de ferramentas centralizadas para acompanhar a rotina do estabelecimento.
 
-A proposta da Estilo-Barbearia é fortalecer a presença digital do estabelecimento, facilitar o acesso às informações e evoluir para uma plataforma que permita organizar agendamentos, clientes, profissionais e serviços.
+A proposta da Estilo-Barbearia é fortalecer a presença digital do estabelecimento, facilitar o acesso às informações e oferecer uma plataforma que organize agendamentos, clientes, profissionais, serviços e pedidos.
 
 ## 🎯 Objetivos
 
@@ -67,15 +95,15 @@ Desenvolver uma aplicação web para uma barbearia, proporcionando uma experiên
 - Facilitar a consulta de informações sobre profissionais e horários.
 - Desenvolver uma experiência de agendamento on-line.
 - Apoiar a organização da agenda e da equipe.
-- Centralizar informações relacionadas aos clientes e serviços.
+- Centralizar informações relacionadas aos clientes, serviços e pedidos.
 - Desenvolver uma interface intuitiva e responsiva.
-- Implementar uma estrutura de Back-end e banco de dados para gerenciar as informações da aplicação.
+- Manter uma estrutura de Back-end e banco de dados para gerenciar as informações da aplicação.
 
 ## 👥 Público-alvo
 
-- **Clientes:** pessoas que desejam conhecer os serviços da barbearia e realizar agendamentos de maneira on-line.
-- **Proprietários:** responsáveis pela administração do estabelecimento, interessados em organizar atendimentos, profissionais e informações do negócio.
-- **Profissionais da barbearia:** pessoas que precisam consultar e organizar seus horários e atendimentos.
+- **Clientes:** pessoas que desejam conhecer os serviços da barbearia, agendar atendimentos e comprar produtos para retirada no local.
+- **Proprietários:** responsáveis pela administração do estabelecimento, interessados em organizar atendimentos, profissionais, catálogos e pedidos.
+- **Profissionais da barbearia:** aparecem no catálogo e podem ser escolhidos no agendamento; nesta versão não possuem login próprio.
 
 ### Persona de referência
 
@@ -85,107 +113,129 @@ Busca oferecer uma boa experiência aos clientes, manter preços competitivos, m
 
 ## 🛠️ Funcionalidades e escopo
 
-As funcionalidades estão divididas entre recursos previstos para a aplicação e funcionalidades que ainda dependem de desenvolvimento.
+As funcionalidades estão divididas entre o que já está integrado ao PHP/MySQL, o que ainda é demonstrativo e o que está previsto como evolução.
 
-### Presença institucional
+### Integradas ao PHP/MySQL
 
-- Apresentação da barbearia e de sua identidade visual.
-- Exibição de informações sobre serviços e produtos.
-- Navegação entre as seções disponíveis.
-- Apresentação das informações do estabelecimento.
+- Cadastro de cliente com nome, e-mail e senha; telefone e data de nascimento são opcionais.
+- Login com verificação de hash, regeneração do ID da sessão e logout.
+- Controle de acesso por perfil: `cliente` e `admin`.
+- Perfil de cliente e de administrador, com edição de dados e foto.
+- Agendamento real em quatro etapas: serviço → profissional → data → horário.
+- Validação de vínculo entre profissional e serviço, bloqueio de conflitos e gravação transacional.
+- Catálogo administrativo de serviços, com criação, edição e ativação/inativação.
+- Catálogo administrativo de produtos, com descrição, imagem, preço e ativação/inativação.
+- Loja autenticada com carrinho persistido por cliente.
+- Checkout transacional com chave de idempotência e snapshot dos itens do pedido.
+- Consulta de pedidos pelo cliente e pela administração, com filtros e transições de status.
+- Painel administrativo com visão geral, clientes, serviços, produtos, pedidos e perfil.
+- Upload de imagens de perfil e de produtos com validação de MIME, tamanho e dimensões.
+- CSRF nos formulários que alteram estado e escape de saída com `htmlspecialchars()`.
 
-### Funcionalidades implementadas e evoluções previstas
+### Ainda demonstrativas ou estáticas
 
-- Cadastro, login e gerenciamento de clientes.
-- Consulta de serviços e profissionais, com vínculo entre profissionais e serviços.
-- Agendamento, consulta do histórico e cancelamento pelo cliente.
-- Painel administrativo com visão geral, clientes, agendamentos, serviços, profissionais e produtos.
-- Catálogo administrativo de produtos com preço e indicação de retirada presencial.
-- Loja autenticada com carrinho persistido por cliente, finalização transacional e consulta de pedidos pelo cliente e pela administração.
-- Upload de imagens de perfil e de produtos com validação de formato e tamanho.
+- Páginas da área do cliente com dados fictícios: início logado, rotina, pontuação, plano, notificações, segurança, privacidade e meus agendamentos.
+- Fluxo antigo de agendamento (`escolha-serviço.php`, `escolha-profissional.php`, `escolha-data.php`, `escolha-horario.php` e `Finalização-de-agendamento.php`).
+- Telas administrativas de agendamentos e profissionais, além do login do painel.
+- Páginas de visitante e a página de sessão encerrada.
+- Página estática de analytics (`anallise.php`).
+- Navbar e menu da conta, que ainda dependem do estado demonstrativo do `localStorage`.
+- Conteúdo institucional de serviços, planos e profissionais no site público, que é estático.
 
-Como evoluções, ainda podem ser avaliadas a configuração de expediente por profissional, a seleção de múltiplos serviços por agendamento e a integração de pagamentos on-line. Os pedidos registram snapshots dos produtos e não processam pagamentos.
+### Evoluções previstas
 
+- Linkar o fluxo real de agendamento (`agendamento.php`) na navegação pública e aposentar o fluxo antigo.
+- Integrar a área do cliente (rotina, pontos, plano, notificações, segurança, privacidade e histórico de agendamentos) aos dados reais.
+- Integrar as telas administrativas de agendamentos e profissionais aos models existentes.
+- Unificar o login do painel com o login único.
+- Avaliar a configuração de expediente por profissional.
+- Avaliar o agendamento com múltiplos serviços.
+- Avaliar recuperação de senha, “lembrar de mim” e pagamento on-line, caso entrem no escopo.
+
+> **Fora do escopo atual:** pagamento on-line, entrega de produtos e login próprio para profissionais. Os pedidos registram snapshot dos produtos e ficam para retirada presencial.
 
 ## 📋 Regras de negócio
 
-Esta seção estabelece as diretrizes lógicas e funcionais que governam o comportamento do sistema, garantindo a integridade dos dados entre o **Front-end**, **Back-end (PHP)** e o **Banco de Dados (MySQL)**.
-
-> 💡 **Padrão de Identificação:** As regras estão categorizadas por módulo (`CLI` = Clientes, `PRO` = Profissionais, `SER` = Serviços, `AGE` = Agendamentos, `SEG` = Segurança).
-
----
+Esta seção registra as regras efetivamente implementadas ou previstas no código atual. As regras estão categorizadas por módulo (`CLI` = Clientes, `PRO` = Profissionais, `SER` = Serviços, `AGE` = Agendamentos, `PED` = Pedidos, `SEG` = Segurança).
 
 ### 👤 1. Gestão de Clientes (`RN-CLI`)
 
-| Código | Regra | Descrição Funcional |
+| Código | Regra | Descrição funcional |
 | :--- | :--- | :--- |
-| **`RN-CLI-01`** | **Cadastro Único** | Todo cliente deve possuir um registro único identificado por **e-mail** ou **CPF**, impedindo duplicidade de contas no banco. |
-| **`RN-CLI-02`** | **Dados Obrigatórios** | O cadastro exige obrigatoriamente: *Nome completo*, *E-mail*, *Telefone/WhatsApp* e *Senha*. |
-| **`RN-CLI-03`** | **Histórico de Atendimentos** | O sistema deve preservar o histórico completo de agendamentos do cliente (`Concluídos`, `Cancelados` e `Pendentes`). |
-
----
+| **`RN-CLI-01`** | **Cadastro único** | Todo cliente deve possuir um registro único identificado por **e-mail**. Não existe campo de CPF no schema atual. |
+| **`RN-CLI-02`** | **Dados obrigatórios** | O cadastro exige **nome completo**, **e-mail** e **senha** com pelo menos 8 caracteres. Telefone e data de nascimento são opcionais. |
+| **`RN-CLI-03`** | **Histórico de atendimentos** | Os agendamentos são vinculados ao usuário. O model possui listagem e cancelamento, mas a tela `meusAgendamentos.php` ainda é demonstrativa. |
+| **`RN-CLI-04`** | **Exclusão de cliente** | A exclusão feita pelo painel é física. Agendamentos e carrinho são removidos em cascata; pedidos vinculados impedem a exclusão (`ON DELETE RESTRICT`). |
+| **`RN-CLI-05`** | **Perfis de acesso** | Os perfis válidos são `cliente` e `admin`. Profissionais são registros de catálogo, não contas de acesso. |
 
 ### 💈 2. Gestão de Profissionais (`RN-PRO`)
 
-| Código | Regra | Descrição Funcional |
+| Código | Regra | Descrição funcional |
 | :--- | :--- | :--- |
-| **`RN-PRO-01`** | **Especialidades** | Cada barbeiro/profissional pode ser vinculado a um ou mais serviços específicos que está apto a realizar. |
-| **`RN-PRO-02`** | **Grade de Expediente** | O profissional possui dias e horários de trabalho definidos; o sistema bloqueia agendamentos fora do expediente ou em folgas. |
-| **`RN-PRO-03`** | **Inativação Lógica** | Profissionais com histórico ou agendamentos futuros não podem ser excluídos fisicamente do banco, devendo ter o status alterado para **Inativo**. |
-
----
+| **`RN-PRO-01`** | **Especialidades** | Cada profissional pode ser vinculado a um ou mais serviços por meio da tabela `profissional_servicos`. |
+| **`RN-PRO-02`** | **Expediente** | O expediente atual é fixo no código: segunda a sexta, das 09:00 às 19:00, com intervalos de 30 minutos. Ainda não há grade configurável por profissional. |
+| **`RN-PRO-03`** | **Inativação lógica** | O campo `ativo` existe e profissionais inativos não devem ser selecionados. A tela administrativa real de profissionais ainda não foi integrada. |
 
 ### ✂️ 3. Catálogo de Serviços (`RN-SER`)
 
-| Código | Regra | Descrição Funcional |
+| Código | Regra | Descrição funcional |
 | :--- | :--- | :--- |
-| **`RN-SER-01`** | **Atributos do Serviço** | Todo serviço cadastrado deve conter: *Nome*, *Descrição*, *Preço (R$)* e *Duração estimada (em minutos)*. |
-| **`RN-SER-02`** | **Disponibilidade na Vitrine** | Apenas serviços com status **Ativo** ficam visíveis e selecionáveis para novos agendamentos pelos clientes. |
-
----
+| **`RN-SER-01`** | **Atributos do serviço** | Todo serviço deve conter **nome**, **preço** e **duração em minutos**. A descrição é opcional. O preço deve ser maior ou igual a zero e a duração deve ficar entre 1 e 480 minutos. |
+| **`RN-SER-02`** | **Disponibilidade na vitrine** | Apenas serviços com status **ativo** são listados no fluxo real de agendamento. O site institucional ainda exibe um catálogo estático. |
+| **`RN-SER-03`** | **Catálogo administrativo** | O painel permite criar, editar e ativar/inativar serviços. Não há exclusão física pela interface. |
 
 ### 📅 4. Agendamentos e Horários (`RN-AGE`)
 
-| Código | Regra | Descrição Funcional |
+| Código | Regra | Descrição funcional |
 | :--- | :--- | :--- |
-| **`RN-AGE-01`** | **Vínculo Obrigatório** | Todo agendamento deve associar obrigatoriamente: **1 Cliente** + **1 Profissional** + **1 ou mais Serviços** + **Data e Hora**. |
-| **`RN-AGE-02`** | **Bloqueio de Conflitos** | O sistema **não permite** dois agendamentos simultâneos ou sobrepostos para o mesmo profissional no mesmo intervalo de tempo. |
-| **`RN-AGE-03`** | **Cálculo de Término** | O horário de encerramento do atendimento é calculado automaticamente somando a duração dos serviços escolhidos ao horário de início. |
-| **`RN-AGE-04`** | **Antecedência Mínima** | Não são permitidos agendamentos em datas/horários retroativos ou fora da janela mínima de antecedência configurada pela barbearia. |
-| **`RN-AGE-05`** | **Cancelamento e Liberação** | Ao cancelar um agendamento, o status é atualizado e o horário volta a ficar imediatamente disponível na agenda do profissional. |
+| **`RN-AGE-01`** | **Vínculo obrigatório** | Todo agendamento associa **1 cliente**, **1 profissional**, **1 serviço** e **data/hora**. O schema atual permite apenas um serviço por agendamento. |
+| **`RN-AGE-02`** | **Bloqueio de conflitos** | O sistema não permite dois agendamentos sobrepostos para o mesmo profissional. A criação usa transação e `SELECT ... FOR UPDATE`. |
+| **`RN-AGE-03`** | **Cálculo de término** | O horário de encerramento é calculado somando a duração do serviço ao horário de início. O atendimento precisa terminar até as 19:00. |
+| **`RN-AGE-04`** | **Janela de atendimento** | Só são aceitos horários futuros, de segunda a sexta, entre 09:00 e 19:00, em intervalos de 30 minutos. |
+| **`RN-AGE-05`** | **Cancelamento e liberação** | O model permite cancelar somente um agendamento do próprio cliente com status `confirmado`, alterando o status para `cancelado`. A tela que usa esse método ainda precisa ser integrada. |
+| **`RN-AGE-06`** | **Ciclo de vida** | O status inicial é `confirmado`; a partir dele o agendamento pode ser `concluido` ou `cancelado`. Não existe status `pendente` no schema atual. |
 
-#### 🔄 Ciclo de Vida do Agendamento (`RN-AGE-06`)
+#### 🔄 Ciclo de vida do agendamento
 
 ```text
-[ Pendente ] ──▶ [ Confirmado ] ──▶ [ Concluído ]
-      │                 │
-      └──▶ [ Cancelado ] ◀┘
+[ confirmado ] ──▶ [ concluido ]
+       │
+       └──▶ [ cancelado ]
+```
 
+### 🛍️ 5. Loja e Pedidos (`RN-PED`)
 
-### 🔐 Segurança
-
-As diretrizes abaixo garantem a proteção dos dados dos clientes, o controle de acesso às rotas administrativas e a integridade das operações realizadas entre o **Front-end**, **Back-end (PHP)** e o **MySQL**.
-
-| Código | Diretriz | Aplicação Técnica no Projeto |
+| Código | Regra | Descrição funcional |
 | :--- | :--- | :--- |
-| **`SEG-01`** | **Validação em Duas Camadas** | Validações feitas no navegador via **JavaScript** (foco em UX) devem ser obrigatoriamente revalidadas no **PHP** antes de qualquer operação no banco. |
-| **`SEG-02`** | **Prevenção contra SQL Injection** | Todas as consultas e manipulações no MySQL devem utilizar **Prepared Statements** (`PDO` ou `MySQLi` parametrizado), proibindo concatenação direta de variáveis nas queries. |
-| **`SEG-03`** | **Proteção contra XSS** | Dados inseridos por usuários devem ser sanitizados e escapados na exibição (`htmlspecialchars()`) para evitar execução de scripts maliciosos. |
-| **`SEG-04`** | **Criptografia de Senhas** | Senhas nunca são armazenadas em texto puro; o sistema utiliza hash criptográfico seguro (`password_hash()` com `PASSWORD_DEFAULT` e verificação via `password_verify()`). |
-| **`SEG-05`** | **Autenticação e Controle de Sessão** | O acesso às áreas restritas é controlado via sessões PHP (`$_SESSION`), verificando o perfil do usuário (`Cliente`, `Profissional` ou `Administrador`) antes de carregar páginas ou executar ações. |
-| **`SEG-06`** | **Proteção de Credenciais** | Arquivos de configuração com senhas e chaves de conexão com o banco de dados não devem ser expostos no repositório público (controlados via `.gitignore`). |
+| **`RN-PED-01`** | **Acesso autenticado** | A loja, o carrinho, o checkout e os pedidos são exclusivos de clientes autenticados. |
+| **`RN-PED-02`** | **Carrinho persistido** | O carrinho é gravado por cliente no banco. Cada produto aceita quantidade de 1 a 99; produtos inativos não podem ser adicionados nem finalizados. |
+| **`RN-PED-03`** | **Checkout idempotente** | A finalização usa chave de idempotência, transação e snapshot de nome, preço, quantidade e subtotal. O carrinho é esvaziado após a criação do pedido. |
+| **`RN-PED-04`** | **Status do pedido** | Os status são `pendente`, `em_preparacao`, `pronto_retirada`, `concluido` e `cancelado`. As transições são validadas no model. |
+| **`RN-PED-05`** | **Pagamento e retirada** | Não há pagamento on-line. O campo `status_pagamento` existe, mas permanece `pendente`; a retirada é presencial. |
+
+### 🔐 6. Segurança (`SEG`)
+
+| Código | Diretriz | Aplicação técnica no projeto |
+| :--- | :--- | :--- |
+| **`SEG-01`** | **Validação em duas camadas** | Validações de interface podem existir no navegador, mas toda operação é revalidada no PHP antes de chegar ao banco. |
+| **`SEG-02`** | **Prevenção contra SQL Injection** | As consultas usam **prepared statements** com PDO. Não há concatenação de entrada de usuário em SQL. |
+| **`SEG-03`** | **Proteção contra XSS** | Dados dinâmicos são escapados na saída com `htmlspecialchars($valor, ENT_QUOTES, 'UTF-8')` ou helper equivalente. |
+| **`SEG-04`** | **Criptografia de senhas** | As senhas usam `password_hash()` com `PASSWORD_DEFAULT` e verificação com `password_verify()`. |
+| **`SEG-05`** | **Autenticação e sessão** | O acesso é controlado por sessão PHP. O login regenera o ID da sessão e os perfis válidos são `cliente` e `admin`. |
+| **`SEG-06`** | **CSRF** | Formulários que alteram estado enviam `csrf_token`, validado com `hash_equals()`. |
+| **`SEG-07`** | **Uploads** | O upload usa `ImageUploadService`, que valida MIME real, tamanho de até 5 MB e dimensões, e gera nome aleatório. |
+| **`SEG-08`** | **Credenciais** | A configuração local fica em `backend/config/connection.database.php`. O tratamento definitivo das credenciais é acompanhado como pendência `S-01` em `docs/08-pendencias-e-decisoes.md`. |
 
 <details>
 <summary><b>🛡️ Boas práticas aplicadas na arquitetura</b></summary>
 <br>
 
-* **Princípio do Menor Privilégio:** Cada perfil de usuário acessa apenas os recursos e dados estritamente necessários para sua função.
-* **Separação de Ambiente:** Credenciais locais do ambiente **XAMPP** são mantidas isoladas em arquivos de configuração dedicados dentro de `backend/config/`.
-* **Integridade Referencial:** Chaves estrangeiras (`FOREIGN KEY`) e restrições (`UNIQUE`, `NOT NULL`) no **MySQL** atuam como última barreira de proteção dos dados.
+* **Princípio do menor privilégio:** cada perfil acessa apenas os recursos necessários à sua função.
+* **Separação de camadas:** páginas, controllers, models e services têm responsabilidades distintas.
+* **Integridade referencial:** chaves estrangeiras, restrições `UNIQUE` e `NOT NULL` atuam como última barreira de proteção dos dados.
+* **Sessão administrativa:** as telas administrativas integradas exigem `tipo === 'admin'`; as telas mais novas usam `frontend/pages/admin/_bootstrap.php`, que centraliza guarda de sessão, CSRF, mensagens flash e layout.
 
 </details>
-
-
 
 ## 🎨 Identidade visual
 
@@ -210,27 +260,30 @@ O Figma é a principal referência visual para o desenvolvimento das interfaces.
 - Priorizar a responsividade das interfaces.
 - Evitar alterações visuais que descaracterizem o projeto.
 - Reutilizar estilos e componentes sempre que possível.
+- Validar as telas em 360, 390, 768, 1024 e 1440 px.
 
 ## 🧰 Tecnologias e ferramentas
 
-As tecnologias abaixo representam a stack definida ou planejada para o desenvolvimento da aplicação.
-
-As versões exatas deverão ser registradas após a configuração dos respectivos ambientes.
+As versões abaixo foram registradas no ambiente local de desenvolvimento em dezembro de 2026.
 
 | Tecnologia / Ferramenta | Versão | Finalidade |
 | :--- | :--- | :--- |
-| **Git** | `2.56.1` | Controle de versão do código-fonte, gerenciamento de alterações e colaboração entre os integrantes. |
-| **GitHub** | Plataforma Web (Cloud) (Atualização contínua)| Hospedagem do repositório, acompanhamento de alterações e gerenciamento de Issues e Pull Requests. |
-| **Figma** | Plataforma Web / Desktop (Atualização contínua) | Criação de protótipos, definição da identidade visual e planejamento das interfaces. |
-| **Trello** | Plataforma Web (Atualização contínua) | Organização das tarefas, distribuição de atividades e acompanhamento do desenvolvimento. |
-| **HTML5** | Living Standard (WHATWG) | Estruturação semântica do conteúdo e dos elementos que compõem as páginas da aplicação. |
+| **Git** | `2.53.0` | Controle de versão do código-fonte, gerenciamento de alterações e colaboração entre os integrantes. |
+| **GitHub** | Plataforma web | Hospedagem do repositório, acompanhamento de alterações e gerenciamento de Issues e Pull Requests. |
+| **Figma** | Plataforma web/desktop | Criação de protótipos, definição da identidade visual e planejamento das interfaces. |
+| **Trello** | Plataforma web | Organização das tarefas, distribuição de atividades e acompanhamento do desenvolvimento. |
+| **HTML5** | Living Standard (WHATWG) | Estruturação semântica do conteúdo e dos elementos que compõem as páginas. |
 | **CSS3** | CSS Snapshot (W3C) | Estilização, layout responsivo e adaptação das páginas a diferentes dispositivos. |
-| **JavaScript** | ECMAScript 2026 (ES17) | Implementação de funcionalidades interativas e comportamentos dinâmicos na interface. |
-| **PHP** | `8.5.x` | Processamento das informações, comunicação com o banco de dados e geração dinâmica das páginas. |
-| **XAMPP** | `8.2.x` (ou superior) | Ambiente de desenvolvimento local para executar e testar a aplicação PHP e o servidor Apache/MariaDB. |
-| **MySQL** | `8.4 LTS` | Sistema de gerenciamento de banco de dados responsável pelo armazenamento e consulta das informações. |
-| **MySQL Workbench** | `8.0.x` | Ferramenta visual para modelagem (DER), administração e execução de scripts no banco de dados. |
-| **OpenCode** | Atualização contínua (CLI) | Agente de programação com inteligência artificial utilizado como apoio à geração, análise e manutenção do código. |
+| **JavaScript** | ECMAScript 2020+ (clássico) | Funcionalidades interativas e comportamentos dinâmicos na interface, sem módulos ES. |
+| **PHP** | `8.5.12` | Processamento das informações, comunicação com o banco de dados e geração dinâmica das páginas. |
+| **Apache** | `2.4.65` | Servidor web local do XAMPP. |
+| **MariaDB** | `10.11.16` | Banco de dados local do XAMPP, compatível com MySQL. O projeto usa o driver `mysql` do PDO. |
+| **phpMyAdmin** | Incluído no XAMPP | Interface web para administração do banco local. |
+| **XAMPP** | PHP 8.5.12 + Apache 2.4.65 + MariaDB 10.11.16 | Ambiente de desenvolvimento local. |
+| **MySQL Workbench** | Opcional | Modelagem e administração visual do banco; não é necessário para executar o projeto. |
+| **OpenCode** | CLI | Agente de programação com inteligência artificial utilizado como apoio à geração, análise e manutenção do código. |
+| **Motion** | `12.23.24` via CDN | Animações já utilizadas em algumas páginas. |
+| **Google Fonts** | Plataforma web | Tipografia carregada externamente. |
 
 ### Stack de desenvolvimento
 
@@ -238,98 +291,108 @@ As versões exatas deverão ser registradas após a configuração dos respectiv
 
 - HTML5
 - CSS3
-- JavaScript
+- JavaScript clássico
 
 **Back-end**
-- PHP
+
+- PHP com PDO
 
 **Banco de dados**
-- MySQL
+
+- MySQL/MariaDB
 
 **Ambiente local**
-- XAMPP
 
-**Modelagem e administração do banco**
-- MySQL Workbench
+- XAMPP (Apache + PHP + MariaDB)
 
 **Apoio ao desenvolvimento**
+
 - OpenCode
 
+> O projeto **não usa** Composer, npm, bundler ou framework PHP. A única biblioteca de front-end carregada externamente é o Motion 12.23.24 via CDN (com SRI), além do Google Fonts e de imagens de exemplo do `placehold.co`. Sem internet, as páginas continuam abrindo, mas fontes, animações e imagens externas podem falhar.
 
 ## 🏗️ Arquitetura da aplicação
 
-A arquitetura utiliza uma estrutura web tradicional, separando as responsabilidades de interface, processamento e armazenamento de informações.
+A aplicação segue uma arquitetura web tradicional de várias páginas. Não há SPA, API REST, roteador central, front controller ou etapa de build.
 
+### Camadas
 
-### Front-end
+| Camada | Caminho | Responsabilidade |
+| :--- | :--- | :--- |
+| **Apresentação** | `frontend/pages/` | Páginas PHP que montam o HTML, iniciam a sessão, validam o acesso e processam `POST`. |
+| **Componentes** | `frontend/components/` | Blocos compartilhados incluídos por `require`/`__DIR__`, como menus, rodapé e localização. |
+| **Estilo e interação** | `frontend/css/`, `frontend/js/` | CSS por página/área e JavaScript clássico para navegação, menus, animações e validações de interface. |
+| **Back-end** | `backend/controllers/`, `backend/models/`, `backend/services/` | Orquestração, acesso ao banco e serviços reutilizáveis, como upload e autenticação. |
+| **Configuração** | `backend/config/` | Conexão PDO com o banco local. |
+| **Banco e migrações** | `backend/database/`, `backend/migrations/` | Scripts SQL numerados e aplicação em ordem. |
 
-Responsável pela interface visual e interação com os usuários.
+### Fluxo geral de uma requisição
 
-Tecnologias:
+1. O navegador pede uma página PHP ao Apache.
+2. A página inicia a sessão, verifica login/perfil, carrega models/controllers/services e processa o `POST`, quando houver.
+3. O model consulta o MySQL/MariaDB com PDO e prepared statements.
+4. A página monta o HTML e inclui componentes compartilhados.
+5. O JavaScript melhora a navegação, os menus, as animações e as validações de interface.
+6. Depois de um `POST`, a página normalmente redireciona e usa uma mensagem flash na sessão.
 
-- HTML5: estrutura das páginas.
-- CSS3: estilização e responsividade.
-- JavaScript: interatividade e validações no navegador.
+### Autenticação e sessão
 
-### Back-end
+- O login real fica em `frontend/pages/login.php` e usa `AuthController`.
+- A sessão guarda `$_SESSION['usuario']` com `id`, `nome`, `email` e `tipo`.
+- Os tipos válidos são `cliente` e `admin`.
+- O login usa `password_verify()` e regenera o ID da sessão com `session_regenerate_id(true)`.
+- O logout fica em `frontend/pages/logout.php` e destrói a sessão.
+- Páginas do cliente redirecionam visitantes para `login.php`.
+- Páginas administrativas integradas exigem `tipo === 'admin'`; as telas mais novas usam `admin/_bootstrap.php`.
 
-Responsável pelo processamento das solicitações, aplicação das regras de negócio e comunicação com o banco de dados.
+### JavaScript e navegação demonstrativa
 
-Tecnologia: - PHP.
-
-### Banco de dados
-
-Responsável pelo armazenamento e gerenciamento das informações da aplicação.
-
-Tecnologia: - MySQL.
-
-
-### Fluxo geral de funcionamento
-
-1. O usuário acessa a aplicação pelo navegador.
-2. O Front-end apresenta a interface e recebe as interações.
-3. As solicitações que exigem processamento são encaminhadas ao Back-end.
-4. O PHP processa as informações e realiza as operações necessárias.
-5. O banco de dados armazena ou retorna as informações solicitadas.
-6. O Back-end devolve a resposta para apresentação ao usuário.
-   
+- `frontend/js/navegacao.js` deve continuar sendo carregado no `<head>`, **sem `defer` e antes dos demais scripts**, porque aplica a proteção demonstrativa antes da primeira pintura.
+- O script mantém um estado de demonstração no `localStorage` e gera navbar/menu da conta.
+- Páginas com sessão real podem declarar `data-sessao-real="cliente"` ou `"nenhuma"` no `<html>` para sincronizar a demonstração com o login real.
+- Esse mecanismo **não é autenticação**; é apenas uma simulação de interface. A proteção real está no PHP.
+- A substituição completa da navbar demonstrativa pela sessão real depende da decisão registrada como `Q-17`.
 
 ## 🗂️ Organização do projeto
 
-O projeto está em desenvolvimento e sua estrutura de diretórios ainda será consolidada durante a integração do Front-end, Back-end e banco de dados.
-
-### Estrutura atual
+A árvore abaixo lista os diretórios principais. Nem todos os arquivos aparecem.
 
 ```text
-estilo-barbearia/
-│
+estilobarbearia/
 ├── frontend/
-│   ├── assets/
-│   │   ├── css/
-│   │   ├── js/
-│   │   └── img/
-│   │
-│   └── páginas HTML
-│
+│   ├── pages/                 → páginas públicas, da área do cliente e do painel
+│   │   └── admin/             → páginas administrativas
+│   ├── components/            → componentes PHP compartilhados
+│   ├── css/                   → folhas de estilo por página/área
+│   ├── js/                    → JavaScript clássico
+│   ├── assets/                → imagens, ícones e logos
+│   ├── uploads/               → fotos de perfil e imagens de produtos enviadas
+│   ├── legacy/                → placeholder antigo; não é tela do sistema
+│   └── template_inicial.php   → modelo antigo; não é usado pelas telas reais
 ├── backend/
-│   ├── config/
-│   ├── controllers/
-│   ├── models/
-│   └── views/
-│
-├── database/
-│   ├── script.sql
-│   └── modelo-der.png
-│
-├── docs/
-│   ├── arquitetura.md
-│   ├── regras-de-negocio.md
-│   └── identidade-visual.md
-│
+│   ├── config/                → conexão PDO com o banco
+│   ├── controllers/           → orquestração de autenticação e operações
+│   ├── models/                → acesso ao banco e regras de persistência
+│   ├── services/              → upload e autenticação
+│   ├── database/              → scripts SQL 000 a 004
+│   └── migrations/            → aplicação das migrações
+├── docs/                      → arquitetura, fluxos, testes e decisões
+├── .github/                   → templates de Issue/PR e CODEOWNERS
+├── AGENTS.md                  → guia de atuação dos agentes de IA
 ├── README.md
 └── .gitignore
 ```
 
+### Pastas públicas e internas
+
+| Caminho | Papel |
+| :--- | :--- |
+| `frontend/pages/` e `frontend/pages/admin/` | Páginas acessadas pelo navegador. |
+| `frontend/css/`, `frontend/js/`, `frontend/assets/` | Recursos estáticos públicos. |
+| `frontend/uploads/` | Imagens enviadas por usuários; o Apache precisa de permissão de escrita. |
+| `frontend/components/` | Componentes incluídos pelo servidor; não são páginas do site. |
+| `backend/`, `docs/`, `.github/`, `.git/` | Código interno, documentação e configuração; não fazem parte da navegação pública. |
+| `frontend/legacy/`, `frontend/template_inicial.php` | Arquivos históricos; não são telas do sistema. |
 
 ### Organização e gerenciamento
 
@@ -342,109 +405,154 @@ O quadro do Trello utiliza as seguintes etapas:
 - **Blocking:** tarefas impedidas por alguma dependência ou problema.
 - **Done:** tarefas concluídas.
 
-Cada tarefa deverá possuir, sempre que possível, uma descrição clara, uma pessoa responsável e critérios para considerar o trabalho concluído.
-
+Cada tarefa deve possuir, sempre que possível, uma descrição clara, uma pessoa responsável e critérios para considerar o trabalho concluído.
 
 ## 🗄️ Banco de dados
 
-A camada de persistência da aplicação será desenvolvida utilizando MySQL.
+O banco local se chama `estilobarbearia`, usa InnoDB e `utf8mb4_unicode_ci`. A conexão fica em `backend/config/connection.database.php` e usa PDO com o driver `mysql`.
 
-A modelagem deverá considerar as principais entidades necessárias para o funcionamento da barbearia.
+### Tabelas atuais
 
-### Entidades previstas
+| Tabela | Função | Observações |
+| :--- | :--- | :--- |
+| `usuarios` | Contas de clientes e administradores. | `email` único; `tipo` `cliente`/`admin`; `senha_hash`; `foto_perfil`. |
+| `servicos` | Catálogo de serviços. | Nome, descrição, preço, duração e status ativo. |
+| `profissionais` | Equipe da barbearia. | Nome, especialidade, foto e status ativo. |
+| `profissional_servicos` | Vínculo N:N entre profissionais e serviços. | Permite filtrar profissionais por serviço. |
+| `agendamentos` | Atendimentos solicitados. | Um serviço por registro; status `confirmado`, `cancelado` ou `concluido`. |
+| `produtos` | Catálogo da loja. | Nome, preço, descrição, imagem e status ativo. |
+| `carrinho_itens` | Carrinho persistido por cliente. | Chave primária composta por usuário e produto; quantidade. |
+| `pedidos` | Pedidos criados no checkout. | Total, status, status de pagamento e chave de idempotência. |
+| `pedido_itens` | Itens do pedido. | Snapshot de nome, preço unitário, quantidade e subtotal. |
 
-| Entidade          | Responsabilidade                                               |
-| ----------------- | -------------------------------------------------------------- |
-| **Clientes**      | Armazenar os dados cadastrais dos clientes.                    |
-| **Profissionais** | Armazenar as informações dos profissionais da barbearia.       |
-| **Serviços**      | Registrar os serviços oferecidos pelo estabelecimento.         |
-| **Agendamentos**  | Armazenar os atendimentos solicitados pelos clientes.          |
-| **Usuários**      | Gerenciar os acessos ao sistema, conforme os perfis definidos. |
+### Scripts e migrações
 
+Os scripts ficam em `backend/database/` e são aplicados em ordem por `backend/migrations/apply.php`:
 
-### Ferramentas de banco de dados
+- `000_usuarios.sql` — tabela `usuarios`.
+- `001_agendamentos.sql` — tabelas `servicos`, `profissionais` e `agendamentos`, com dados iniciais de seis serviços e quatro profissionais.
+- `002_admin_catalogos.sql` — vínculo `profissional_servicos` e tabela `produtos`.
+- `003_produtos_detalhes.sql` — adiciona `descricao` e `imagem` à tabela `produtos`, caso ainda não existam.
+- `004_carrinho_pedidos.sql` — tabelas `carrinho_itens`, `pedidos` e `pedido_itens`.
 
-- **MySQL:** gerenciamento e armazenamento dos dados.
-- **MySQL Workbench:** modelagem e administração do banco.
-- **XAMPP:** ambiente local para execução dos serviços necessários ao desenvolvimento.
+> **O script não cria o banco.** Crie o banco `estilobarbearia` antes de executar `apply.php`. O script aplica as cinco migrações em sequência e interrompe com erro se não conseguir conectar.
 
+### Dados iniciais
 
-> A estrutura definitiva do banco deverá ser documentada após a validação da modelagem pela equipe.
+Em uma instalação limpa, os scripts criam:
+
+- 6 serviços;
+- 4 profissionais;
+- os vínculos iniciais entre os quatro profissionais e os seis serviços;
+- 0 usuários;
+- 0 produtos.
+
+Os produtos precisam ser cadastrados no painel administrativo antes de aparecerem na loja.
+
+### Cuidados com o banco
+
+- Não altere estrutura ou dados sem autorização explícita.
+- Não execute `DROP`, `DELETE` ou `UPDATE` em massa sem confirmação.
+- Não edite uma migração já aplicada em ambiente compartilhado; crie uma nova migração numerada.
+- Use transação ao implementar operações com várias tabelas.
+- Nunca concatene entrada de usuário em SQL; use prepared statements.
+- Os scripts usam `CREATE TABLE IF NOT EXISTS`. Reexecutar `apply.php` não altera colunas existentes; mudanças de coluna exigem migração própria.
+- A configuração local está versionada em `backend/config/connection.database.php`. O `.gitignore` protege outro nome (`backend/config/database.php`), divergência registrada como `S-01`.
 
 ## 📐 Diretrizes de desenvolvimento
-Esta seção estabelece orientações iniciais para manter a consistência do código durante o desenvolvimento.
 
 ### Front-end
+
 - Utilizar HTML5 para estruturar as páginas.
 - Utilizar CSS3 para estilização e responsividade.
-- Utilizar JavaScript para funcionalidades interativas.
-- Manter a identidade visual definida no Figma.
-- Evitar duplicação desnecessária de código.
-- Organizar imagens, folhas de estilo e scripts em diretórios específicos.
+- Utilizar JavaScript clássico, sem `import`/`export` e sem bundler.
+- Manter `navegacao.js` no `<head>`, sem `defer`, antes dos demais scripts.
+- Preservar classes, IDs, atributos `aria-*`, `data-*`, posição no DOM e ganchos de JavaScript.
+- Usar caminhos relativos (`../css/...`, `../../...` no admin); nunca caminhos absolutos como `/css/...`.
+- Reutilizar o CSS existente antes de criar novo arquivo.
+- Usar `textContent` para dados de usuário; evitar `innerHTML` com conteúdo não confiável.
+- Preservar acessibilidade: labels, `aria-*`, `sr-only`, foco visível, navegação por teclado e contraste.
+- Validar o layout em 360, 390, 768, 1024 e 1440 px.
 
 ### Back-end
+
 - Utilizar PHP como linguagem principal do servidor.
 - Separar, sempre que possível, a lógica de processamento da apresentação das páginas.
-- Centralizar as configurações de conexão com o banco.
-- Validar os dados recebidos pelo servidor.
-- Utilizar consultas preparadas para operações no banco de dados.
-- Não armazenar senhas em texto puro.
+- Centralizar a conexão com o banco em `backend/config/connection.database.php`.
+- Usar PDO com prepared statements.
+- Validar os dados recebidos pelo servidor; não confiar apenas na validação do navegador.
+- Usar `password_hash()` e `password_verify()` para senhas.
+- Proteger formulários que alteram estado com CSRF.
+- Manter mensagens de erro claras para o usuário, sem revelar detalhes técnicos.
+- Não usar `eval`, `extract` ou includes dinâmicos com entrada de usuário.
 
 ### Banco de dados
+
 - Utilizar nomes de tabelas e colunas consistentes.
 - Definir chaves primárias e estrangeiras.
 - Evitar duplicação desnecessária de informações.
 - Garantir a integridade dos relacionamentos.
 - Documentar alterações na estrutura do banco.
+- Aplicar mudanças por migração numerada, com backup e transação quando necessário.
 
 ### Segurança
+
 - Validar informações tanto no Front-end quanto no Back-end.
 - Utilizar consultas preparadas para prevenir SQL Injection.
 - Proteger páginas e operações administrativas por autenticação e autorização.
 - Armazenar senhas utilizando mecanismos seguros de hash.
 - Evitar publicar credenciais e informações sensíveis no GitHub.
 - Manter arquivos de configuração e credenciais fora do controle de versão quando necessário.
-- 
+- Não desabilitar CSRF, escaping, prepared statements ou verificação de sessão para facilitar testes.
+
+### Git e documentação
+
+- Trabalhar em branch; não commitar diretamente na `main` sem pedido.
+- Usar mensagens claras no padrão do projeto: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
+- Não fazer commit, push ou PR sem autorização.
+- Atualizar a documentação quando a mudança afetar o que ela descreve, preservando registros históricos.
+- Se alterar comportamento documentado em `docs/`, registrar a data e a decisão; não reescrever o histórico como se ele nunca tivesse existido.
 
 ## 🤖 Desenvolvimento assistido por inteligência artificial
 
 O projeto utiliza o **OpenCode** como ferramenta de apoio ao desenvolvimento.
 
-A ferramenta poderá auxiliar nas seguintes atividades:
+A ferramenta pode auxiliar nas seguintes atividades:
 
-- Análise da estrutura de diretórios.
-- Geração e manutenção de código.
-- Identificação e correção de erros.
-- Apoio à implementação de funcionalidades.
-- Revisão de código e organização dos arquivos.
-- Auxílio na documentação técnica.
+- análise da estrutura de diretórios;
+- geração e manutenção de código;
+- identificação e correção de erros;
+- apoio à implementação de funcionalidades;
+- revisão de código e organização dos arquivos;
+- auxílio na documentação técnica.
 
 ### Diretrizes para utilização dos agentes
 
-Os agentes de programação deverão:
-1. Consultar a documentação e o arquivos AGENTS.MD, README.MD E RULES.MD do projeto antes de implementar novas funcionalidades.
-2. Respeitar as tecnologias definidas na stack.
+O arquivo [`AGENTS.md`](AGENTS.md) é o guia geral de atuação dos agentes neste repositório. Ele deve ser lido antes de planejar, editar ou executar comandos.
+
+Os agentes devem:
+
+1. Ler `AGENTS.md`, o `README.md` e o documento de `docs/` mais próximo do assunto antes de começar.
+2. Respeitar as tecnologias e a arquitetura definidas na stack.
 3. Preservar a identidade visual estabelecida no Figma.
-4. Não introduzir frameworks ou bibliotecas sem autorização da equipe.
-5. Não modificar regras de negócio sem validação.
+4. Não introduzir frameworks, bibliotecas, Composer, npm ou etapa de build sem autorização da equipe.
+5. Não modificar regras de negócio, schema ou dados sem validação.
 6. Não presumir que funcionalidades planejadas já estão implementadas.
 7. Priorizar código organizado, reutilizável e de fácil manutenção.
 8. Informar quais arquivos foram modificados e explicar as alterações realizadas.
-9. Não mexer no banco de dados.
+9. Não executar migrações, `DROP`, `DELETE` ou `UPDATE` em massa sem autorização.
 10. Não expor credenciais, senhas ou informações sensíveis.
-
-> As instruções específicas de cada agente serão documentadas posteriormente em arquivos próprios, utilizando o README como referência geral do projeto.
 
 ## 🧑‍💻 Equipe
 
-| Integrante                  | Responsabilidade principal |
-| --------------------------- | -------------------------- |
-| Pedro Eduardo de Assunção   | Banco de dados e Front-end |
-| João Pedro Ferreira Ribeiro | Back-end                   |
-| José Leite Duarte Junior    | Gerenciamento do projeto   |
-| Kauã Vieira Guedes          | Design de interfaces       |
+| Integrante | Responsabilidade principal |
+| :--- | :--- |
+| Pedro Eduardo de Assunção | Banco de dados e Front-end |
+| João Pedro Ferreira Ribeiro | Back-end |
+| José Leite Duarte Junior | Gerenciamento do projeto |
+| Kauã Vieira Guedes | Design de interfaces |
 
-> As responsabilidades deverão ser atualizadas conforme a divisão efetiva das atividades e a evolução do projeto.
+
 
 ## 🔗 Links do projeto
 
@@ -456,54 +564,180 @@ Os agentes de programação deverão:
 
 ## ⚙️ Como executar
 
-As instruções definitivas de execução serão atualizadas após a conclusão da estrutura do Back-end e da integração com o banco de dados.
-
 ### 1. Pré-requisitos
 
-Para o desenvolvimento atual do Front-end:
+- Windows com XAMPP instalado (Apache, PHP e MySQL/MariaDB).
 - Git instalado.
-- Visual Studio Code ou outro editor de código.
 - Navegador atualizado.
+- Visual Studio Code ou outro editor de código (opcional).
 
-Para o backend:
-- PHP.
-- XAMPP ou ambiente equivalente.
-- MySQL , para a criação e consulta ao banco de dados.
-- MySQL Workbench, interface para gerenciar o banco e criar as regras de negócio.
+Versões registradas no ambiente local: PHP `8.5.12`, Apache `2.4.65`, MariaDB `10.11.16` e Git `2.53.0`.
 
 ### 2. Clonar o repositório
-Inicie o Visual Studio Code, abra um novo terminal bash
-git clone https://github.com/senacpi-estilo-barbearia/estilo-barbearia.git
-Acesse a pasta: cd estilobarbearia. 
 
-### 3. Abrir o projeto no Visual Studio Code
-code .
+O caminho recomendado neste ambiente é `C:\xampp\htdocs\estilobarbearia`, porque as URLs abaixo usam esse diretório.
 
-### 4. Execução do sistema
-1. Inicie o Apache e o MySQL pelo XAMPP.
-2. Crie o banco de dados `estilobarbearia` no phpMyAdmin.
-3. Confira as credenciais em `backend/config/connection.database.php`.
-4. No terminal, a partir da raiz do projeto, aplique as migrações:
-
-   ```powershell
-   C:\xampp\php\php.exe backend\migrations\apply.php
-   ```
-
-   O script aplica `003_produtos_detalhes.sql` (descrição e imagem do produto) e `004_carrinho_pedidos.sql` (carrinho persistente, pedidos e itens). As migrações podem ser executadas novamente com segurança.
-
-5. Acesse `http://localhost/estilobarbearia/frontend/pages/index.html` e entre com uma conta de cliente para abrir a loja. Na administração, produtos podem receber descrição, URL HTTPS ou uma imagem enviada. Clientes e administradores podem enviar uma foto no próprio perfil. Uploads aceitam JPG, PNG e WEBP de até 5 MB; conceda ao Apache permissão de escrita na pasta `frontend/uploads`.
-
-Para entrar no painel administrativo, crie uma conta pela tela de cadastro e, no phpMyAdmin, conceda o perfil administrativo somente a uma conta autorizada:
-
-```sql
-UPDATE usuarios SET tipo = 'admin' WHERE email = 'email_autorizado@exemplo.com';
+```bash
+git clone https://github.com/senacpi-estilo-barbearia/estilo-barbearia.git estilobarbearia
 ```
 
-Depois, entre em `http://localhost/estilobarbearia/frontend/pages/login.php`. A loja, o carrinho e os pedidos são exclusivos de clientes autenticados. Produtos inativos não podem ser adicionados nem finalizados. Pedidos ficam com pagamento pendente, para retirada presencial; não há pagamento on-line.
+Acesse a pasta:
+
+```bash
+cd estilobarbearia
+```
+
+Abra no Visual Studio Code, se desejar:
+
+```bash
+code .
+```
+
+Se o projeto for clonado em outro caminho ou configurado em um VirtualHost/porta diferente, ajuste as URLs de acesso.
+
+### 3. Iniciar o ambiente
+
+1. Abra o XAMPP Control Panel.
+2. Inicie **Apache**.
+3. Inicie **MySQL** (no XAMPP atual, o serviço é o MariaDB).
+4. Abra o phpMyAdmin (`http://localhost/phpmyadmin`) para confirmar que o MySQL está ativo.
+
+### 4. Criar o banco de dados
+
+O `apply.php` **não cria o banco**. Crie o banco antes de aplicar as migrações.
+
+Pelo phpMyAdmin (`http://localhost/phpmyadmin`), execute:
+
+```sql
+CREATE DATABASE IF NOT EXISTS estilobarbearia
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+```
+
+Também é possível usar o cliente de linha de comando do XAMPP:
+
+```powershell
+C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE IF NOT EXISTS estilobarbearia CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+Se o usuário `root` tiver senha, informe-a com `-p` ou use o phpMyAdmin.
+
+### 5. Conferir a conexão
+
+Abra `backend/config/connection.database.php` e confira:
+
+- host;
+- nome do banco (`estilobarbearia`);
+- usuário;
+- senha.
+
+Não versione credenciais reais. A configuração local atual e a divergência do `.gitignore` estão registradas como `S-01`.
+
+### 6. Aplicar as migrações
+
+No terminal, a partir da raiz do projeto:
+
+```powershell
+C:\xampp\php\php.exe backend\migrations\apply.php
+```
+
+O script aplica, em ordem:
+
+- `000_usuarios.sql`;
+- `001_agendamentos.sql`;
+- `002_admin_catalogos.sql`;
+- `003_produtos_detalhes.sql`;
+- `004_carrinho_pedidos.sql`.
+
+Ao final, deve exibir uma mensagem de sucesso para cada arquivo. Se aparecer `Unknown database 'estilobarbearia'`, o banco ainda não foi criado. Se aparecer erro de acesso, confira usuário e senha em `backend/config/connection.database.php`.
+
+### 7. Acessar o sistema
+
+Com Apache e MySQL ativos:
+
+```text
+http://localhost/estilobarbearia/frontend/pages/index.php
+http://localhost/estilobarbearia/frontend/pages/login.php
+http://localhost/estilobarbearia/frontend/pages/cadastro.php
+```
+
+> Não abra arquivos `.php` por `file://`; o PHP não será executado.
+
+### 8. Criar a primeira conta
+
+Em uma base limpa, não há usuários cadastrados. Acesse `cadastro.php`, crie uma conta de cliente e faça login.
+
+- O cliente é redirecionado para `meuPerfil.php`.
+- O administrador é redirecionado para `admin/index.php`.
+- O agendamento real fica em `agendamento.php` e exige login de cliente.
+- A loja, o carrinho, o checkout e os pedidos também exigem login de cliente.
+
+### 9. Criar um administrador
+
+Crie uma conta normal pela tela de cadastro e, **com autorização**, conceda o perfil administrativo no phpMyAdmin:
+
+```sql
+UPDATE usuarios
+SET tipo = 'admin'
+WHERE email = 'email_autorizado@exemplo.com';
+```
+
+Depois, encerre a sessão e faça login novamente em `login.php`. O acesso ao painel começa em:
+
+```text
+http://localhost/estilobarbearia/frontend/pages/admin/index.php
+```
+
+> Não use `admin/login.php` como login real: essa tela é demonstrativa. O acesso administrativo é feito pelo login único com uma conta `admin`.
+
+### 10. Uploads
+
+O Apache precisa de permissão de escrita em:
+
+- `frontend/uploads/perfis/`;
+- `frontend/uploads/produtos/`.
+
+O upload aceita JPG, PNG e WEBP de até 5 MB, com validação de MIME real e dimensões. Não envie PHP, HTML, SVG ou executáveis.
+
+### 11. Observações de uso
+
+- O catálogo de produtos começa vazio; cadastre produtos no painel antes de abrir a loja.
+- O fluxo real de agendamento é `agendamento.php`, mas o site público ainda aponta para o fluxo antigo.
+- Não há pagamento on-line; o pedido fica pendente e a retirada é presencial.
+- Se as fontes, animações ou imagens externas não carregarem, verifique a conexão com a internet.
+- Se o projeto estiver em outra pasta ou porta, ajuste a URL de acesso.
+
+## 🧪 Testes e validação
+
+Não há suíte automatizada versionada. A validação é manual e deve ser registrada no relatório da alteração.
+
+### Verificações mínimas
+
+- Sintaxe PHP nos arquivos alterados:
+
+  ```powershell
+  C:\xampp\php\php.exe -l caminho\do\arquivo.php
+  ```
+
+- Carregar a página alterada por HTTP, com Apache e MySQL ativos, sem warnings/erros do PHP.
+- Verificar o console do navegador e a aba de rede (CSS, JS, imagens e fontes) sem erros novos.
+- Testar o fluxo funcional afetado:
+  - cadastro, login e logout;
+  - perfil e upload de foto;
+  - agendamento real;
+  - loja → carrinho → checkout → pedido;
+  - operações administrativas de serviços, produtos e pedidos;
+  - menus, item ativo, gaveta mobile e navegação por teclado.
+- Testar validações de erro e CSRF com submissão normal do formulário, sem desabilitar proteções.
+- Verificar responsividade em 360, 390, 768, 1024 e 1440 px.
+- Comparar mudanças visuais com o Figma e com o estado anterior.
+- Conferir que nenhum arquivo temporário, log, upload de teste ou credencial entrou no diff.
+
+> Não afirme que algo foi testado se não foi. Se um teste depende de MySQL, Apache, conta de admin ou internet, registre explicitamente o que ficou pendente.
 
 ## 🤝 Contribuição e fluxo de trabalho
 
-Para manter o desenvolvimento organizado, a equipe deverá seguir o fluxo de trabalho definido para o repositório.
+Para manter o desenvolvimento organizado, a equipe deve seguir o fluxo de trabalho definido para o repositório.
 
 ### Etapas de contribuição
 
@@ -517,56 +751,71 @@ Para manter o desenvolvimento organizado, a equipe deverá seguir o fluxo de tra
 
 ### Exemplos de branches
 
+```text
 feature/pagina-servicos
 feature/agendamento
 feature/cadastro-clientes
 fix/ajuste-navegacao
 docs/atualiza-readme
-
+```
 
 ### Exemplos de mensagens de commit
 
-bash
+```bash
 git commit -m "docs: atualiza documentação do projeto"
 git commit -m "feat: adiciona seção de serviços"
 git commit -m "feat: implementa cadastro de clientes"
 git commit -m "fix: corrige navegação entre páginas"
+```
+
 Evite trabalhar diretamente na branch `main` quando a equipe estiver utilizando o fluxo de Issues e Pull Requests.
+
+## ⚠️ Pendências conhecidas
+
+As pendências abaixo afetam a experiência atual ou a segurança do projeto. Consulte `docs/08-pendencias-e-decisoes.md` e `AGENTS.md` antes de alterá-las.
+
+| Item | Situação |
+| :--- | :--- |
+| **`S-01`** | `backend/config/connection.database.php` está versionado com configuração local. O `.gitignore` protege outro nome (`backend/config/database.php`). |
+| **`S-02`** | A mensagem técnica do erro de conexão é exibida ao usuário em `connection.database.php`. |
+| **`Q-17`** | A navbar e o menu da conta ainda dependem do estado demonstrativo do `localStorage`. |
+| **`Q-18` / `S-03`** | `admin/agendamentos.php` e `admin/profissionais.php` são telas legadas sem guarda de sessão no topo; `admin/login.php` é demonstrativo. |
+| **Referências `.html`** | Ainda existem links para `privacidadeConta.html` em `cadastro.php`, `index.html` em `meusPedidos.php` e `../index.html` em `admin/_bootstrap.php`. |
+| **`meusAgendamentos.css`** | O arquivo ainda contém marcadores de conflito de merge (`<<<<<<<` e `>>>>>>>`). |
+| **Área do cliente** | Rotina, pontos, plano, notificações, segurança, privacidade e meus agendamentos ainda usam dados fictícios. |
+| **Painel legado** | Agendamentos e profissionais ainda não usam os models reais, embora os models existam. |
 
 ## 🚧 Próximos passos
 
-### Documentação
+### Integração das telas restantes
 
-- [ ] Revisar e validar as informações deste README.
-- [ ] Atualizar as versões das tecnologias utilizadas.
+- [ ] Linkar `agendamento.php` na navegação pública e substituir o fluxo antigo.
+- [ ] Integrar `meusAgendamentos.php` ao model real, com histórico e cancelamento.
+- [ ] Integrar rotina, pontuação, plano, notificações, segurança e privacidade aos dados reais.
+- [ ] Integrar as telas administrativas de agendamentos e profissionais.
+- [ ] Unificar o login do painel com o login único.
+
+### Segurança e consistência
+
+- [ ] Resolver as pendências `S-01`, `S-02`, `Q-17` e `Q-18`.
+- [ ] Remover referências `.html` remanescentes.
+- [ ] Resolver os marcadores de conflito em `frontend/css/meusAgendamentos.css`.
+- [ ] Revisar a proteção das telas legadas.
+- [ ] Revisar a responsividade e a acessibilidade das páginas integradas.
+
+### Banco de dados e documentação
+
+- [ ] Atualizar e validar o MER/DER com as nove tabelas atuais.
+- [ ] Validar as migrações em uma instalação limpa e em uma base com dados existentes.
+- [ ] Atualizar os documentos de `docs/` que ainda descrevem o projeto como apenas demonstrativo.
 - [ ] Adicionar capturas de tela da interface atual.
-- [ ] Documentar a arquitetura definitiva da aplicação.
-- [ ] Completar as instruções locais com solução de problemas e capturas do ambiente.
 
-### Front-end
+### Evoluções funcionais
 
-- [ ] Consolidar a estrutura das páginas.
-- [ ] Revisar a responsividade das interfaces.
-- [ ] Validar a navegação entre as páginas.
-- [ ] Revisar a organização dos arquivos CSS e JavaScript.
-
-### Back-end
-
-- [ ] Testar os fluxos de cadastro, agendamento e administração com Apache e MySQL.
-- [ ] Avaliar expediente configurável por profissional e agendamento com múltiplos serviços.
-- [ ] Avaliar a integração de pedidos e pagamentos, caso entre no escopo.
-
-### Banco de dados
-
-- [ ] Atualizar e validar o MER/DER com as tabelas de catálogo e os vínculos profissional-serviço.
-- [ ] Validar migrações em uma instalação limpa e em uma base com dados existentes.
-
-### Inteligência artificial
-
-- [ ] Criar o arquivo geral de instruções `AGENTS.md`.
-- [ ] Definir os agentes especializados do OpenCode.
-- [ ] Documentar as responsabilidades de cada agente.
-- [ ] Estabelecer padrões de revisão e validação do código.
+- [ ] Avaliar expediente configurável por profissional.
+- [ ] Avaliar agendamento com múltiplos serviços.
+- [ ] Avaliar recuperação de senha e “lembrar de mim”.
+- [ ] Avaliar pagamento on-line, caso entre no escopo.
 
 ## 🎓 Contexto acadêmico
 
@@ -574,7 +823,7 @@ Projeto Integrador desenvolvido em 2026 no Centro Universitário Senac, com foco
 
 ---
 
-\<p align="center">
-&#x20; \<strong>Estilo-Barbearia\</strong>\<br>
-&#x20; Projeto Integrador • Centro Universitário Senac • São Paulo, SP • 2026
-\</p>
+<p align="center">
+  <strong>Estilo-Barbearia</strong><br>
+  Projeto Integrador • Centro Universitário Senac • São Paulo, SP • 2026
+</p>
