@@ -18,7 +18,6 @@
                 <a href="visitante-meu-perfil.php"<?= ($menuVisitanteAtivo ?? null) === 'meu-perfil' ? ' aria-current="page"' : '' ?>><span class="icone i-perfil" aria-hidden="true"></span>Meu perfil</a>
                 <a href="visitante-meus-agendamentos.php"<?= ($menuVisitanteAtivo ?? null) === 'meus-agendamentos' ? ' aria-current="page"' : '' ?>><span class="icone i-agendamentos" aria-hidden="true"></span>Meus agendamentos</a>
                 <a href="visitante-enderecos.php"<?= ($menuVisitanteAtivo ?? null) === 'enderecos' ? ' aria-current="page"' : '' ?>><span class="icone i-enderecos" aria-hidden="true"></span>Endereços</a>
-                <a href="index.php#planos"><span class="icone i-planos" aria-hidden="true"></span>Conhecer planos</a>
                 <a href="visitante-seguranca.php"<?= ($menuVisitanteAtivo ?? null) === 'seguranca' ? ' aria-current="page"' : '' ?>><span class="icone i-seguranca" aria-hidden="true"></span>Segurança</a>
                 <a href="visitante-notificacoes.php"<?= ($menuVisitanteAtivo ?? null) === 'notificacoes' ? ' aria-current="page"' : '' ?>><span class="icone i-notificacoes" aria-hidden="true"></span>Notificações</a>
                 <a href="visitante-privacidade.php"<?= ($menuVisitanteAtivo ?? null) === 'privacidade' ? ' aria-current="page"' : '' ?>><span class="icone i-privacidade" aria-hidden="true"></span>Privacidade e conta</a>

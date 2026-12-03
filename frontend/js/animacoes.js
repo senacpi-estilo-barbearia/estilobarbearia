@@ -4,7 +4,7 @@
  * - Hero da home: título, slogan e botão em sequência, com zoom discreto da imagem de fundo.
  * - Blocos das páginas: fade-in com leve subida ao entrarem na área visível.
  * - Grupos de cartões: aparecem em sequência; fotos dos cartões com zoom suave.
- * - Plano recomendado (Figma: Ouro na home, "Mais popular" em Meu plano): destaque sutil.
+ * - Cartão em destaque (ex.: "Mais popular"): brilho sutil.
  *
  * Também coordena a transição entre páginas (View Transition API, efeito "cortina"
  * definido em css/animacoes.css): sentido inverso ao voltar no histórico, sem
@@ -63,7 +63,7 @@
 
     // Contêineres cujos filhos entram em sequência.
     const GRUPOS = [
-        '.servicos-grade', '.passos', '.planos-grade', '.equipe-grade',
+        '.servicos-grade', '.passos', '.equipe-grade',
         '.pontos-grade', '.recompensas-grade', '.indicadores-logado', '.cortes-grade',
         '.indicadores', '.equipe', '.local-grade', '.local-info',
         '.grade-3', '.profissionais', '.linha', '.cartao-central',
@@ -85,8 +85,8 @@
     // Raízes extras fora do <main> (painel de apresentação do login do admin).
     const RAIZES_EXTRAS = '.login-apresentacao';
 
-    // Plano recomendado no Figma.
-    const RECOMENDADO = '.plano--ouro, .plan-card.featured';
+    // Cartão em destaque no Figma.
+    const RECOMENDADO = '.plan-card.featured';
 
     const visivel = (el) => el.getClientRects().length > 0;
 
@@ -242,7 +242,7 @@
         }
 
         /* ---------- Segurança para pulos de rolagem ---------- */
-        // Tecla End, âncoras (#planos) ou rolagem muito rápida podem pular um elemento
+        // Tecla End, âncoras (#barbeiros) ou rolagem muito rápida podem pular um elemento
         // inteiro: o que já ficou acima da tela aparece direto, sem animação.
         let agendado = false;
         const revelarPulados = () => {

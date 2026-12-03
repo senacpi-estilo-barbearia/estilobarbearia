@@ -150,6 +150,10 @@
     background: rgba(233, 198, 100, 0.13);
 }
 
+.site-cta-curto {
+    display: none;
+}
+
 .site-alternar {
     display: none;
 }
@@ -686,8 +690,29 @@ body.mc-sem-rolagem {
         padding: 10px 4px;
     }
 
-    .site-cta {
-        width: 100%;
+    .site-topo--visitante .site-menu {
+        gap: 12px;
+    }
+
+    .site-topo--visitante .site-cta {
+        order: 1;
+        width: auto;
+        height: 44px;
+        margin-left: auto;
+        padding: 0 14px;
+        font-size: 14px;
+    }
+
+    .site-topo--visitante .site-alternar {
+        order: 2;
+    }
+
+    .site-cta-longo {
+        display: none;
+    }
+
+    .site-cta-curto {
+        display: inline;
     }
 
     .site-topo--logado {

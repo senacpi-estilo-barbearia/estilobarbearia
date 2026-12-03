@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <script src="../js/navegacao.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Estilo Barbearia — corte, estilo e atitude. Serviços, produtos, planos mensais e agendamento on-line na Rua Augusta, São Paulo.">
+    <meta name="description" content="Estilo Barbearia — corte, estilo e atitude. Serviços, produtos e agendamento on-line na Rua Augusta, São Paulo.">
     <title>Estilo Barbearia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,77 +129,6 @@
                 </li>
             </ol>
             <a class="btn-destaque" href="escolha-serviço.php">Iniciar agora</a>
-        </section>
-
-
-        <section class="planos" id="planos" aria-labelledby="titulo-planos">
-            <div class="planos-topo">
-                <h2 id="titulo-planos">Planos Mensais</h2>
-                <p>Escolha a rotina que mais se identifica com você, libere seu potencial máximo a cada dia.</p>
-            </div>
-            <ul class="planos-grade" role="list">
-                <li class="plano plano--bronze">
-                    <img src="../assets/images/planos/caveira-bronze.png" alt="" width="350" height="280" loading="lazy">
-                    <div class="plano-conteudo">
-                        <h3>Bronze</h3>
-                        <p class="plano-chamada">O início da sua rotina.</p>
-                        <p class="plano-preco"><span>R$</span><strong>49,90</strong></p>
-                        <p class="plano-periodo"><span>por mês</span><small>cobrado mensalmente</small></p>
-                        <ul class="beneficios" aria-label="Benefícios do plano Bronze">
-                            <li><span>Cortes por mês</span><strong>1 corte</strong></li>
-                            <li><span>Desconto em produtos</span><strong>5%</strong></li>
-                            <li><span>Desconto em serviços extras</span><strong>—</strong></li>
-                            <li><span>Barba</span><strong>—</strong></li>
-                            <li><span>Sobrancelha</span><strong>—</strong></li>
-                            <li><span>Bebida grátis</span><strong>—</strong></li>
-                            <li><span>Indicação de amigo</span><strong>—</strong></li>
-                            <li><span>Benefício de aniversário</span><strong>5% OFF</strong></li>
-                        </ul>
-                        <a class="assinar" href="login.php">Assinar<span class="sr-only"> o plano Bronze</span></a>
-                    </div>
-                </li>
-                <li class="plano plano--prata">
-                    <img src="../assets/images/planos/caveira-prata.png" alt="" width="350" height="280" loading="lazy">
-                    <div class="plano-conteudo">
-                        <h3>Prata</h3>
-                        <p class="plano-chamada">A rotina essencial.</p>
-                        <p class="plano-preco"><span>R$</span><strong>99,90</strong></p>
-                        <p class="plano-periodo"><span>por mês</span><small>cobrado mensalmente</small></p>
-                        <ul class="beneficios" aria-label="Benefícios do plano Prata">
-                            <li><span>Cortes por mês</span><strong>2 cortes</strong></li>
-                            <li><span>Desconto em produtos</span><strong>10%</strong></li>
-                            <li><span>Desconto em serviços extras</span><strong>10%</strong></li>
-                            <li><span>Barba</span><strong>1 por mês</strong></li>
-                            <li><span>Sobrancelha</span><strong>1 por mês</strong></li>
-                            <li><span>Bebida grátis</span><strong>1/mês</strong></li>
-                            <li><span>Indicação de amigo</span><strong>5% desc.</strong></li>
-                            <li><span>Benefício de aniversário</span><strong>15% OFF</strong></li>
-                        </ul>
-                        <a class="assinar" href="login.php">Assinar<span class="sr-only"> o plano Prata</span></a>
-                    </div>
-                </li>
-                <li class="plano plano--ouro">
-                    <img src="../assets/images/planos/caveira-ouro.png" alt="" width="350" height="280" loading="lazy">
-                    <div class="plano-conteudo">
-                        <span class="selo-premium">Premium</span>
-                        <h3>Ouro</h3>
-                        <p class="plano-chamada">O máximo de experiência.</p>
-                        <p class="plano-preco"><span>R$</span><strong>159,90</strong></p>
-                        <p class="plano-periodo"><span>por mês</span><small>cobrado mensalmente</small></p>
-                        <ul class="beneficios" aria-label="Benefícios do plano Ouro">
-                            <li><span>Cortes por mês</span><strong>3 cortes</strong></li>
-                            <li><span>Desconto em produtos</span><strong>15%</strong></li>
-                            <li><span>Desconto em serviços extras</span><strong>15%</strong></li>
-                            <li><span>Barba</span><strong>2 por mês</strong></li>
-                            <li><span>Sobrancelha</span><strong>2 por mês</strong></li>
-                            <li><span>Bebida grátis</span><strong>2/mês</strong></li>
-                            <li><span>Indicação de amigo</span><strong>10% desc.</strong></li>
-                            <li><span>Benefício de aniversário</span><strong>Serviço grátis</strong></li>
-                        </ul>
-                        <a class="assinar" href="login.php">Assinar<span class="sr-only"> o plano Ouro</span></a>
-                    </div>
-                </li>
-            </ul>
         </section>
 
         <section class="equipe-home" id="barbeiros" aria-labelledby="titulo-barbeiros">

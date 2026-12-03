@@ -41,7 +41,7 @@ A aplicação atual é uma **MPA em PHP tradicional com MySQL/MariaDB**, executa
 
 O projeto reúne:
 
-- site institucional com serviços, planos, profissionais, portfólio e localização;
+- site institucional com serviços, profissionais, portfólio e localização;
 - cadastro, login, logout e área do cliente;
 - agendamento real de serviços;
 - loja de produtos com carrinho, checkout e pedidos;
@@ -140,7 +140,7 @@ As funcionalidades estão divididas entre o que já está integrado ao PHP/MySQL
 - Páginas de visitante e a página de sessão encerrada.
 - Página estática de analytics (`anallise.php`).
 - Navbar e menu da conta, que ainda dependem do estado demonstrativo do `localStorage`.
-- Conteúdo institucional de serviços, planos e profissionais no site público, que é estático.
+- Conteúdo institucional de serviços e profissionais no site público, que é estático.
 
 ### Evoluções previstas
 

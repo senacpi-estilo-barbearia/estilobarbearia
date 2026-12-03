@@ -130,10 +130,8 @@
     function topoVisitante() {
         const naHome = pagina === 'index.php';
         const itens = [
-            { id: 'inicio', texto: 'Início', href: naHome ? '#inicio' : 'index.php' },
             { id: 'servicos', texto: 'Serviços', href: naHome ? '#servicos' : 'index.php#servicos' },
-            { id: 'portfolio', texto: 'Portfólio', href: 'portfolio.php' },
-            { id: 'planos', texto: 'Meu Plano', href: naHome ? '#planos' : 'index.php#planos' }
+            { id: 'portfolio', texto: 'Portfólio', href: 'portfolio.php' }
         ];
         return `
 <header class="site-topo site-topo--visitante">
@@ -147,10 +145,13 @@
         </button>
         <div class="site-navegacao" id="site-navegacao">
             <nav aria-label="Navegação principal">
-                <ul class="site-links">${itens.map((i) => link(i, (i.id === 'inicio' && naHome) || paginaDo(i.href) === pagina)).join('')}</ul>
+                <ul class="site-links">${itens.map((i) => link(i, paginaDo(i.href) === pagina)).join('')}</ul>
             </nav>
-            <a class="site-cta" href="login.php">Entrar/Registrar</a>
         </div>
+        <a class="site-cta" href="login.php">
+            <span class="site-cta-longo">Entrar/Registrar</span>
+            <span class="site-cta-curto">Entrar</span>
+        </a>
     </div>
 </header>`;
     }
@@ -306,7 +307,7 @@
     }
 
     function iniciar() {
-        // Links que dependem do estado (ex.: "Voltar à página inicial", "Assinar").
+        // Links que dependem do estado (ex.: "Voltar à página inicial").
         if (logado) {
             document.querySelectorAll('[data-href-cliente]').forEach((a) => { a.href = a.dataset.hrefCliente; });
         }

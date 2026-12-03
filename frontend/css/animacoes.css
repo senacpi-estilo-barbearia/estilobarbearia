@@ -20,7 +20,7 @@ html.motion-entrada body {
 
 :is(
     .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
-    .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
+    .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .agendar,
     .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
     .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
     .cancel-button, .home-button, .logout-button, .footer-button, .chip
@@ -37,7 +37,7 @@ html.motion-entrada body {
 @media (hover: hover) {
     :is(
         .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
-        .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
+        .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .agendar,
         .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
         .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
         .cancel-button, .home-button, .logout-button, .footer-button, .chip
@@ -49,7 +49,7 @@ html.motion-entrada body {
 
 :is(
     .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
-    .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
+    .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .agendar,
     .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
     .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
     .cancel-button, .home-button, .logout-button, .footer-button, .chip
@@ -63,7 +63,7 @@ html.motion-entrada body {
 ========================= */
 
 :is(
-    .servico, .plano, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,
+    .servico, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,
     .cartao-profissional, .professional-card, .service-card, .plan-card, .metric-card,
     .period-card, .podium-card, .profissional, .stats-grid > .info-card
 ) {
@@ -73,13 +73,13 @@ html.motion-entrada body {
         border-color 0.35s ease;
 }
 
-:is(.plano, .barbeiro, .recompensa, .cartao-profissional, .professional-card, .profissional) img {
+:is(.barbeiro, .recompensa, .cartao-profissional, .professional-card, .profissional) img {
     transition: transform 0.6s var(--anim-suave);
 }
 
 @media (hover: hover) {
     :is(
-        .servico, .plano, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,
+        .servico, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,
         .cartao-profissional, .professional-card, .service-card, .plan-card, .metric-card,
         .period-card, .podium-card, .profissional, .stats-grid > .info-card
     ):hover {
@@ -87,12 +87,12 @@ html.motion-entrada body {
         box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
     }
 
-    /* O plano recomendado mantém o brilho dourado do Figma, um pouco mais evidente. */
-    :is(.plano--ouro, .plan-card.featured):hover {
+    /* O cartão em destaque mantém o brilho dourado do Figma, um pouco mais evidente. */
+    .plan-card.featured:hover {
         box-shadow: 0 16px 36px rgba(233, 198, 100, 0.18);
     }
 
-    :is(.plano, .barbeiro, .recompensa, .cartao-profissional, .professional-card, .profissional):hover img {
+    :is(.barbeiro, .recompensa, .cartao-profissional, .professional-card, .profissional):hover img {
         transform: scale(1.03);
     }
 }
@@ -264,15 +264,15 @@ html:active-view-transition-type(voltar)::view-transition-new(root) {
 
     :is(
         .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
-        .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
+        .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .agendar,
         .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
         .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
         .cancel-button, .home-button, .logout-button, .footer-button, .chip,
-        .servico, .plano, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,
+        .servico, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,
         .cartao-profissional, .professional-card, .service-card, .plan-card, .metric-card,
         .period-card, .podium-card, .profissional, .stats-grid > .info-card
     ):is(:hover, :active),
-    :is(.plano, .barbeiro, .recompensa, .cartao-profissional, .professional-card, .profissional):hover img {
+    :is(.barbeiro, .recompensa, .cartao-profissional, .professional-card, .profissional):hover img {
         transform: none;
     }
 }

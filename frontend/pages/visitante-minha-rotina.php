@@ -29,7 +29,7 @@
                 <p class="texto-suave">Conheça a Estilo Barbearia. Seu próximo visual começa por aqui.</p>
             </div>
 
-            <div class="grade-3">
+            <div class="linha">
                 <section class="painel">
                     <p class="rotulo">SUA ROTINA</p>
                     <h2>Tudo em um só lugar</h2>
@@ -41,12 +41,6 @@
                     <h2>Encontre seu estilo</h2>
                     <p>Conheça nossos cortes, cuidados com a barba e profissionais.</p>
                     <a class="btn" href="escolha-serviço.php">Explorar serviços</a>
-                </section>
-                <section class="painel">
-                    <p class="rotulo">CLUBE DO BARBEIRO</p>
-                    <h2>Conheça os planos</h2>
-                    <p>Descubra as opções do clube e escolha o que combina com você.</p>
-                    <a class="btn" href="index.php#planos">Ver planos</a>
                 </section>
             </div>
 
