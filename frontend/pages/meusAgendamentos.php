@@ -1,78 +1,116 @@
-<?php
-session_start();
-if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
-    header('Location: login.php');
-    exit;
-}
-require_once __DIR__ . '/../../backend/models/agendamento.php';
-$model = new Agendamento();
-
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
-function escapar(string $valor): string
-{
-    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
-}
-$mensagem = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $token = $_POST['csrf_token'] ?? '';
-    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) {
-        $mensagem = 'Solicitação inválida.';
-    } elseif (($_POST['acao'] ?? '') === 'cancelar') {
-        $mensagem = $model->cancelar((int) ($_POST['id'] ?? 0), (int) $_SESSION['usuario']['id'])
-            ? 'Agendamento cancelado com sucesso.'
-            : 'Não foi possível cancelar este agendamento.';
-    }
-}
-$agendamentos = $model->listarUsuario((int) $_SESSION['usuario']['id']);
-$nome = $_SESSION['usuario']['nome'];
-$inicial = function_exists('mb_substr')
-    ? mb_strtoupper(mb_substr($nome, 0, 1, 'UTF-8'), 'UTF-8')
-    : strtoupper(substr($nome, 0, 1));
-?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meus Agendamentos | Estilo Barbearia</title>
-<link rel="stylesheet" href="../css/meusAgendamentos.css">
+  <meta charset="UTF-8">
+    <script src="../js/navegacao.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Agendamentos | Estilo Barbearia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/meusAgendamentos.css">
+    <link rel="stylesheet" href="../css/navegacao.css">
+    <link rel="stylesheet" href="../css/animacoes.css">
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
+    <script src="../js/animacoes.js"></script>
 </head>
+
 <body>
+
 <div class="dashboard">
-<aside class="sidebar">
-<div class="brand"><div class="brand-icon">✂</div><div>ESTILO<br>BARBEARIA</div></div>
-<nav class="menu" aria-label="Navegação da conta">
-<a href="rotine.php">▦ <span>Minha rotina</span></a>
-<a href="meuPerfil.php">♙ <span>Meu perfil</span></a>
-<a class="active" href="meusAgendamentos.php" aria-current="page">▣ <span>Meus agendamentos</span></a>
-<a href="loja.php">▤ <span>Loja</span></a>
-<a href="meusPedidos.php">▤ <span>Meus pedidos</span></a>
-<span class="disabled" aria-disabled="true" title="Funcionalidade ainda não implementada">⌖ <span>Endereços</span></span>
-<a href="meu-plano.html">▱ <span>Meu plano</span></a>
-<a href="pontuacao.html">♜ <span>Pontuação</span></a>
-<a href="seguranca.html">♧ <span>Segurança</span></a>
-<a href="notificacao.html">♧ <span>Notificações</span></a>
-<a href="privacidadeConta.html">▧ <span>Privacidade e conta</span></a>
-</nav>
-<div class="sidebar-footer"><a class="home-button" href="index.html">⌂ <span>Voltar ao início</span></a><a class="logout-button" href="logout.php">⇥ <span>Sair da conta</span></a></div>
-</aside>
-<main class="content">
-<header class="topbar"><span class="breadcrumb">[ SUA CONTA ]</span><div class="user"><div class="avatar"><?= escapar($inicial) ?></div><span><?= escapar($nome) ?></span></div></header>
-<section class="page-heading"><h1>Meus agendamentos</h1><p>Seu próximo encontro com o estilo e os atendimentos realizados.</p></section>
-<?php if ($mensagem): ?><div class="feedback-message" role="status"><?= escapar($mensagem) ?></div><?php endif; ?>
-<div class="main-grid"><section class="next-appointment"><div class="appointment-header"><span>Agendamentos da sua conta</span><a class="new-appointment" href="agendamento.php">Novo agendamento</a></div>
-<?php
-$proximos = array_values(array_filter($agendamentos, fn($a) => $a['status'] === 'confirmado' && strtotime($a['data_agendamento'].' '.$a['hora_agendamento']) >= time()));
-if (!$proximos): ?>
-<p class="empty-state">Você não possui próximos agendamentos.</p>
-<?php else: foreach ($proximos as $a): $data = new DateTimeImmutable($a['data_agendamento'].' '.$a['hora_agendamento']); ?>
-<div class="appointment-card"><div class="date"><span class="month"><?= strtoupper($data->format('M')) ?></span><span class="day"><?= $data->format('d') ?></span><span class="weekday"><?= strtoupper($data->format('l')) ?></span></div><div class="details"><span class="title">PRÓXIMO AGENDAMENTO</span><h2><?= escapar($data->format('d/m/Y')) ?> · <?= escapar(substr($a['hora_agendamento'],0,5)) ?></h2><p><?= escapar($a['servico']) ?> · <?= escapar($a['profissional']) ?></p></div></div>
-<div class="actions"><form method="POST" onsubmit="return confirm('Deseja cancelar este agendamento?')"><input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>"><input type="hidden" name="acao" value="cancelar"><input type="hidden" name="id" value="<?= (int) $a['id'] ?>"><button class="cancel-button" type="submit">Cancelar</button></form></div>
-<?php endforeach; endif; ?>
-</section><section class="history"><h2>Histórico de atendimentos</h2><div class="history-header"><span>DATA</span><span>SERVIÇO</span><span>PROFISSIONAL</span><span>STATUS</span></div>
-<?php foreach ($agendamentos as $a): $data = new DateTimeImmutable($a['data_agendamento'].' '.$a['hora_agendamento']); ?>
-<div class="history-item"><span><?= $data->format('d/m/Y') ?></span><span><?= escapar($a['servico']) ?></span><span><?= escapar($a['profissional']) ?></span><span><?= escapar(ucfirst($a['status'])) ?></span></div>
-<?php endforeach; if (!$agendamentos): ?><p class="empty-state">Nenhum agendamento encontrado.</p><?php endif; ?>
-</section></div></main></div>
-</body></html>
+
+  <script>EstiloNavegacao.menuConta('agendamentos')</script>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <span class="breadcrumb">[ SUA CONTA ]</span>
+      <div class="user">
+        <div class="avatar-small" aria-hidden="true">R</div>
+        <span>Rafael</span>
+      </div>
+    </header>
+
+    <section class="page-heading">
+      <h1>Meus agendamentos</h1>
+      <p>Seu próximo encontro com o estilo e os atendimentos que já fizeram parte da sua rotina.</p>
+    </section>
+
+    <div class="summary">
+      <p>1 próximo agendamento · 3 no histórico</p>
+      <a class="btn-outline" href="escolha-serviço.php">Novo agendamento</a>
+    </div>
+
+    <section class="panel next-appointment" aria-labelledby="proximo-titulo">
+      <div class="appointment-card">
+        <div class="date-box" aria-hidden="true">
+          <span class="month">AGO</span>
+          <span class="day">28</span>
+          <span class="weekday">SEXTA-FEIRA</span>
+        </div>
+
+        <div class="appointment-details">
+          <span class="label">PRÓXIMO AGENDAMENTO</span>
+          <h2 id="proximo-titulo">Sex, 28 Ago · 14:30</h2>
+          <p>Corte + Barba · Lucas “Razor”</p>
+        </div>
+
+        <img class="barber-photo" src="../assets/images/profissionais/lucas-rotina.jpg" alt="Lucas “Razor”, profissional do atendimento" width="106" height="116">
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="appointment-actions">
+        <button class="btn-gold details-button" type="button">Ver detalhes</button>
+        <button class="btn-secondary reschedule-button" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Reagendar
+        </button>
+        <button class="btn-secondary cancel-button" type="button">Cancelar</button>
+      </div>
+    </section>
+
+    <section class="panel history" aria-labelledby="historico-titulo">
+      <h2 id="historico-titulo">Histórico de atendimentos</h2>
+
+      <div class="table-scroll">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th scope="col">DATA</th>
+              <th scope="col">SERVIÇO</th>
+              <th scope="col">PROFISSIONAL</th>
+              <th scope="col">CONSULTA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="date">30 JUL</td>
+              <td>Degradê baixo</td>
+              <td class="muted">Felipe</td>
+              <td><a href="#" class="details-link">Ver detalhes →<span class="sr-only"> do atendimento de 30 de julho</span></a></td>
+            </tr>
+            <tr>
+              <td class="date">02 JUL</td>
+              <td>Corte + Barba</td>
+              <td class="muted">Lucas</td>
+              <td><a href="#" class="details-link">Ver detalhes →<span class="sr-only"> do atendimento de 2 de julho</span></a></td>
+            </tr>
+            <tr>
+              <td class="date">08 JUN</td>
+              <td>Corte simples</td>
+              <td class="muted">Rodrigo</td>
+              <td><a href="#" class="details-link">Ver detalhes →<span class="sr-only"> do atendimento de 8 de junho</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+# 03 — Fluxos de navegação
+
+Estado atual da navegação, conferido no código. "Cliente" é o estado de demonstração mantido por
+`frontend/js/navegacao.js`; não é uma sessão real.
+
+> Desde a conversão de 19/11/2026 (E-05), as páginas e os links usam a extensão `.php`. Os fluxos são os
+> mesmos de antes da conversão (confirmado pelos testes de regressão em `09-testes-de-integracao.md`,
+> seção 7).
+
+## 1. Estrutura geral
+
+```
+Público ── navbar pública (Início · Serviços · Portfólio · Meu Plano · Entrar/Registrar)
+  frontend/pages/index.php ─┬─ frontend/pages/portfolio.php
+                             ├─ agendamento (seção 2)
+                             └─ acesso (seção 3)
+
+Cliente ── navbar do cliente (Início · Serviços · Pontuação · Resgatar · Portfólio · Meu Plano · perfil)
+  frontend/pages/inicio-logado.php · frontend/pages/pontuacao.php · frontend/pages/meu-plano.php
+  └─ nome/foto do perfil ──► área da conta (seção 4)
+
+Visitante na área da conta ── menu de visitante (seção 5)
+
+Administração ── menu do painel (seção 6), independente do site
+```
+
+As navbars do topo e o menu lateral da conta do cliente são montados por `frontend/js/navegacao.js`
+a partir de um modelo único. O menu de visitante e o menu do painel são HTML fixo nas próprias páginas.
+
+## 2. Agendamento
+
+```
+frontend/pages/escolha-serviço.php
+  └─ Próximo ─► frontend/pages/escolha-profissional.php
+                   └─ Próximo ─► frontend/pages/escolha-data.php
+                                    └─ Próximo ─► frontend/pages/escolha-horario.php
+                                                     └─ Confirmar ─► frontend/pages/Finalização-de-agendamento.php
+                                                                        └─ Voltar à página inicial ─► início*
+```
+
+- Cada etapa tem "Voltar" para a anterior; "Voltar" da primeira etapa leva ao início*.
+- Entradas no fluxo: "Fazer Agendamento", "Agendar" e "Iniciar agora" (início), "Serviços" (navbar
+  do cliente), "Novo agendamento" (Meus agendamentos), "Fazer Agendamento" e "Agendar novamente"
+  (Minha rotina).
+- **Limitação atual:** nenhuma escolha é feita nem guardada; a confirmação é fixa.
+
+## 3. Acesso (login e cadastro)
+
+```
+"Entrar/Registrar" ─► frontend/pages/login.php ⇄ frontend/pages/cadastro.php
+login/cadastro demonstrativo ─► página pedida (?destino=) ou frontend/pages/inicio-logado.php
+```
+
+- Página exclusiva do cliente aberta por visitante → `frontend/pages/login.php?destino=<página>`.
+- O destino só é aceito se estiver na lista de páginas do cliente.
+- "Assinar" nos planos do início → login (visitante) ou `frontend/pages/meu-plano.php` (cliente).
+
+## 4. Área da conta do cliente
+
+Menu lateral (9 itens, na ordem):
+
+| Item | Destino |
+|---|---|
+| Minha rotina | `frontend/pages/rotine.php` |
+| Meu perfil | `frontend/pages/meuPerfil.php` |
+| Meus agendamentos | `frontend/pages/meusAgendamentos.php` |
+| Endereços | **sem destino** (sem tela na área logada — `D-10`) |
+| Meu plano | `frontend/pages/meu-plano.php` |
+| Pontuação | `frontend/pages/pontuacao.php` |
+| Segurança | `frontend/pages/seguranca.php` |
+| Notificações | `frontend/pages/notificacao.php` |
+| Privacidade e conta | `frontend/pages/privacidadeConta.php` |
+
+Ações do menu: "Voltar ao início" → `frontend/pages/inicio-logado.php`; "Sair da conta" →
+`frontend/pages/sair-da-conta.php`.
+
+Saída:
+
+```
+frontend/pages/sair-da-conta.php
+  ├─ Permanecer na conta ─► frontend/pages/rotine.php
+  └─ Sair e voltar ao início ─► (limpa o estado de demonstração) ─► frontend/pages/sessao-encerrada.php
+```
+
+## 5. Área de visitante
+
+Menu lateral fixo (8 itens): Minha rotina, Meu perfil, Meus agendamentos, Endereços, Conhecer planos
+(→ planos do início), Segurança, Notificações, Privacidade e conta — todos apontando para as páginas
+`frontend/pages/visitante-*.php`. As telas convidam a entrar ou criar conta.
+
+Cliente que abrir uma tela de visitante é levado à versão equivalente da conta
+(tabela em `02-inventario-frontend.md`, seção 1.3).
+
+## 6. Administração
+
+```
+frontend/pages/admin/login.php ─► frontend/pages/admin/agendamentos.php ⇄ frontend/pages/admin/profissionais.php
+menu do painel: "Ver site da barbearia" ─► frontend/pages/index.php · "Sair da conta" ─► frontend/pages/admin/login.php
+```
+
+- Não existe link para o painel a partir do site; o acesso é pelo endereço.
+- `frontend/pages/anallise.php` não tem link de entrada (`Q-10`). Fica fora de `frontend/pages/admin/`
+  e é tratada por `frontend/js/navegacao.js` como página pública. Sua navbar fixa leva a páginas
+  públicas e a `frontend/pages/pontuacao.php`, exclusiva do cliente, para onde o visitante é levado ao
+  login. Ver a divergência descrita em `02-inventario-frontend.md`, seção 1.4.
+
+## 7. Destinos que dependem do estado
+
+| Elemento | Visitante | Cliente |
+|---|---|---|
+| "Início" (navbars, agendamento, confirmação) | `frontend/pages/index.php` | `frontend/pages/inicio-logado.php` |
+| "Assinar" (planos do início) | `frontend/pages/login.php` | `frontend/pages/meu-plano.php` |
+| Navbar das páginas compartilhadas | pública | do cliente |
+
+## 8. Links ainda sem destino
+
+"Esqueceu a senha?" (login), Termos de Uso e Política de Privacidade (cadastro), "Política de
+privacidade" e "Termos de uso" (`frontend/pages/privacidadeConta.php` e
+`frontend/pages/privacidadeContaConfirmar.php`), "Resgatar" (navbar de `frontend/pages/anallise.php`),
+Endereços (menu da conta), Instagram e Facebook (rodapé), "Esqueci minha senha" (painel — exibe aviso).
+Os destinos dependem de decisões da equipe (`Q-12`; "Resgatar" de `anallise` também de `Q-10`).
+Nenhum destino foi criado.

@@ -1,0 +1,278 @@
+/*
+ * Microinterações compartilhadas: botões, cartões, menus e formulários.
+ * Carregue por último no <head> de cada página.
+ * As animações de entrada ficam em js/animacoes.js (biblioteca Motion).
+ */
+
+:root {
+    --anim-suave: cubic-bezier(0.22, 1, 0.36, 1);
+    --anim-ouro: #e9c664;
+}
+
+/* Enquanto js/animacoes.js prepara a entrada, evita o "pisca" do conteúdo. */
+html.motion-entrada body {
+    opacity: 0;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+:is(
+    .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
+    .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
+    .resgatar-button, .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
+    .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
+    .cancel-button, .home-button, .logout-button, .footer-button, .chip
+) {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease,
+        transform 0.2s var(--anim-suave);
+}
+
+@media (hover: hover) {
+    :is(
+        .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
+        .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
+        .resgatar-button, .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
+        .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
+        .cancel-button, .home-button, .logout-button, .footer-button, .chip
+    ):not(:disabled):not([aria-disabled='true']):hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+}
+
+:is(
+    .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
+    .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
+    .resgatar-button, .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
+    .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
+    .cancel-button, .home-button, .logout-button, .footer-button, .chip
+):not(:disabled):not([aria-disabled='true']):active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
+}
+
+/* =========================
+   CARTÕES
+========================= */
+
+:is(
+    .servico, .plano, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,
+    .cartao-profissional, .professional-card, .service-card, .plan-card, .metric-card,
+    .period-card, .podium-card, .profissional, .stats-grid > .info-card
+) {
+    transition:
+        transform 0.35s var(--anim-suave),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+:is(.plano, .barbeiro, .recompensa, .cartao-profissional, .professional-card, .profissional) img {
+    transition: transform 0.6s var(--anim-suave);
+}
+
+@media (hover: hover) {
+    :is(
+        .servico, .plano, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,
+        .cartao-profissional, .professional-card, .service-card, .plan-card, .metric-card,
+        .period-card, .podium-card, .profissional, .stats-grid > .info-card
+    ):hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* O plano recomendado mantém o brilho dourado do Figma, um pouco mais evidente. */
+    :is(.plano--ouro, .plan-card.featured):hover {
+        box-shadow: 0 16px 36px rgba(233, 198, 100, 0.18);
+    }
+
+    :is(.plano, .barbeiro, .recompensa, .cartao-profissional, .professional-card, .profissional):hover img {
+        transform: scale(1.03);
+    }
+}
+
+/* =========================
+   MENU DE NAVEGAÇÃO
+========================= */
+
+:is(.site-links a, .nav-links a, .nav-menu .nav-link, .navigation a, .conta-nav a) {
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+/* Sublinhado animado no menu superior (desktop). */
+@media (hover: hover) and (min-width: 861px) {
+    :is(.site-links a, .nav-links a, .nav-menu .nav-link) {
+        position: relative;
+    }
+
+    :is(.site-links a, .nav-links a, .nav-menu .nav-link)::after {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--anim-ouro);
+        content: '';
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.3s var(--anim-suave);
+    }
+
+    :is(.site-links a, .nav-links a, .nav-menu .nav-link):not([aria-current='page']):not(.active):hover::after {
+        transform: scaleX(1);
+    }
+}
+
+/* =========================
+   FORMULÁRIOS
+========================= */
+
+:is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+:is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea):focus {
+    border-color: var(--anim-ouro);
+    box-shadow: 0 0 0 3px rgba(233, 198, 100, 0.14);
+}
+
+/* Indicadores de seleção (caixas, interruptores, abas, filtros, datas e horários). */
+:is(input[type='checkbox'], input[type='radio'], .slider, .aba, .calendar-day, .time-option),
+.slider::before {
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--anim-suave);
+}
+
+/* =========================
+   TRANSIÇÃO ENTRE PÁGINAS — "CORTINA" (View Transition API, entre documentos)
+   A página atual recua e escurece com leve profundidade; a nova é revelada da
+   direita para a esquerda. Ao voltar no histórico, o sentido se inverte
+   (tipo "voltar", definido em js/animacoes.js). Navegadores sem suporte
+   ignoram estas regras e navegam normalmente.
+========================= */
+
+@view-transition {
+    navigation: auto;
+}
+
+:root {
+    --cortina-duracao: 0.68s;
+    --cortina-curva: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+/* Menus laterais e topo permanecem no lugar enquanto o conteúdo troca. */
+:is(aside.conta-barra, aside.sidebar, aside.mc-barra) {
+    view-transition-name: menu-lateral;
+}
+
+.site-topo {
+    view-transition-name: topo-site;
+}
+
+:is(.conta-topo, .mc-topo) {
+    view-transition-name: topo-conta;
+}
+
+::view-transition-group(menu-lateral),
+::view-transition-group(topo-site),
+::view-transition-group(topo-conta) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--anim-suave);
+}
+
+/* Fundo da transição: as frestas do recuo mostram o preto do site, não a página nova. */
+::view-transition {
+    background: #050505;
+}
+
+::view-transition-old(root) {
+    animation: cortina-recuo var(--cortina-duracao) var(--cortina-curva) both;
+    transform-origin: 30% 50%;
+}
+
+::view-transition-new(root) {
+    animation: cortina-revela var(--cortina-duracao) var(--cortina-curva) both;
+}
+
+/* Voltar no histórico: a nova página entra pela esquerda. */
+html:active-view-transition-type(voltar)::view-transition-old(root) {
+    animation-name: cortina-recuo-voltar;
+    transform-origin: 70% 50%;
+}
+
+html:active-view-transition-type(voltar)::view-transition-new(root) {
+    animation-name: cortina-revela-voltar;
+}
+
+@keyframes cortina-recuo {
+    to {
+        opacity: 0.4;
+        transform: translateX(-3%) scale(0.97);
+        filter: brightness(0.55);
+    }
+}
+
+@keyframes cortina-revela {
+    from {
+        clip-path: inset(0 0 0 100%);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes cortina-recuo-voltar {
+    to {
+        opacity: 0.4;
+        transform: translateX(3%) scale(0.97);
+        filter: brightness(0.55);
+    }
+}
+
+@keyframes cortina-revela-voltar {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* =========================
+   MOVIMENTO REDUZIDO
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    :is(
+        .btn, .btn-ouro, .btn-admin, .btn-gold, .btn-outline, .btn-secondary, .btn-primary,
+        .btn-destaque, .btn-next, .btn-back, .button, .site-cta, .hero-acao, .assinar, .agendar,
+        .resgatar-button, .rota a, .barra-botao, .submit-button, .schedule-button, .card-button,
+        .plan-button, .save-button, .secondary-button, .details-button, .reschedule-button,
+        .cancel-button, .home-button, .logout-button, .footer-button, .chip,
+        .servico, .plano, .barbeiro, .servico-pontos, .recompensa, .indicador, .indicador-cartao,
+        .cartao-profissional, .professional-card, .service-card, .plan-card, .metric-card,
+        .period-card, .podium-card, .profissional, .stats-grid > .info-card
+    ):is(:hover, :active),
+    :is(.plano, .barbeiro, .recompensa, .cartao-profissional, .professional-card, .profissional):hover img {
+        transform: none;
+    }
+}

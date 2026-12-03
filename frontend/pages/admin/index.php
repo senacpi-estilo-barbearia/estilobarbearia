@@ -42,7 +42,7 @@ function escapar(string $valor): string
 
     <aside class="sidebar">
 
-        <a href="../index.html" class="brand">
+        <a href="../index.php" class="brand">
             <div class="brand-icon">✂</div>
 
             <div class="brand-name">
@@ -105,7 +105,7 @@ function escapar(string $valor): string
 
         <div class="sidebar-footer">
 
-            <a href="../index.html" class="footer-button">
+            <a href="../index.php" class="footer-button">
                 ↩ Voltar ao site
             </a>
 

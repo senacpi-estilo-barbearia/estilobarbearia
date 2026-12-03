@@ -222,48 +222,40 @@ $inicial = function_exists('mb_substr')
 $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''));
 
 ?>
-
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-BR" data-sessao-real="cliente">
 <head>
-
     <meta charset="UTF-8">
-
+    <script src="../js/navegacao.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Estilo Barbearia | Meu Perfil</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../css/meuPerfil.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet" href="../css/navegacao.css">
+    <link rel="stylesheet" href="../css/animacoes.css">
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
+    <script src="../js/animacoes.js"></script>
     <style>
-
         .profile-message {
             padding: 14px 18px;
             border-radius: 8px;
             font-size: 14px;
         }
-
         .profile-message.sucesso {
             background: rgba(46, 160, 67, 0.15);
             border: 1px solid #2ea043;
             color: #7ee787;
         }
-
         .profile-message.erro {
             background: rgba(220, 53, 69, 0.15);
             border: 1px solid #dc3545;
             color: #ff8b94;
         }
-
     </style>
-
 </head>
 
 <body>
@@ -271,90 +263,8 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 <div class="dashboard">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <script>EstiloNavegacao.menuConta('perfil')</script>
 
-        <div class="brand">
-
-            <div class="brand-icon">✂</div>
-
-            <div class="brand-name">
-                ESTILO<br>BARBEARIA
-            </div>
-
-        </div>
-
-        <nav class="navigation">
-
-            <a href="rotine.php" class="nav-item">
-                <span>▦</span>
-                Minha rotina
-            </a>
-
-            <a href="meuPerfil.php" class="nav-item active">
-                <span>♙</span>
-                Meu perfil
-            </a>
-
-            <a href="meusAgendamentos.php" class="nav-item">
-                <span>▣</span>
-                Meus agendamentos
-            </a>
-
-            <a href="loja.php" class="nav-item">
-                <span>▤</span>
-                Loja
-            </a>
-
-            <a href="meusPedidos.php" class="nav-item">
-                <span>▤</span>
-                Meus pedidos
-            </a>
-
-            <span class="nav-item disabled" aria-disabled="true" title="Funcionalidade ainda não implementada">
-                <span>⌖</span>
-                Endereços
-            </span>
-
-            <a href="meu-plano.html" class="nav-item">
-                <span>▱</span>
-                Meu plano
-            </a>
-
-            <a href="pontuacao.html" class="nav-item">
-                <span>♜</span>
-                Pontuação
-            </a>
-
-            <a href="seguranca.html" class="nav-item">
-                <span>♧</span>
-                Segurança
-            </a>
-
-            <a href="notificacao.html" class="nav-item">
-                <span>♧</span>
-                Notificações
-            </a>
-
-            <a href="privacidadeConta.html" class="nav-item">
-                <span>▧</span>
-                Privacidade e conta
-            </a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-
-            <a href="index.html" class="footer-button">
-                ↩ Voltar ao início
-            </a>
-
-            <a href="logout.php" class="footer-button logout">
-                ⇥ Sair da conta
-            </a>
-
-        </div>
-
-    </aside>
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
@@ -365,22 +275,17 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
             <span class="section-label">[ SUA CONTA ]</span>
 
             <div class="user-info">
-
-                <div class="user-avatar-small">
-                    <?php if ($fotoPerfil): ?>
-                        <img src="<?= escapar($fotoPerfil) ?>" alt="">
-                    <?php else: ?>
-                        <?= escapar($inicial) ?>
-                    <?php endif; ?>
-                </div>
-
-                <span>
-                    <?= escapar($nome) ?>
-                </span>
-
+                <div class="user-avatar-small"><?= escapar($inicial) ?></div>
+                <span><?= escapar($nome) ?></span>
             </div>
 
         </header>
+
+        <?php if ($mensagem !== ''): ?>
+            <div class="profile-message <?= escapar($tipoMensagem) ?>" role="alert">
+                <?= escapar($mensagem) ?>
+            </div>
+        <?php endif; ?>
 
         <!-- TÍTULO -->
         <section class="page-title">
@@ -393,34 +298,15 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 
         </section>
 
-        <!-- MENSAGENS -->
-        <?php if ($mensagem !== ''): ?>
-
-            <div
-                class="profile-message <?= escapar($tipoMensagem) ?>"
-                role="alert"
-            >
-                <?= escapar($mensagem) ?>
-            </div>
-
-        <?php endif; ?>
 
         <!-- FOTO DE PERFIL -->
         <section class="profile-card">
 
-            <div class="profile-photo">
-                <?php if ($fotoPerfil): ?>
-                    <img src="<?= escapar($fotoPerfil) ?>" alt="Foto de perfil de <?= escapar($nome) ?>">
-                <?php else: ?>
-                    <?= escapar($inicial) ?>
-                <?php endif; ?>
-            </div>
+            <div class="profile-photo"><?= escapar($inicial) ?></div>
 
             <div class="profile-description">
 
-                <h2>
-                    <?= escapar($nome) ?>
-                </h2>
+                <h2><?= escapar($nome) ?></h2>
 
                 <p>
                     <?= $fotoPerfil ? 'Sua foto de perfil está atualizada.' : 'Sem foto de perfil. Sua inicial aparece no lugar da imagem.' ?>
@@ -429,36 +315,30 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
             </div>
 
             <div class="photo-actions">
-                <form method="POST" action="meuPerfil.php" enctype="multipart/form-data" class="photo-upload-form">
-                    <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
-                    <input type="hidden" name="acao" value="atualizar_foto">
-                    <input type="file" id="foto_perfil" name="foto_perfil" accept="image/jpeg,image/png,image/webp" required>
-                    <button type="submit" class="photo-button">Enviar foto</button>
-                </form>
-                <?php if ($fotoPerfil): ?>
-                    <form method="POST" action="meuPerfil.php">
-                        <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
-                        <input type="hidden" name="acao" value="remover_foto">
-                        <button type="submit" class="remove-photo">Remover foto</button>
-                    </form>
-                <?php endif; ?>
+
+                <button
+                    type="button"
+                    class="photo-button"
+                    disabled
+                    title="Funcionalidade ainda não implementada"
+                >
+                    <span>▧</span>
+                    Trocar foto
+                </button>
+
+                <button class="remove-photo" type="button" disabled>
+                    Remover foto
+                </button>
+
             </div>
 
         </section>
 
-        <!-- DADOS PESSOAIS -->
-        <form
-            class="personal-card"
-            method="POST"
-            action="meuPerfil.php"
-        >
 
-            <input
-                type="hidden"
-                name="csrf_token"
-                value="<?= escapar($_SESSION['csrf_token']) ?>"
-            >
-            <input type="hidden" name="acao" value="salvar_perfil">
+        <!-- DADOS PESSOAIS -->
+        <form class="personal-card" method="POST" action="meuPerfil.php">
+
+            <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
 
             <div class="card-heading">
 
@@ -470,14 +350,13 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 
             </div>
 
+
             <!-- PRIMEIRA LINHA -->
             <div class="form-row">
 
                 <div class="form-group">
 
-                    <label for="fullname">
-                        Nome completo
-                    </label>
+                    <label for="fullname">Nome completo</label>
 
                     <input
                         type="text"
@@ -492,18 +371,17 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 
                 </div>
 
+
                 <div class="form-group">
 
-                    <label for="username">
-                        Nome de usuário
-                    </label>
+                    <label for="username">Nome de usuário</label>
 
                     <input
                         type="text"
                         id="username"
                         name="nome_usuario"
                         value="<?= escapar($nomeUsuario) ?>"
-                        placeholder="Escolha seu nome de usuário"
+                        placeholder="Não informado"
                         maxlength="50"
                     >
 
@@ -515,14 +393,13 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 
             </div>
 
+
             <!-- SEGUNDA LINHA -->
             <div class="form-row">
 
                 <div class="form-group">
 
-                    <label for="email">
-                        E-mail
-                    </label>
+                    <label for="email">E-mail</label>
 
                     <input
                         type="email"
@@ -537,11 +414,10 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 
                 </div>
 
+
                 <div class="form-group">
 
-                    <label for="phone">
-                        Telefone
-                    </label>
+                    <label for="phone">Telefone</label>
 
                     <input
                         type="tel"
@@ -557,14 +433,13 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 
             </div>
 
+
             <!-- TERCEIRA LINHA -->
             <div class="form-row last-row">
 
                 <div class="form-group">
 
-                    <label for="birthdate">
-                        Data de nascimento
-                    </label>
+                    <label for="birthdate">Data de nascimento</label>
 
                     <input
                         type="date"
@@ -575,6 +450,7 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
                     >
 
                 </div>
+
 
                 <div class="form-notice">
 
@@ -588,22 +464,18 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 
             </div>
 
+
             <div class="form-divider"></div>
+
 
             <!-- BOTÕES -->
             <div class="form-actions">
 
-                <button
-                    type="submit"
-                    class="save-button"
-                >
+                <button type="submit" class="save-button">
                     Salvar alterações
                 </button>
 
-                <button
-                    type="reset"
-                    class="cancel-button"
-                >
+                <button type="reset" class="cancel-button">
                     Cancelar
                 </button>
 
@@ -619,5 +491,6 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 
 </div>
 
+  <script src="../js/main.js" defer></script>
 </body>
 </html>

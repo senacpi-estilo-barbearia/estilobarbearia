@@ -85,18 +85,15 @@ function escapar(string $valor): string
 }
 
 ?>
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
+    <script src="../js/navegacao.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Criar conta - Estilo Barbearia</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -249,25 +246,6 @@ function escapar(string $valor): string
             background: #d8b653;
         }
 
-        .mensagem {
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 14px;
-            line-height: 20px;
-        }
-
-        .mensagem.sucesso {
-            background: rgba(46, 160, 67, 0.15);
-            border: 1px solid #2ea043;
-            color: #7ee787;
-        }
-
-        .mensagem.erro {
-            background: rgba(220, 53, 69, 0.15);
-            border: 1px solid #dc3545;
-            color: #ff8b94;
-        }
-
         footer {
             display: flex;
             flex-direction: column;
@@ -291,7 +269,6 @@ function escapar(string $valor): string
         }
 
         @media (max-width: 900px) {
-
             .register-image {
                 display: none;
             }
@@ -303,7 +280,6 @@ function escapar(string $valor): string
         }
 
         @media (max-width: 500px) {
-
             .form-row {
                 flex-direction: column;
             }
@@ -313,7 +289,28 @@ function escapar(string $valor): string
             }
         }
 
+        .mensagem {
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .mensagem.sucesso {
+            background: rgba(46, 160, 67, 0.15);
+            border: 1px solid #2ea043;
+            color: #7ee787;
+        }
+
+        .mensagem.erro {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid #dc3545;
+            color: #ff8b94;
+        }
     </style>
+    <link rel="stylesheet" href="../css/animacoes.css">
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
+    <script src="../js/animacoes.js"></script>
 </head>
 
 <body>
@@ -321,99 +318,50 @@ function escapar(string $valor): string
     <div class="register-container">
 
         <div class="register-image">
-
-            <img
-                src="../assets/images/main-background.png"
-                alt="Barbearia"
-            >
-
+            <img src="../assets/images/main-background.png" alt="Barbearia">
         </div>
 
         <main class="register-content">
 
             <header>
-
-                <span class="brand-name">
-                    ESTILO BARBEARIA
-                </span>
-
+                <span class="brand-name">ESTILO BARBEARIA</span>
                 <h1>Sua cadeira está reservada</h1>
-
             </header>
 
             <nav class="register-tabs">
-
-                <a href="login.php">
-                    Entrar
-                </a>
-
-                <a href="cadastro.php" class="active">
-                    Criar conta
-                </a>
-
+                <a href="login.php">Entrar</a>
+                <a href="cadastro.php" class="active">Criar conta</a>
             </nav>
 
             <?php if ($mensagem !== ''): ?>
-
-                <div
-                    class="mensagem <?= escapar($tipoMensagem) ?>"
-                    role="alert"
-                >
+                <div class="mensagem <?= escapar($tipoMensagem) ?>" role="alert">
                     <?= escapar($mensagem) ?>
 
                     <?php if ($tipoMensagem === 'sucesso'): ?>
-
                         <p style="margin-top: 8px;">
-                            <a href="login.php">
-                                Faça login para acessar sua conta.
-                            </a>
+                            <a href="login.php">Faça login para acessar sua conta.</a>
                         </p>
-
                     <?php endif; ?>
-
                 </div>
-
             <?php endif; ?>
 
             <section class="avatar-section">
-
                 <label>ESCOLHA SEU AVATAR</label>
 
                 <div class="avatar-list">
-
                     <button type="button" class="avatar"></button>
-
-                    <button
-                        type="button"
-                        class="avatar selected"
-                    ></button>
-
+                    <button type="button" class="avatar selected"></button>
                     <button type="button" class="avatar"></button>
-
                     <button type="button" class="avatar"></button>
-
                 </div>
-
             </section>
 
-            <form
-                class="register-form"
-                method="POST"
-                action="cadastro.php"
-            >
+            <form class="register-form" method="POST" action="cadastro.php">
 
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="<?= escapar($_SESSION['csrf_token']) ?>"
-                >
+                <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
 
                 <div class="form-group">
-
-                    <label for="name">
-                        Nome completo
-                    </label>
-
+                    <label for="name">Nome completo</label>
                     <input
                         type="text"
                         id="name"
@@ -424,17 +372,12 @@ function escapar(string $valor): string
                         autocomplete="name"
                         required
                     >
-
                 </div>
 
                 <div class="form-row">
 
                     <div class="form-group">
-
-                        <label for="phone">
-                            Telefone
-                        </label>
-
+                        <label for="phone">Telefone</label>
                         <input
                             type="tel"
                             id="phone"
@@ -444,15 +387,10 @@ function escapar(string $valor): string
                             maxlength="20"
                             autocomplete="tel"
                         >
-
                     </div>
 
                     <div class="form-group">
-
-                        <label for="birth">
-                            Data de nascimento
-                        </label>
-
+                        <label for="birth">Data de nascimento</label>
                         <input
                             type="date"
                             id="birth"
@@ -460,17 +398,12 @@ function escapar(string $valor): string
                             value="<?= escapar($valores['data_nascimento']) ?>"
                             autocomplete="bday"
                         >
-
                     </div>
 
                 </div>
 
                 <div class="form-group">
-
-                    <label for="email">
-                        E-mail
-                    </label>
-
+                    <label for="email">E-mail</label>
                     <input
                         type="email"
                         id="email"
@@ -481,15 +414,10 @@ function escapar(string $valor): string
                         autocomplete="email"
                         required
                     >
-
                 </div>
 
                 <div class="form-group">
-
-                    <label for="password">
-                        Senha
-                    </label>
-
+                    <label for="password">Senha</label>
                     <input
                         type="password"
                         id="password"
@@ -499,35 +427,27 @@ function escapar(string $valor): string
                         autocomplete="new-password"
                         required
                     >
-
                 </div>
 
-                <button
-                    type="submit"
-                    class="submit-button"
-                >
+                <button type="submit" class="submit-button">
                     Criar minha conta
                 </button>
 
             </form>
 
             <footer>
-
                 <p>
                     Ao continuar, você concorda com os Termos de Uso e a
                     <a href="privacidadeConta.html">Política de Privacidade</a>.
                 </p>
 
-                <a href="login.php" class="login-link">
-                    Já tem conta? Entrar
-                </a>
-
+                <a href="login.php" class="login-link">Já tem conta? Entrar</a>
             </footer>
 
         </main>
 
     </div>
 
+  <script src="../js/main.js" defer></script>
 </body>
-
 </html>

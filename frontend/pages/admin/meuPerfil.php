@@ -257,7 +257,7 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
         </nav>
 
         <div class="sidebar-footer">
-            <a href="../index.html" class="footer-button">↩ Voltar ao site</a>
+            <a href="../index.php" class="footer-button">↩ Voltar ao site</a>
             <a href="../logout.php" class="footer-button logout">⇥ Sair da conta</a>
         </div>
     </aside>

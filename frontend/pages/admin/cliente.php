@@ -244,7 +244,7 @@ if (!empty($cliente['data_nascimento'])) {
 <div class="dashboard">
     <aside class="sidebar">
 
-        <a href="../index.html" class="brand">
+        <a href="../index.php" class="brand">
             <div class="brand-icon">✂</div>
 
             <div class="brand-name">
@@ -304,7 +304,7 @@ if (!empty($cliente['data_nascimento'])) {
 
         <div class="sidebar-footer">
 
-            <a href="../index.html" class="footer-button">
+            <a href="../index.php" class="footer-button">
                 ↩ Voltar ao site
             </a>
 

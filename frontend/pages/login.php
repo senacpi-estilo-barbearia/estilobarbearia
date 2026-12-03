@@ -84,26 +84,19 @@ function escapar(string $valor): string
 }
 
 ?>
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-sessao-real="nenhuma">
 
 <head>
-
     <meta charset="UTF-8">
-
+    <script src="../js/navegacao.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login - Estilo Barbearia</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -123,6 +116,7 @@ function escapar(string $valor): string
             background: #080808;
         }
 
+        /* Imagem lateral */
         .login-image {
             width: 32%;
             height: 100vh;
@@ -134,6 +128,7 @@ function escapar(string $valor): string
             object-fit: cover;
         }
 
+        /* Conteúdo principal */
         .login-content {
             flex: 1;
             max-width: 850px;
@@ -144,6 +139,7 @@ function escapar(string $valor): string
             gap: 28px;
         }
 
+        /* Cabeçalho */
         .brand-name {
             color: #E9C664;
             font-size: 13px;
@@ -170,6 +166,7 @@ function escapar(string $valor): string
             line-height: 1.5;
         }
 
+        /* Navegação entre login e cadastro */
         .login-tabs {
             display: flex;
             padding: 5px;
@@ -193,6 +190,7 @@ function escapar(string $valor): string
             font-weight: 700;
         }
 
+        /* Formulário */
         .login-form {
             display: flex;
             flex-direction: column;
@@ -227,6 +225,49 @@ function escapar(string $valor): string
             border-color: #E9C664;
         }
 
+        /* Opções de acesso */
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #999999;
+            font-size: 13px;
+        }
+
+        .remember-me input {
+            accent-color: #E9C664;
+            width: 18px;
+            height: 18px;
+        }
+
+        .forgot-password {
+            color: #E9C664;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .mensagem {
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .mensagem.erro {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid #dc3545;
+            color: #ff8b94;
+        }
+
+        /* Botão de acesso */
         .submit-button {
             width: 100%;
             padding: 14px 22px;
@@ -244,19 +285,7 @@ function escapar(string $valor): string
             background: #D8B653;
         }
 
-        .mensagem {
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 14px;
-            line-height: 20px;
-        }
-
-        .mensagem.erro {
-            background: rgba(220, 53, 69, 0.15);
-            border: 1px solid #dc3545;
-            color: #ff8b94;
-        }
-
+        /* Rodapé */
         .login-footer {
             display: flex;
             flex-direction: column;
@@ -281,8 +310,8 @@ function escapar(string $valor): string
             line-height: 1.5;
         }
 
+        /* Responsividade */
         @media (max-width: 900px) {
-
             .login-image {
                 display: none;
             }
@@ -291,19 +320,21 @@ function escapar(string $valor): string
                 width: 100%;
                 padding: 50px 24px;
             }
-
         }
 
         @media (max-width: 500px) {
-
             .login-header h1 {
                 font-size: 32px;
             }
 
+            .login-options {
+                flex-wrap: wrap;
+            }
         }
-
     </style>
-
+    <link rel="stylesheet" href="../css/animacoes.css">
+    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
+    <script src="../js/animacoes.js"></script>
 </head>
 
 <body>
@@ -312,22 +343,14 @@ function escapar(string $valor): string
 
         <!-- Imagem lateral -->
         <div class="login-image">
-
-            <img
-                src="../assets/images/main-background.png"
-                alt="Interior da barbearia"
-            >
-
+            <img src="../assets/images/main-background.png" alt="Interior da barbearia">
         </div>
 
         <!-- Conteúdo do login -->
         <main class="login-content">
 
             <header class="login-header">
-
-                <span class="brand-name">
-                    ESTILO BARBEARIA
-                </span>
+                <span class="brand-name">ESTILO BARBEARIA</span>
 
                 <h1>Bem-vindo de volta</h1>
 
@@ -335,54 +358,28 @@ function escapar(string $valor): string
                     Entre para acessar seus horários, benefícios e tudo
                     o que preparamos para o seu próximo corte.
                 </p>
-
             </header>
 
             <!-- Navegação -->
             <nav class="login-tabs">
-
-                <a href="login.php" class="active">
-                    Entrar
-                </a>
-
-                <a href="cadastro.php">
-                    Criar conta
-                </a>
-
+                <a href="login.php" class="active">Entrar</a>
+                <a href="cadastro.php">Criar conta</a>
             </nav>
 
             <!-- Mensagens -->
             <?php if ($mensagem !== ''): ?>
-
-                <div
-                    class="mensagem <?= escapar($tipoMensagem) ?>"
-                    role="alert"
-                >
+                <div class="mensagem <?= escapar($tipoMensagem) ?>" role="alert">
                     <?= escapar($mensagem) ?>
                 </div>
-
             <?php endif; ?>
 
             <!-- Formulário -->
-            <form
-                class="login-form"
-                method="POST"
-                action="login.php"
-                id="login-form"
-            >
+            <form class="login-form" id="login-form" method="POST" action="login.php">
 
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="<?= escapar($_SESSION['csrf_token']) ?>"
-                >
+                <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
 
                 <div class="form-group">
-
-                    <label for="email">
-                        E-mail
-                    </label>
-
+                    <label for="email">E-mail</label>
                     <input
                         type="email"
                         id="email"
@@ -393,15 +390,10 @@ function escapar(string $valor): string
                         autocomplete="username"
                         required
                     >
-
                 </div>
 
                 <div class="form-group">
-
-                    <label for="password">
-                        Senha
-                    </label>
-
+                    <label for="password">Senha</label>
                     <input
                         type="password"
                         id="password"
@@ -410,27 +402,35 @@ function escapar(string $valor): string
                         autocomplete="current-password"
                         required
                     >
+                </div>
+
+                <!-- Opções -->
+                <div class="login-options">
+
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember">
+                        Lembrar de mim
+                    </label>
+
+                    <a href="#" class="forgot-password">
+                        Esqueceu a senha?
+                    </a>
 
                 </div>
 
-                <button
-                    type="submit"
-                    class="submit-button"
-                >
-                    Entrar na minha conta
-                </button>
-
             </form>
+
+            <!-- Botão -->
+            <button type="submit" form="login-form" class="submit-button">
+                Entrar na minha conta
+            </button>
 
             <!-- Rodapé -->
             <footer class="login-footer">
 
                 <p>
                     Ainda não tem uma conta?
-
-                    <a href="cadastro.php">
-                        Criar conta
-                    </a>
+                    <a href="cadastro.php">Criar conta</a>
                 </p>
 
                 <p class="terms">
@@ -444,6 +444,7 @@ function escapar(string $valor): string
 
     </div>
 
+  <script src="../js/main.js" defer></script>
 </body>
 
 </html>

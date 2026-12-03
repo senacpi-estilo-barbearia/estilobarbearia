@@ -1,0 +1,972 @@
+/*
+ * Página inicial — seções da landing page.
+ * Referência: Figma › wireframe › "Estilo-Barbearia" (335:5886).
+ * Usa os componentes compartilhados de css/site.css (menu, títulos e rodapé).
+ */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body.home {
+    background: #000000;
+}
+
+.conteiner {
+    width: min(1280px, calc(100% - 160px));
+    margin: 0 auto;
+}
+
+/* Botão de destaque (Rectangle 3 da landing: 256 × 73, ouro 29% e borda interna #FFF9E7) */
+.btn-destaque {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 256px;
+    height: 73px;
+    padding: 0 40px;
+    border-radius: 10px;
+    background: rgba(233, 198, 100, 0.29);
+    box-shadow: inset 0 0 0 2px #fff9e7;
+    color: var(--site-texto);
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.btn-destaque:hover {
+    background: rgba(233, 198, 100, 0.42);
+}
+
+.titulo-espacado {
+    font-family: var(--fonte-titulo);
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 2;
+    letter-spacing: 6.2px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: max(100vh, 720px);
+    padding: 130px 20px 56px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Imagem de fundo em camada própria: permite o zoom discreto de entrada (js/animacoes.js). */
+.hero::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85) 100%),
+        url('../assets/images/main-background.png') center / cover no-repeat;
+    content: '';
+    transform: scale(var(--hero-zoom, 1));
+}
+
+.hero-marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: auto 0;
+}
+
+.hero-marca img {
+    width: 150px;
+    height: auto;
+}
+
+.hero h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 61px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.hero .slogan {
+    margin-top: 12px;
+    font-family: var(--fonte-titulo);
+    font-size: 31px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.hero-acao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 64px;
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+    font-family: var(--fonte-titulo);
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.hero-acao:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================
+   SERVIÇOS
+========================= */
+
+.servicos {
+    background: #0a0a0a;
+}
+
+.servicos-topo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 380px;
+    padding: 64px 20px;
+    background: #000000;
+    text-align: center;
+}
+
+.servicos-topo .rotulo {
+    color: var(--site-ouro);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.servicos-topo h2 {
+    max-width: 800px;
+    font-family: var(--fonte-titulo);
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.servicos-topo p:last-child {
+    max-width: 600px;
+    color: var(--site-suave);
+    font-size: 18px;
+}
+
+.servicos-grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 20px 0 120px;
+    list-style: none;
+}
+
+.servico {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px;
+    border: 1px solid var(--site-borda);
+    border-radius: 12px;
+    background: #161616;
+}
+
+.servico h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+}
+
+.servico .preco {
+    margin-top: 8px;
+    color: var(--site-ouro);
+    font-family: var(--fonte-titulo);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.servico > p {
+    flex: 1;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--site-borda);
+    color: var(--site-suave);
+    font-size: 14px;
+}
+
+.servico-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.duracao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(233, 198, 100, 0.1);
+    color: var(--site-ouro);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.duracao img {
+    width: 16px;
+    height: 16px;
+}
+
+.agendar {
+    padding: 8px 16px;
+    border: 1px solid var(--site-ouro);
+    border-radius: 6px;
+    color: var(--site-ouro);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.agendar:hover {
+    background: var(--site-ouro);
+    color: #121212;
+}
+
+/* =========================
+   COMO FUNCIONA
+========================= */
+
+.como-funciona {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 96px;
+    padding: 64px 20px 96px;
+    background: #000000;
+}
+
+.passos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    width: min(1124px, 100%);
+    list-style: none;
+    counter-reset: passo;
+}
+
+.passo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.passo-numero {
+    display: grid;
+    place-items: center;
+    width: 125px;
+    height: 125px;
+    margin-bottom: 36px;
+    border-radius: 50%;
+    background: #141414;
+    box-shadow: inset 0 0 0 2px #ffffff;
+    font-size: 48px;
+    line-height: 1;
+}
+
+.passo h3 {
+    font-size: 24px;
+    line-height: 2;
+}
+
+.passo p {
+    max-width: 355px;
+    margin-top: 16px;
+    color: #a9a9a9;
+    font-size: 16px;
+    line-height: 2;
+}
+
+/* =========================
+   PLANOS
+========================= */
+
+.planos {
+    padding-bottom: 64px;
+    background: #000000;
+}
+
+.planos-topo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    min-height: 380px;
+    padding: 64px 20px;
+    overflow: hidden;
+    text-align: center;
+    isolation: isolate;
+}
+
+.planos-topo::before {
+    position: absolute;
+    inset: -20px;
+    z-index: -2;
+    background: url('../assets/images/home/planos-fundo.jpg') center / cover no-repeat;
+    filter: blur(6px);
+    content: '';
+}
+
+.planos-topo::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 70%, #000000 100%);
+    content: '';
+}
+
+.planos-topo h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.planos-topo p {
+    max-width: 500px;
+    font-size: 18px;
+}
+
+.planos-grade {
+    display: grid;
+    grid-template-columns: repeat(3, 350px);
+    justify-content: center;
+    gap: 24px;
+    margin-top: 48px;
+    list-style: none;
+}
+
+.plano {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 3px solid var(--plano-borda);
+    border-radius: 24px;
+    background: #000000;
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.4);
+}
+
+.plano--bronze { --plano-borda: rgba(144, 68, 1, 0.76); }
+.plano--prata { --plano-borda: #d9d9d9; }
+.plano--ouro {
+    --plano-borda: #f8c601;
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.4), 0 16px 32px -8px rgba(248, 198, 1, 0.2);
+}
+
+.plano > img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+.plano-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 24px 32px;
+    color: #d9d9d9;
+}
+
+.selo-premium {
+    align-self: flex-start;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #f8c601;
+    color: #000000;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.plano h3 {
+    color: #ffffff;
+    font-family: var(--fonte-titulo);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+}
+
+.plano-chamada {
+    margin-top: -4px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.plano-preco {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    line-height: normal;
+}
+
+.plano-preco span {
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+.plano-preco strong {
+    color: #ffffff;
+    font-family: var(--fonte-titulo);
+    font-size: 56px;
+    font-weight: 700;
+}
+
+.plano-periodo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    line-height: normal;
+}
+
+.plano-periodo span {
+    opacity: 0.7;
+}
+
+.plano-periodo small {
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    font-size: 13px;
+    line-height: normal;
+}
+
+.beneficios li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.beneficios li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.beneficios span {
+    opacity: 0.7;
+}
+
+.beneficios strong {
+    color: #ffffff;
+    text-align: right;
+}
+
+.assinar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    margin-top: auto;
+    border: 1.5px solid var(--assinar-borda);
+    border-radius: 8px;
+    background: var(--assinar-fundo);
+    color: var(--assinar-texto, #ffffff);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.28px;
+    text-transform: uppercase;
+    transition: filter 0.2s;
+}
+
+.assinar:hover {
+    filter: brightness(1.2);
+}
+
+.plano--bronze .assinar { --assinar-fundo: rgba(143, 69, 3, 0.3); --assinar-borda: rgba(143, 69, 3, 0.8); }
+.plano--prata .assinar { --assinar-fundo: rgba(191, 191, 191, 0.15); --assinar-borda: rgba(191, 191, 191, 0.6); }
+.plano--ouro .assinar {
+    --assinar-fundo: #f7c701;
+    --assinar-borda: #f7c701;
+    --assinar-texto: #121212;
+    filter: drop-shadow(0 4px 4px rgba(248, 198, 1, 0.3));
+}
+
+/* =========================
+   EQUIPE
+========================= */
+
+.equipe-home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    padding: 100px 20px;
+    background: #000000;
+}
+
+.equipe-grade {
+    display: grid;
+    grid-template-columns: repeat(4, 280px);
+    justify-content: center;
+    gap: 24px;
+    list-style: none;
+}
+
+.barbeiro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--site-borda);
+    border-radius: 16px;
+    background: #161616;
+}
+
+.barbeiro img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.barbeiro h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.barbeiro p {
+    margin-top: 4px;
+    color: var(--site-ouro);
+    font-size: 14px;
+    line-height: normal;
+}
+
+/* =========================
+   LOCALIZAÇÃO E CONTATO
+========================= */
+
+.local {
+    padding: 64px 64px 180px;
+    background: #080808;
+}
+
+.local h2 {
+    margin-bottom: 36px;
+    font-family: var(--fonte-titulo);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+}
+
+.local-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 780fr) minmax(0, 505fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.mapa {
+    position: relative;
+    height: 620px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #242424;
+}
+
+.mapa > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rota {
+    position: absolute;
+    left: 31px;
+    bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: min(376px, calc(100% - 32px));
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(10, 10, 10, 0.87);
+    font-size: 15px;
+}
+
+.rota a {
+    padding: 14px 22px;
+    border-radius: 8px;
+    background: var(--site-ouro);
+    color: #080808;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+    transition: filter 0.2s;
+}
+
+.rota a:hover {
+    filter: brightness(1.08);
+}
+
+.local-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cartao-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    background: #151515;
+    font-size: 15px;
+    font-style: normal;
+}
+
+.cartao-info h3 {
+    color: var(--site-ouro);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.cartao-info a:hover {
+    color: var(--site-ouro);
+}
+
+.horarios {
+    padding: 27px 5px 24px;
+    border-radius: 10px;
+    background: rgba(217, 217, 217, 0.1);
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    line-height: 2;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.horarios h3 {
+    font-size: 24px;
+}
+
+.horarios ul {
+    margin-top: 10px;
+    font-size: 16px;
+    list-style: none;
+}
+
+.horarios .fechado {
+    margin-top: 10px;
+    color: rgba(233, 198, 100, 0.91);
+    font-size: 20px;
+}
+
+.whatsapp-flutuante {
+    position: fixed;
+    right: 40px;
+    bottom: 36px;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    background: #25d366;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s;
+}
+
+.whatsapp-flutuante:hover {
+    transform: scale(1.06);
+}
+
+.whatsapp-flutuante img {
+    width: 44px;
+    height: 44px;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 1280px) {
+
+    .equipe-grade {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+    }
+
+    .planos-grade {
+        grid-template-columns: repeat(3, minmax(0, 350px));
+        padding: 0 32px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .conteiner {
+        width: calc(100% - 64px);
+    }
+
+    .servicos-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .planos-grade {
+        grid-template-columns: repeat(2, minmax(0, 350px));
+    }
+
+    .local {
+        padding: 56px 32px 140px;
+    }
+
+    .local-grade {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa {
+        height: 460px;
+    }
+}
+
+@media (max-width: 860px) {
+
+    .hero {
+        padding-top: 110px;
+    }
+
+    .hero-marca {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-marca img {
+        width: 120px;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero .slogan {
+        font-size: 22px;
+    }
+
+    .servicos-topo h2 {
+        font-size: 40px;
+    }
+
+    .passos {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .passo-numero {
+        margin-bottom: 20px;
+    }
+
+    .como-funciona {
+        gap: 56px;
+    }
+
+    .planos-topo h2 {
+        font-size: 32px;
+        letter-spacing: 0.14em;
+    }
+}
+
+@media (max-width: 767px) {
+    .conteiner {
+        width: calc(100% - 32px);
+    }
+
+    .servicos-grade {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding-bottom: 72px;
+    }
+
+    .servicos-topo {
+        min-height: 0;
+        padding: 64px 16px 40px;
+    }
+
+    .servico {
+        padding: 22px;
+    }
+
+    .titulo-espacado {
+        font-size: 24px;
+        letter-spacing: 4px;
+        line-height: 1.4;
+    }
+
+    .btn-destaque {
+        min-width: 0;
+        width: 100%;
+        max-width: 320px;
+        height: 64px;
+        font-size: 18px;
+    }
+
+    .planos-grade {
+        grid-template-columns: minmax(0, 380px);
+        padding: 0 16px;
+        margin-top: 24px;
+    }
+
+    .planos-topo {
+        min-height: 300px;
+        gap: 20px;
+    }
+
+    .planos-topo h2 {
+        font-size: 26px;
+    }
+
+    .planos-topo p {
+        font-size: 16px;
+    }
+
+    .equipe-home {
+        gap: 36px;
+        padding: 72px 16px;
+    }
+
+    .equipe-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+    }
+
+    .barbeiro {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .barbeiro img {
+        height: 170px;
+    }
+
+    .barbeiro h3 {
+        font-size: 15px;
+    }
+
+    .barbeiro p {
+        font-size: 12px;
+    }
+
+    .local {
+        padding: 48px 16px 120px;
+    }
+
+    .local h2 {
+        font-size: 28px;
+        margin-bottom: 24px;
+    }
+
+    .mapa {
+        height: 380px;
+    }
+
+    .rota {
+        left: 12px;
+        bottom: 12px;
+        width: calc(100% - 24px);
+        font-size: 14px;
+    }
+
+    .horarios h3 {
+        font-size: 18px;
+    }
+
+    .horarios ul {
+        font-size: 14px;
+    }
+
+    .whatsapp-flutuante {
+        right: 16px;
+        bottom: 16px;
+        width: 56px;
+        height: 56px;
+    }
+
+    .whatsapp-flutuante img {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero .slogan {
+        font-size: 18px;
+    }
+
+    .servicos-topo h2 {
+        font-size: 32px;
+    }
+
+    .servico-rodape {
+        flex-wrap: wrap;
+    }
+
+    .plano-preco strong {
+        font-size: 46px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
