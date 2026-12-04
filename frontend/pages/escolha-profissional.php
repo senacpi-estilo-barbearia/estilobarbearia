@@ -526,7 +526,7 @@
 
                     <img
                         class="professional-image"
-                        src="https://placehold.co/248x260"
+                        src="../assets/images/profissionais/lucas-razor-silva.jpg"
                         alt="Foto de Lucas Silva"
                     >
 
@@ -554,7 +554,7 @@
 
                     <img
                         class="professional-image"
-                        src="https://placehold.co/248x260"
+                        src="../assets/images/profissionais/felipe-santos.jpg"
                         alt="Foto de Felipe Santos"
                     >
 
@@ -582,7 +582,7 @@
 
                     <img
                         class="professional-image"
-                        src="https://placehold.co/248x260"
+                        src="../assets/images/profissionais/rodrigo-lima.jpg"
                         alt="Foto de Rodrigo Lima"
                     >
 
@@ -610,7 +610,7 @@
 
                     <img
                         class="professional-image"
-                        src="https://placehold.co/248x260"
+                        src="../assets/images/profissionais/arthur-souza.jpg"
                         alt="Foto de Arthur Souza"
                     >
 
