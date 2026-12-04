@@ -1,6 +1,7 @@
 <?php
 session_start();
-if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+require_once __DIR__ . '/../../backend/services/auth_guard.php';
+if (!verificarContaSessao('cliente')) {
     header('Location: login.php');
     exit;
 }
@@ -8,6 +9,7 @@ if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cl
 require_once __DIR__ . '/../../backend/models/produto.php';
 require_once __DIR__ . '/../../backend/models/carrinho.php';
 require_once __DIR__ . '/../../backend/services/image_upload_service.php';
+require_once __DIR__ . '/../../frontend/includes/navigation/client_navigation.php';
 
 function loja_e(string $value): string
 {
@@ -39,21 +41,15 @@ $imagemService = new ImageUploadService();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Loja | Estilo Barbearia</title>
     <link rel="stylesheet" href="../css/loja.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/site-responsive.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="shop-shell">
-    <header class="shop-header">
-        <a class="shop-brand" href="rotine.php">ESTILO<br>BARBEARIA</a>
-        <nav aria-label="Navegação da loja">
-            <a class="active" href="loja.php" aria-current="page">Loja</a>
-            <a href="rotine.php">Minha rotina</a>
-            <a href="carrinho.php">Carrinho (<?= (int) $quantidadeCarrinho ?>)</a>
-            <a href="logout.php">Sair</a>
-        </nav>
-    </header>
+<div class="dashboard shop-shell">
+    <?php renderClientNavigation('loja', (string) $_SESSION['usuario']['nome']); ?>
     <main class="shop-content">
         <div class="shop-heading">
             <span class="eyebrow">ESTILO BARBEARIA · PRODUTOS</span>

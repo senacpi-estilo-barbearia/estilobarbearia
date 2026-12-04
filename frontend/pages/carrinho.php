@@ -1,12 +1,14 @@
 <?php
 session_start();
-if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+require_once __DIR__ . '/../../backend/services/auth_guard.php';
+if (!verificarContaSessao('cliente')) {
     header('Location: login.php');
     exit;
 }
 
 require_once __DIR__ . '/../../backend/models/carrinho.php';
 require_once __DIR__ . '/../../backend/services/image_upload_service.php';
+require_once __DIR__ . '/../../frontend/includes/navigation/client_navigation.php';
 
 function carrinho_e(string $value): string
 {
@@ -91,22 +93,15 @@ foreach ($itens as $item) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carrinho | Estilo Barbearia</title>
     <link rel="stylesheet" href="../css/carrinhoCompras.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/site-responsive.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="dashboard">
-    <header class="topbar">
-        <a class="brand" href="loja.php"><h1>ESTILO BARBEARIA</h1><span>PREMIUM BARBER SHOP</span></a>
-        <nav class="menu" aria-label="Navegação da loja">
-            <a href="rotine.php">Minha rotina</a>
-            <a href="loja.php">Loja</a>
-            <a class="active" href="carrinho.php" aria-current="page">Carrinho (<?= (int) $totalUnidades ?>)</a>
-            <a href="meusPedidos.php">Meus pedidos</a>
-        </nav>
-        <div class="user"><span><?= carrinho_e((string) ($_SESSION['usuario']['nome'] ?? 'Cliente')) ?></span></div>
-    </header>
+    <?php renderClientNavigation('carrinho', (string) $_SESSION['usuario']['nome']); ?>
     <main class="content">
         <section class="page-heading">
             <span>[ Sua seleção ]</span>
@@ -153,7 +148,11 @@ foreach ($itens as $item) {
                                 <h2><?= carrinho_e((string) ($item['nome'] ?? 'Produto indisponível')) ?></h2>
                                 <?php if ($produtoAtivo): ?>
                                     <p>Disponível · retirada presencial</p>
-                                    <span class="line-subtotal">Subtotal: R$ <?= number_format(($precoCentavos * $quantidade) / 100, 2, ',', '.') ?></span>
+                                    <dl class="item-values">
+                                        <div><dt>Preço unitário</dt><dd>R$ <?= number_format($precoCentavos / 100, 2, ',', '.') ?></dd></div>
+                                        <div><dt>Quantidade</dt><dd><?= $quantidade ?></dd></div>
+                                        <div><dt>Subtotal</dt><dd>R$ <?= number_format(($precoCentavos * $quantidade) / 100, 2, ',', '.') ?></dd></div>
+                                    </dl>
                                 <?php else: ?>
                                     <p class="unavailable-label">Produto indisponível. Remova-o para continuar.</p>
                                 <?php endif; ?>
@@ -166,7 +165,6 @@ foreach ($itens as $item) {
                                     <span><?= $quantidade ?></span>
                                     <button name="acao" value="adicionar" type="submit" aria-label="Aumentar quantidade">+</button>
                                 </form>
-                                <span class="price">R$ <?= number_format($precoCentavos / 100, 2, ',', '.') ?></span>
                             <?php endif; ?>
                             <form method="POST" action="carrinho.php">
                                 <input type="hidden" name="csrf_token" value="<?= carrinho_e($_SESSION['csrf_token']) ?>">

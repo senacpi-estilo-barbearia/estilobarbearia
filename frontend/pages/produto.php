@@ -1,6 +1,7 @@
 <?php
 session_start();
-if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+require_once __DIR__ . '/../../backend/services/auth_guard.php';
+if (!verificarContaSessao('cliente')) {
     header('Location: login.php');
     exit;
 }

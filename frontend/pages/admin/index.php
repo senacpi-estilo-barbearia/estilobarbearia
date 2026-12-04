@@ -8,7 +8,7 @@ require_once __DIR__ . '/../../../backend/models/produto.php';
 $nomeAdmin = $adminName;
 $inicial = $adminInitial;
 $agendamentosHoje = (new Agendamento())->contarConfirmadosHoje();
-$clientesAtivos = $adminModel->contarClientes();
+$clientesAtivos = $adminModel->contarClientesAtivos();
 $servicosAtivos = (new Servico())->contarAtivos();
 $produtosAtivos = (new Produto())->contarAtivos();
 
@@ -17,141 +17,7 @@ function escapar(string $valor): string
     return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
 }
 
-?>
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-
-    <title>Painel Administrativo | Estilo Barbearia</title>
-
-    <link rel="stylesheet" href="../../css/admin.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
-</head>
-
-<body>
-
-<div class="dashboard">
-
-    <aside class="sidebar">
-
-        <a href="../index.html" class="brand">
-            <div class="brand-icon">✂</div>
-
-            <div class="brand-name">
-                ESTILO<br>BARBEARIA
-            </div>
-        </a>
-
-        <div class="sidebar-section-label">PAINEL</div>
-
-        <nav class="navigation" aria-label="Navegação administrativa">
-
-            <a href="index.php" class="nav-item active" aria-current="page">
-                <span>▦</span>
-                Visão geral
-            </a>
-
-            <a href="agendamentos.php" class="nav-item">
-                <span>▣</span>
-                Agendamentos
-            </a>
-
-            <a href="pedidos.php" class="nav-item">
-                <span>▤</span>
-                Pedidos
-            </a>
-
-            <a href="clientes.php" class="nav-item">
-                <span>♙</span>
-                Clientes
-            </a>
-
-            <a href="servicos.php" class="nav-item">
-                <span>✂</span>
-                Serviços
-            </a>
-
-            <a href="produtos.php" class="nav-item">
-                <span>▤</span>
-                Produtos
-            </a>
-
-            <a href="profissionais.php" class="nav-item">
-                <span>♧</span>
-                Profissionais
-            </a>
-
-        </nav>
-
-        <!-- CONTA -->
-        <div class="sidebar-section-label">CONTA</div>
-
-        <nav class="navigation" aria-label="Configurações da conta">
-
-            <a href="meuPerfil.php" class="nav-item">
-                <span>♙</span>
-                Meu perfil
-            </a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-
-            <a href="../index.html" class="footer-button">
-                ↩ Voltar ao site
-            </a>
-
-            <a href="../logout.php" class="footer-button logout">
-                ⇥ Sair da conta
-            </a>
-
-        </div>
-
-    </aside>
-
-    <main class="main-content">
-
-        <header class="top-header">
-
-            <div>
-                <span class="section-label">ÁREA ADMINISTRATIVA</span>
-                <p class="header-subtitle">Gerenciamento da barbearia</p>
-            </div>
-
-            <div class="user-info">
-
-                <div class="user-avatar-small">
-                    <?php if ($adminPhotoUrl): ?><img src="<?= escapar($adminPhotoUrl) ?>" alt=""><?php else: ?><?= escapar($inicial) ?><?php endif; ?>
-                </div>
-
-                <div class="user-details">
-                    <strong><?= escapar($nomeAdmin) ?></strong>
-                    <span>Administrador</span>
-                </div>
-
-            </div>
-
-        </header>
-
-        <section class="page-title">
-
-            <span class="section-label">VISÃO GERAL</span>
-
-            <h1>Painel administrativo</h1>
-
-            <p>
-                Bem-vindo(a)! Aqui você poderá acompanhar e gerenciar a Estilo Barbearia.
-            </p>
-
-        </section>
+admin_render_header('Painel administrativo', 'inicio', 'Aqui você poderá acompanhar e gerenciar a Estilo Barbearia.'); ?>
 
         <section class="welcome-card">
 
@@ -264,13 +130,4 @@ function escapar(string $valor): string
 
         </section>
 
-        <footer class="page-footer">
-            Estilo Barbearia · Painel administrativo
-        </footer>
-
-    </main>
-
-</div>
-
-</body>
-</html>
+<?php admin_render_footer(); ?>

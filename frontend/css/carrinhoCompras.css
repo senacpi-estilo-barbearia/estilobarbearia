@@ -1,3 +1,5 @@
+@import url("navigation.css");
+
 *,
 *::before,
 *::after {
@@ -83,12 +85,15 @@ body {
 }
 
 .main-grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
   gap: 28px;
+  align-items: start;
 }
 
 .cart-items {
-  width: 406px;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -102,12 +107,18 @@ body {
   display: flex;
   gap: 16px;
   align-items: center;
+  min-width: 0;
 }
 
 .cart-item img {
   width: 116px;
   height: 116px;
+  min-width: 116px;
+  display: block;
   border-radius: 8px;
+  object-fit: cover;
+  object-position: center;
+  overflow: hidden;
 }
 
 .cart-item .details {
@@ -152,7 +163,8 @@ body {
 }
 
 .summary {
-  width: 380px;
+  width: 100%;
+  min-width: 0;
   background: #151515;
   padding: 24px;
   border-radius: 12px;
@@ -262,6 +274,30 @@ body {
   text-align: center;
 }
 
+.item-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.item-values div {
+  min-width: 0;
+}
+
+.item-values dt {
+  color: #999999;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.item-values dd {
+  margin: 3px 0 0;
+  color: #E9C664;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .cart-link-button {
   display: block;
   margin: 18px 0 12px;
@@ -314,7 +350,7 @@ body {
   }
 
   .main-grid {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   .cart-items,
@@ -336,14 +372,36 @@ body {
 
   .cart-item {
     align-items: flex-start;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .cart-item img,
+  .cart-image-placeholder {
+    width: 88px;
+    height: 88px;
+    min-width: 88px;
   }
 
   .cart-item .details {
-    min-width: calc(100% - 140px);
+    min-width: 0;
   }
 
   .cart-item .quantity {
-    margin-left: 132px;
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 0;
+  }
+
+  .cart-item > form:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cart-item .remove-item {
+    width: 100%;
+  }
+
+  .item-values {
+    grid-template-columns: 1fr;
   }
 }

@@ -4,16 +4,11 @@ session_start();
 
 require_once __DIR__ . '/../../backend/models/usuario.php';
 require_once __DIR__ . '/../../backend/services/image_upload_service.php';
+require_once __DIR__ . '/../../backend/services/auth_guard.php';
+require_once __DIR__ . '/../../frontend/includes/navigation/client_navigation.php';
 
-// Verificar autenticação
-if (!isset($_SESSION['usuario'])) {
+if (!verificarContaSessao('cliente')) {
     header('Location: login.php');
-    exit;
-}
-
-// Esta página é destinada aos clientes
-if ($_SESSION['usuario']['tipo'] !== 'cliente') {
-    header('Location: admin/index.php');
     exit;
 }
 
@@ -121,6 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'nome_usuario' => trim($_POST['nome_usuario'] ?? ''),
             'email' => strtolower(trim($_POST['email'] ?? '')),
             'telefone' => trim($_POST['telefone'] ?? ''),
+            'cpf' => Usuario::normalizarCpf(trim($_POST['cpf'] ?? '')),
             'data_nascimento' => trim($_POST['data_nascimento'] ?? '')
         ];
 
@@ -133,6 +129,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!filter_var($dados['email'], FILTER_VALIDATE_EMAIL)) {
 
             $mensagem = 'Informe um e-mail válido.';
+
+        } elseif (!Usuario::cpfValido($dados['cpf'])) {
+
+            $mensagem = 'Informe um CPF válido.';
 
         // Validar nome de usuário
         } elseif (
@@ -171,6 +171,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $mensagem = 'Este e-mail já está sendo utilizado por outra conta.';
 
             } else {
+                $cpfExistente = $usuarioModel->buscarPorCpf($dados['cpf']);
+                if ($cpfExistente && (int) $cpfExistente['id'] !== $idUsuario) {
+                    $mensagem = 'Este CPF já está sendo utilizado por outra conta.';
+                } else {
 
                 try {
 
@@ -197,6 +201,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $mensagem = 'Não foi possível atualizar seus dados. Verifique se o nome de usuário já está sendo utilizado.';
                     $tipoMensagem = 'erro';
 
+                } catch (DomainException | InvalidArgumentException $e) {
+
+                    // Dados de domínio inválidos ou já em uso: não expõe detalhes internos.
+                    $mensagem = $e->getMessage();
+                    $tipoMensagem = 'erro';
+
+                }
                 }
 
             }
@@ -215,6 +226,7 @@ $nomeUsuario = $usuario['nome_usuario'] ?? '';
 $email = $usuario['email'];
 $telefone = $usuario['telefone'] ?? '';
 $nascimento = $usuario['data_nascimento'] ?? '';
+$cpf = $usuario['cpf'] ?? '';
 
 $inicial = function_exists('mb_substr')
     ? mb_strtoupper(mb_substr($nome, 0, 1, 'UTF-8'), 'UTF-8')
@@ -235,6 +247,8 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
     <title>Estilo Barbearia | Meu Perfil</title>
 
     <link rel="stylesheet" href="../css/meuPerfil.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/site-responsive.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -271,90 +285,7 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 <div class="dashboard">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="brand">
-
-            <div class="brand-icon">✂</div>
-
-            <div class="brand-name">
-                ESTILO<br>BARBEARIA
-            </div>
-
-        </div>
-
-        <nav class="navigation">
-
-            <a href="rotine.php" class="nav-item">
-                <span>▦</span>
-                Minha rotina
-            </a>
-
-            <a href="meuPerfil.php" class="nav-item active">
-                <span>♙</span>
-                Meu perfil
-            </a>
-
-            <a href="meusAgendamentos.php" class="nav-item">
-                <span>▣</span>
-                Meus agendamentos
-            </a>
-
-            <a href="loja.php" class="nav-item">
-                <span>▤</span>
-                Loja
-            </a>
-
-            <a href="meusPedidos.php" class="nav-item">
-                <span>▤</span>
-                Meus pedidos
-            </a>
-
-            <span class="nav-item disabled" aria-disabled="true" title="Funcionalidade ainda não implementada">
-                <span>⌖</span>
-                Endereços
-            </span>
-
-            <a href="meu-plano.html" class="nav-item">
-                <span>▱</span>
-                Meu plano
-            </a>
-
-            <a href="pontuacao.html" class="nav-item">
-                <span>♜</span>
-                Pontuação
-            </a>
-
-            <a href="seguranca.html" class="nav-item">
-                <span>♧</span>
-                Segurança
-            </a>
-
-            <a href="notificacao.html" class="nav-item">
-                <span>♧</span>
-                Notificações
-            </a>
-
-            <a href="privacidadeConta.html" class="nav-item">
-                <span>▧</span>
-                Privacidade e conta
-            </a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-
-            <a href="index.html" class="footer-button">
-                ↩ Voltar ao início
-            </a>
-
-            <a href="logout.php" class="footer-button logout">
-                ⇥ Sair da conta
-            </a>
-
-        </div>
-
-    </aside>
+    <?php renderClientNavigation('perfil', (string) $_SESSION['usuario']['nome']); ?>
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
@@ -574,6 +505,20 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
                         autocomplete="bday"
                     >
 
+                </div>
+
+                <div class="form-group">
+                    <label for="cpf">CPF</label>
+                    <input
+                        type="text"
+                        id="cpf"
+                        name="cpf"
+                        value="<?= escapar($cpf) ?>"
+                        placeholder="000.000.000-00"
+                        maxlength="14"
+                        inputmode="numeric"
+                        required
+                    >
                 </div>
 
                 <div class="form-notice">

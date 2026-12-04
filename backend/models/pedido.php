@@ -4,6 +4,8 @@ require_once __DIR__ . '/../config/connection.database.php';
 
 class Pedido
 {
+    public const PAGAMENTO = 'na_retirada';
+
     public const STATUS = [
         'pendente' => 'Pendente',
         'em_preparacao' => 'Em preparação',
@@ -101,6 +103,16 @@ class Pedido
 
             $stmt = $this->pdo->prepare("DELETE FROM carrinho_itens WHERE usuario_id = :usuario_id");
             $stmt->execute([':usuario_id' => $usuarioId]);
+            $stmt = $this->pdo->prepare(
+                "INSERT INTO usuario_notificacoes
+                 (usuario_id, tipo, titulo, mensagem)
+                 VALUES (:usuario_id, 'pedido', :titulo, :mensagem)"
+            );
+            $stmt->execute([
+                ':usuario_id' => $usuarioId,
+                ':titulo' => 'Pedido recebido',
+                ':mensagem' => "Seu pedido #{$pedidoId} foi registrado e aguarda preparação para retirada."
+            ]);
             $this->pdo->commit();
             return $pedidoId;
         } catch (PDOException $e) {
@@ -217,6 +229,63 @@ class Pedido
 
             $stmt = $this->pdo->prepare("UPDATE pedidos SET status = :status WHERE id = :id");
             $stmt->execute([':status' => $novoStatus, ':id' => $pedidoId]);
+            $stmt = $this->pdo->prepare(
+                "INSERT INTO usuario_notificacoes
+                 (usuario_id, tipo, titulo, mensagem)
+                 SELECT usuario_id, 'pedido', 'Pedido atualizado',
+                        CONCAT('Seu pedido #', id, ' foi atualizado para: ', :status)
+                 FROM pedidos WHERE id = :id"
+            );
+            $stmt->execute([':status' => self::STATUS[$novoStatus], ':id' => $pedidoId]);
+            $this->pdo->commit();
+            return true;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
+    }
+
+    public function confirmarPagamento(int $pedidoId): bool
+    {
+        $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare(
+                "SELECT usuario_id, status, status_pagamento
+                 FROM pedidos WHERE id = :id FOR UPDATE"
+            );
+            $stmt->execute([':id' => $pedidoId]);
+            $pedido = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (
+                !$pedido ||
+                $pedido['status'] !== 'concluido' ||
+                $pedido['status_pagamento'] === 'pago'
+            ) {
+                $this->pdo->rollBack();
+                return false;
+            }
+            $stmt = $this->pdo->prepare(
+                "UPDATE pedidos SET status_pagamento = 'pago'
+                 WHERE id = :id AND status = 'concluido'"
+            );
+            $stmt->execute([':id' => $pedidoId]);
+            if ($stmt->rowCount() !== 1) {
+                $this->pdo->rollBack();
+                return false;
+            }
+            $stmt = $this->pdo->prepare(
+                "INSERT INTO usuario_notificacoes
+                 (usuario_id, tipo, titulo, mensagem)
+                 VALUES (:usuario_id, 'pedido', 'Pagamento confirmado',
+                         CONCAT('O pagamento do pedido #', :pedido_id, ' foi confirmado na retirada.'))"
+            );
+            $stmt->execute([
+                ':usuario_id' => (int) $pedido['usuario_id'],
+                ':pedido_id' => $pedidoId
+            ]);
+            require_once __DIR__ . '/fidelidade.php';
+            (new Fidelidade())->creditarConclusaoPedido((int) $pedido['usuario_id'], $pedidoId);
             $this->pdo->commit();
             return true;
         } catch (Throwable $e) {

@@ -1,7 +1,8 @@
 <?php
 
 session_start();
-if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+require_once __DIR__ . '/../../backend/services/auth_guard.php';
+if (!verificarContaSessao('cliente')) {
     header('Location: login.php');
     exit;
 }
@@ -9,6 +10,7 @@ if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cl
 require_once __DIR__ . '/../../backend/models/agendamento.php';
 require_once __DIR__ . '/../../backend/models/profissional.php';
 require_once __DIR__ . '/../../backend/models/produto.php';
+require_once __DIR__ . '/../../frontend/includes/navigation/client_navigation.php';
 
 function escapar(string $valor): string
 {
@@ -62,37 +64,15 @@ $produtos = array_values(array_filter(
     <meta name="robots" content="noindex, nofollow">
     <title>Minha rotina | Estilo Barbearia</title>
     <link rel="stylesheet" href="../css/rotine.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/site-responsive.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="dashboard">
-    <aside class="sidebar">
-        <div class="brand">
-            <div class="brand-icon">✂</div>
-            <div class="brand-name">ESTILO<br>BARBEARIA</div>
-        </div>
-
-        <nav class="navigation" aria-label="Navegação da conta">
-            <a href="rotine.php" class="nav-item active" aria-current="page"><span>▦</span>Minha rotina</a>
-            <a href="meuPerfil.php" class="nav-item"><span>♙</span>Meu perfil</a>
-            <a href="meusAgendamentos.php" class="nav-item"><span>▣</span>Meus agendamentos</a>
-            <a href="loja.php" class="nav-item"><span>▤</span>Loja</a>
-            <a href="meusPedidos.php" class="nav-item"><span>▤</span>Meus pedidos</a>
-            <span class="nav-item disabled" aria-disabled="true" title="Funcionalidade ainda não implementada"><span>⌖</span>Endereços</span>
-            <a href="meu-plano.html" class="nav-item"><span>▱</span>Meu plano</a>
-            <a href="pontuacao.html" class="nav-item"><span>♜</span>Pontuação</a>
-            <a href="seguranca.html" class="nav-item"><span>♧</span>Segurança</a>
-            <a href="notificacao.html" class="nav-item"><span>♧</span>Notificações</a>
-            <a href="privacidadeConta.html" class="nav-item"><span>▧</span>Privacidade e conta</a>
-        </nav>
-
-        <div class="sidebar-footer">
-            <a href="index.html" class="footer-button">↩ Voltar ao início</a>
-            <a href="logout.php" class="footer-button logout">⇥ Sair da conta</a>
-        </div>
-    </aside>
+    <?php renderClientNavigation('rotine', (string) $_SESSION['usuario']['nome']); ?>
 
     <main class="main-content">
         <header class="page-header">

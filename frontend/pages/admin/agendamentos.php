@@ -23,9 +23,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
         $status = (string) ($_POST['status'] ?? '');
-        if (!$id || !in_array($status, ['cancelado', 'concluido'], true)) {
+        $acao = (string) ($_POST['acao'] ?? '');
+        if ($acao === 'reagendar' && $id) {
+            try {
+                $ok = $model->reagendarAdmin(
+                    $id,
+                    trim((string) ($_POST['nova_data'] ?? '')),
+                    trim((string) ($_POST['nova_hora'] ?? '')),
+                    (int) ($_SESSION['usuario']['id'] ?? 0)
+                );
+                admin_flash($ok ? 'success' : 'error', $ok ? 'Agendamento reagendado.' : 'Não foi possível reagendar. Verifique a disponibilidade.');
+            } catch (DomainException | InvalidArgumentException | RuntimeException $e) {
+                admin_flash('error', $e->getMessage());
+            }
+        } elseif (!$id || !in_array($status, ['cancelado', 'concluido'], true)) {
             admin_flash('error', 'Ação ou agendamento inválido.');
-        } elseif ($model->atualizarStatusAdmin($id, $status)) {
+        } elseif ($model->atualizarStatusAdmin($id, $status, (int) ($_SESSION['usuario']['id'] ?? 0))) {
             admin_flash('success', $status === 'cancelado' ? 'Agendamento cancelado.' : 'Atendimento marcado como concluído.');
         } else {
             admin_flash('error', $status === 'concluido'
@@ -102,6 +115,14 @@ admin_render_header('Agendamentos', 'agendamentos', 'Consulte a agenda e atualiz
                                     <input type="hidden" name="id" value="<?= (int) $agendamento['id'] ?>">
                                     <input type="hidden" name="status" value="cancelado">
                                     <button class="danger" type="submit">Cancelar</button>
+                                </form>
+                                <form class="admin-inline-form" method="POST">
+                                    <input type="hidden" name="csrf_token" value="<?= admin_e($_SESSION['csrf_token']) ?>">
+                                    <input type="hidden" name="id" value="<?= (int) $agendamento['id'] ?>">
+                                    <input type="hidden" name="acao" value="reagendar">
+                                    <input type="date" name="nova_data" required>
+                                    <input type="time" name="nova_hora" required step="1800">
+                                    <button type="submit">Reagendar</button>
                                 </form>
                             </div>
                         <?php else: ?>

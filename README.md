@@ -104,7 +104,7 @@ As funcionalidades estão divididas entre recursos previstos para a aplicação 
 - Loja autenticada com carrinho persistido por cliente, finalização transacional e consulta de pedidos pelo cliente e pela administração.
 - Upload de imagens de perfil e de produtos com validação de formato e tamanho.
 
-Como evoluções, ainda podem ser avaliadas a configuração de expediente por profissional, a seleção de múltiplos serviços por agendamento e a integração de pagamentos on-line. Os pedidos registram snapshots dos produtos e não processam pagamentos.
+O sistema permite configurar múltiplos períodos de expediente por profissional, cadastrar folgas e bloqueios e selecionar múltiplos serviços por agendamento. Os pedidos registram snapshots dos produtos e seguem pagamento presencial na retirada, sem integração de pagamento on-line.
 
 
 ## 📋 Regras de negócio
@@ -351,15 +351,28 @@ A camada de persistência da aplicação será desenvolvida utilizando MySQL.
 
 A modelagem deverá considerar as principais entidades necessárias para o funcionamento da barbearia.
 
-### Entidades previstas
+### Entidades principais
 
-| Entidade          | Responsabilidade                                               |
-| ----------------- | -------------------------------------------------------------- |
-| **Clientes**      | Armazenar os dados cadastrais dos clientes.                    |
-| **Profissionais** | Armazenar as informações dos profissionais da barbearia.       |
-| **Serviços**      | Registrar os serviços oferecidos pelo estabelecimento.         |
-| **Agendamentos**  | Armazenar os atendimentos solicitados pelos clientes.          |
-| **Usuários**      | Gerenciar os acessos ao sistema, conforme os perfis definidos. |
+| Entidade | Responsabilidade |
+| --- | --- |
+| **usuarios** | Cadastro, autenticação, CPF, perfil e status da conta. |
+| **servicos** | Catálogo de serviços com preço, duração e disponibilidade. |
+| **profissionais** | Equipe, especialidades e vínculo com serviços. |
+| **profissional_expedientes** | Dias e horários de atendimento de cada profissional. |
+| **agendamentos** | Atendimento reservado por cliente e profissional. |
+| **agendamento_servicos** | Serviços associados a um agendamento e seus snapshots. |
+| **produtos** | Produtos disponíveis para pedido e retirada. |
+| **carrinho_itens** | Itens persistidos no carrinho por cliente. |
+| **pedidos** | Pedido criado sem pagamento online e fluxo de retirada. |
+| **pedido_itens** | Produtos, quantidades e valores registrados no pedido. |
+| **usuario_enderecos** | Endereços cadastrados pelo cliente. |
+| **usuario_preferencias** | Preferências de privacidade e uso de dados. |
+| **usuario_notificacoes** | Notificações internas da conta. |
+| **planos** | Planos Bronze, Prata e Ouro e seus benefícios. |
+| **cliente_planos** | Plano atual associado ao cliente. |
+| **pontos_saldo** | Saldo atual de pontos do cliente. |
+| **pontos_historico** | Créditos, débitos e ajustes de pontos. |
+| **planos_resgates** | Solicitações de mudança de plano por pontos. |
 
 
 ### Ferramentas de banco de dados
@@ -369,7 +382,15 @@ A modelagem deverá considerar as principais entidades necessárias para o funci
 - **XAMPP:** ambiente local para execução dos serviços necessários ao desenvolvimento.
 
 
-> A estrutura definitiva do banco deverá ser documentada após a validação da modelagem pela equipe.
+### Relacionamentos essenciais
+
+- `usuarios` possui vários `agendamentos`, `pedidos`, `enderecos`, preferências e notificações.
+- `profissionais` realiza vários `servicos`, com vínculo em `profissional_servicos`.
+- `profissional_expedientes` define os horários por dia da semana.
+- `agendamentos` possui um ou mais registros em `agendamento_servicos`.
+- `pedidos` possui um ou mais `pedido_itens`.
+- `usuarios` possui itens persistidos em `carrinho_itens`.
+- Os produtos são removidos logicamente da venda ao serem marcados como inativos.
 
 ## 📐 Diretrizes de desenvolvimento
 Esta seção estabelece orientações iniciais para manter a consistência do código durante o desenvolvimento.
@@ -481,17 +502,29 @@ code .
 
 ### 4. Execução do sistema
 1. Inicie o Apache e o MySQL pelo XAMPP.
-2. Crie o banco de dados `estilobarbearia` no phpMyAdmin.
-3. Confira as credenciais em `backend/config/connection.database.php`.
-4. No terminal, a partir da raiz do projeto, aplique as migrações:
+2. Copie `.env.example` para `.env` na raiz do projeto e configure `DB_HOST`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`. Os padrões do XAMPP são `localhost`, `estilobarbearia`, `root` e senha vazia.
+3. Crie o banco `estilobarbearia` no phpMyAdmin ou execute `CREATE DATABASE estilobarbearia CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`.
+4. Confirme que `backend/config/connection.database.php` existe e é versionado; não coloque credenciais reais nesse arquivo.
+5. No terminal, a partir da raiz do projeto, aplique as migrações:
 
    ```powershell
    C:\xampp\php\php.exe backend\migrations\apply.php
    ```
 
-   O script aplica `003_produtos_detalhes.sql` (descrição e imagem do produto) e `004_carrinho_pedidos.sql` (carrinho persistente, pedidos e itens). As migrações podem ser executadas novamente com segurança.
+   O script aplica todas as migrations de `000` até `012`, em ordem. Não execute migrations contra dados de produção sem uma cópia e validação prévia.
 
 5. Acesse `http://localhost/estilobarbearia/frontend/pages/index.html` e entre com uma conta de cliente para abrir a loja. Na administração, produtos podem receber descrição, URL HTTPS ou uma imagem enviada. Clientes e administradores podem enviar uma foto no próprio perfil. Uploads aceitam JPG, PNG e WEBP de até 5 MB; conceda ao Apache permissão de escrita na pasta `frontend/uploads`.
+
+Opcionalmente, crie um arquivo `.env` na raiz do projeto com `DB_HOST`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`. Consulte `.env.example`. O arquivo `.env` não deve ser enviado ao Git.
+
+### Agenda profissional
+
+- O painel administrativo permite cadastrar múltiplos períodos de expediente por dia.
+- Folgas e bloqueios são gerenciados em `frontend/pages/admin/agenda_profissional.php`.
+- Alterações são bloqueadas pelo backend quando existem agendamentos confirmados em conflito.
+- Agendamentos novos e reagendamentos pelo cliente respeitam o horizonte centralizado de 60 dias em `backend/config/agendamento.config.php`.
+- Cancelamentos e reagendamentos pelo cliente exigem pelo menos duas horas de antecedência.
+- Reagendamento administrativo não exige antecedência do cliente, mas continua limitado à disponibilidade real do profissional.
 
 Para entrar no painel administrativo, crie uma conta pela tela de cadastro e, no phpMyAdmin, conceda o perfil administrativo somente a uma conta autorizada:
 
@@ -537,29 +570,38 @@ Evite trabalhar diretamente na branch `main` quando a equipe estiver utilizando 
 
 ### Documentação
 
-- [ ] Revisar e validar as informações deste README.
-- [ ] Atualizar as versões das tecnologias utilizadas.
-- [ ] Adicionar capturas de tela da interface atual.
-- [ ] Documentar a arquitetura definitiva da aplicação.
-- [ ] Completar as instruções locais com solução de problemas e capturas do ambiente.
+- [x] Revisar e validar as informações deste README.
+- [x] Atualizar as informações principais das tecnologias utilizadas.
+- [ ] Adicionar capturas de tela da interface atual antes da apresentação.
+- [x] Documentar a arquitetura definitiva da aplicação.
+- [x] Completar instruções locais básicas e documentar credenciais via `.env.example`.
 
 ### Front-end
 
-- [ ] Consolidar a estrutura das páginas.
-- [ ] Revisar a responsividade das interfaces.
-- [ ] Validar a navegação entre as páginas.
-- [ ] Revisar a organização dos arquivos CSS e JavaScript.
+- [x] Consolidar as principais estruturas das páginas.
+- [x] Revisar a responsividade das interfaces principais.
+- [x] Validar e corrigir links vazios das páginas integradas.
+- [x] Organizar o CSS responsivo compartilhado.
 
 ### Back-end
 
-- [ ] Testar os fluxos de cadastro, agendamento e administração com Apache e MySQL.
-- [ ] Avaliar expediente configurável por profissional e agendamento com múltiplos serviços.
-- [ ] Avaliar a integração de pedidos e pagamentos, caso entre no escopo.
+- [x] Testar os fluxos de cadastro, agendamento e administração com Apache e MySQL.
+- [x] Implementar expediente configurável por profissional e agendamento com múltiplos serviços.
+- [x] Implementar pedidos para preparação e retirada presencial, sem pagamento online.
 
 ### Banco de dados
 
-- [ ] Atualizar e validar o MER/DER com as tabelas de catálogo e os vínculos profissional-serviço.
-- [ ] Validar migrações em uma instalação limpa e em uma base com dados existentes.
+- [x] Atualizar a documentação dos registros, tabelas e vínculos principais.
+- [x] Validar migrações em uma base com dados existentes.
+- [x] Validar estrutura de banco em uma instalação limpa.
+
+### Fidelidade
+
+- [x] Criar planos Bronze, Prata e Ouro.
+- [x] Associar um plano ao cadastro do cliente.
+- [x] Conceder pontos por agendamentos e pedidos concluídos.
+- [x] Permitir solicitação de plano com pontos.
+- [x] Validar solicitações no painel administrativo.
 
 ### Inteligência artificial
 

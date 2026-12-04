@@ -1,6 +1,7 @@
 <?php
 session_start();
-if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+require_once __DIR__ . '/../../backend/services/auth_guard.php';
+if (!verificarContaSessao('cliente')) {
     header('Location: login.php');
     exit;
 }
@@ -36,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $pedidoId = (new Pedido())->criarDoCarrinho($usuarioId, $chave);
             $_SESSION['checkout_idempotencia'] = bin2hex(random_bytes(32));
-            $_SESSION['order_flash'] = 'Pedido criado. O pagamento não foi processado; a retirada é presencial.';
+            $_SESSION['order_flash'] = 'Pedido criado! Ele será preparado para retirada na barbearia. O pagamento será feito no local.';
             header('Location: meusPedidos.php?id=' . $pedidoId);
             exit;
         } catch (DomainException | InvalidArgumentException $e) {
@@ -78,6 +79,7 @@ foreach ($itens as $item) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Revisar pedido | Estilo Barbearia</title>
     <link rel="stylesheet" href="../css/loja.css">
+    <link rel="stylesheet" href="../css/site-responsive.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
@@ -97,7 +99,7 @@ foreach ($itens as $item) {
         <div class="shop-heading">
             <span class="eyebrow">CONFIRMAÇÃO</span>
             <h1>Revise seu pedido</h1>
-            <p>Confira produtos, quantidades e valores. O total será recalculado no servidor antes da gravação.</p>
+            <p>Confira produtos, quantidades e valores. Depois confirme o pedido para preparação e retirada na barbearia.</p>
         </div>
         <?php if ($mensagem !== ''): ?>
             <div class="shop-message error" role="alert"><?= checkout_e($mensagem) ?></div>
@@ -131,19 +133,19 @@ foreach ($itens as $item) {
                     <h2>Resumo do pedido</h2>
                     <p><span>Quantidade de itens</span><strong><?= (int) $totalUnidades ?></strong></p>
                     <p class="summary-total"><span>Total</span><strong>R$ <?= number_format($totalCentavos / 100, 2, ',', '.') ?></strong></p>
-                    <p class="pickup-copy">Retirada presencial na barbearia. Pagamento não é processado pelo sistema nesta etapa.</p>
+                    <p class="pickup-copy">Preparação e retirada na barbearia. Não há entrega. O pagamento será realizado no local da retirada.</p>
                     <form method="POST" action="checkout.php">
                         <input type="hidden" name="csrf_token" value="<?= checkout_e($_SESSION['csrf_token']) ?>">
                         <input type="hidden" name="chave_idempotencia" value="<?= checkout_e($_SESSION['checkout_idempotencia']) ?>">
                         <label class="checkout-confirm"><input type="checkbox" name="confirmar" value="1" required> Confirmo os produtos e quantidades acima.</label>
-                        <button class="primary-button" type="submit">Criar pedido</button>
+                        <button class="primary-button" type="submit">Confirmar pedido para retirada</button>
                     </form>
                     <a class="text-button" href="carrinho.php">Voltar e alterar o carrinho</a>
                 </aside>
             </section>
         <?php endif; ?>
     </main>
-    <footer class="shop-footer">Estilo Barbearia · Pagamento não integrado</footer>
+    <footer class="shop-footer">Estilo Barbearia · Retirada presencial</footer>
 </div>
 </body>
 </html>

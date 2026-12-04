@@ -1,11 +1,13 @@
 <?php
 session_start();
-if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+require_once __DIR__ . '/../../backend/services/auth_guard.php';
+if (!verificarContaSessao('cliente')) {
     header('Location: login.php');
     exit;
 }
 
 require_once __DIR__ . '/../../backend/models/pedido.php';
+require_once __DIR__ . '/../../frontend/includes/navigation/client_navigation.php';
 
 function pedidos_e(string $value): string
 {
@@ -53,24 +55,13 @@ $inicial = function_exists('mb_substr')
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meus pedidos | Estilo Barbearia</title>
     <link rel="stylesheet" href="../css/meusPedidos.css">
+    <link rel="stylesheet" href="../css/navigation.css">
+    <link rel="stylesheet" href="../css/site-responsive.css">
     <link href="https://fonts.googleapis.com/css2?family=Kadwa:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="dashboard">
-    <aside class="sidebar">
-        <div class="brand"><div class="brand-icon">✂</div><div>ESTILO<br>BARBEARIA</div></div>
-        <nav class="menu" aria-label="Navegação da conta">
-            <a href="rotine.php">◷ <span>Minha rotina</span></a>
-            <a href="meuPerfil.php">♙ <span>Meu perfil</span></a>
-            <a href="meusAgendamentos.php">▣ <span>Meus agendamentos</span></a>
-            <a href="loja.php">▤ <span>Loja</span></a>
-            <a class="active" href="meusPedidos.php" aria-current="page">▤ <span>Meus pedidos</span></a>
-        </nav>
-        <div class="sidebar-footer">
-            <a class="home-button" href="index.html">⌂ <span>Voltar ao início</span></a>
-            <a class="logout-button" href="logout.php">⇥ <span>Sair da conta</span></a>
-        </div>
-    </aside>
+    <?php renderClientNavigation('pedidos', (string) $_SESSION['usuario']['nome']); ?>
     <main class="content">
         <header class="topbar">
             <span class="breadcrumb">[ SUA CONTA ]</span>
@@ -102,7 +93,10 @@ $inicial = function_exists('mb_substr')
                     <?php endforeach; ?>
                 </div>
                 <div class="order-total"><span>Total</span><strong>R$ <?= number_format((float) $pedido['total'], 2, ',', '.') ?></strong></div>
-                <p class="payment-note">Pagamento: pendente. Nenhum pagamento on-line foi processado.</p>
+                <p class="payment-note"><?= $pedido['status_pagamento'] === 'pago'
+                    ? 'Pagamento confirmado na retirada.'
+                    : 'Pagamento pendente — será realizado na retirada presencial na barbearia.' ?>
+                </p>
                 <a class="back-orders" href="meusPedidos.php">← Voltar aos meus pedidos</a>
             </section>
         <?php elseif (!$pedidos): ?>

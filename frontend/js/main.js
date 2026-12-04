@@ -5,8 +5,10 @@
   const paginas = {
     'minha rotina': 'rotine.php', 'meu perfil': 'meuPerfil.php',
     'meus agendamentos': 'meusAgendamentos.php', 'meus pedidos': 'meusPedidos.php',
-    'segurança': 'seguranca.html', 'notificações': 'notificacao.html',
-    'privacidade e conta': 'privacidadeConta.html'
+    'segurança': 'seguranca.php', 'notificações': 'notificacao.php',
+    'privacidade e conta': 'privacidadeConta.php',
+    'endereços': 'enderecos.php', 'meu plano': 'meu-plano.php',
+    'pontuação': 'pontuacao.php'
   };
   const nomes = Object.keys(paginas).sort((a, b) => b.length - a.length);
   const texto = (el) => (el.textContent || '').trim().toLocaleLowerCase('pt-BR');
@@ -33,25 +35,6 @@
   });
 
   const notificar = (mensagem) => window.alert(mensagem);
-  const botoes = (seletor, mensagem) => document.querySelectorAll(seletor).forEach((botao) => {
-    botao.addEventListener('click', (event) => { event.preventDefault(); notificar(mensagem); });
-  });
-
-  botoes('.save-button, .btn-primary', 'Preferências registradas nesta demonstração.');
-  botoes('.secondary-button', 'A solicitação de dados estará disponível quando o serviço de conta for implementado.');
-  botoes('.danger-zone button', 'A exclusão de conta requer confirmação e integração com o serviço de conta.');
-  botoes('.details-button, .card-button', 'Os detalhes serão exibidos quando houver dados conectados à conta.');
-  botoes('.reschedule-button, .cancel-button', 'Esta ação estará disponível quando o agendamento estiver conectado ao sistema.');
-  botoes('.shop-button', 'A loja ainda não está conectada.');
-
-  const busca = document.querySelector('.search-button');
-  if (busca) busca.addEventListener('click', () => {
-    const campo = document.querySelector('.search-bar input');
-    const resultado = document.querySelector('.no-results');
-    if (resultado) resultado.textContent = campo && campo.value.trim()
-      ? 'Consulta indisponível: os pedidos ainda não estão conectados ao sistema.'
-      : 'Digite o número do pedido para consultar.';
-  });
 
   document.querySelectorAll('.quantity').forEach((grupo) => {
     const botoesQuantidade = grupo.querySelectorAll('button');

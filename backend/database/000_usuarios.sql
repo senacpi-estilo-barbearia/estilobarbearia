@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     nome_usuario VARCHAR(50) DEFAULT NULL,
     telefone VARCHAR(20) DEFAULT NULL,
     data_nascimento DATE DEFAULT NULL,
+    cpf CHAR(11) DEFAULT NULL,
     email VARCHAR(191) NOT NULL,
     senha_hash VARCHAR(255) NOT NULL,
     tipo ENUM('cliente', 'admin') NOT NULL DEFAULT 'cliente',

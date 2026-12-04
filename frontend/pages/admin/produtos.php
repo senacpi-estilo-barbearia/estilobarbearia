@@ -10,7 +10,7 @@ $errors = [];
 $form = ['nome' => '', 'preco' => '', 'descricao' => '', 'imagem' => ''];
 $editId = filter_input(INPUT_GET, 'editar', FILTER_VALIDATE_INT);
 
-if ($editId) {
+if ($editId && $editId > 0 && $editId <= 4294967295) {
     $produto = $model->buscar($editId);
     if (!$produto) {
         admin_flash('error', 'Produto não encontrado.');
@@ -35,11 +35,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
     if ($acao === 'status' && $id) {
         $ativo = (string) ($_POST['ativo'] ?? '') === '1';
-        if ($model->alterarAtivo($id, $ativo)) {
-            admin_flash('success', $ativo ? 'Produto ativado.' : 'Produto inativado.');
-        } else {
+        try {
+            if ($model->alterarAtivo($id, $ativo)) {
+                admin_flash('success', $ativo ? 'Produto ativado.' : 'Produto inativado.');
+            } else {
+                admin_flash('error', 'Não foi possível atualizar o produto.');
+            }
+        } catch (PDOException $e) {
             admin_flash('error', 'Não foi possível atualizar o produto.');
         }
+        header('Location: produtos.php');
+        exit;
+    }
+
+    // Somente a ação de salvar altera o cadastro; qualquer outro valor é rejeitado.
+    if ($acao !== 'salvar') {
+        admin_flash('error', 'Ação inválida.');
         header('Location: produtos.php');
         exit;
     }
@@ -53,10 +64,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $editId = $id ?: null;
     $preco = filter_var($form['preco'], FILTER_VALIDATE_FLOAT);
 
-    if ($form['nome'] === '' || strlen($form['nome']) > 150) {
+    $nomeTamanho = function_exists('mb_strlen') ? mb_strlen($form['nome'], 'UTF-8') : strlen($form['nome']);
+    if ($form['nome'] === '' || $nomeTamanho > 150) {
         $errors[] = 'Informe um nome com até 150 caracteres.';
     }
-    if ($preco === false || $preco < 0) {
+    if ($preco === false || !is_finite($preco) || $preco < 0 || $preco > 99999999.99) {
         $errors[] = 'Informe um preço válido, maior ou igual a zero.';
     }
     $descricaoTamanho = function_exists('mb_strlen')

@@ -3,6 +3,8 @@
 session_start();
 
 require_once __DIR__ . '/../../../backend/models/usuario.php';
+require_once __DIR__ . '/../../../backend/services/auth_guard.php';
+require_once __DIR__ . '/../../includes/navigation/admin_navigation.php';
 
 // Verifica autenticação.
 if (!isset($_SESSION['usuario']) || !is_array($_SESSION['usuario'])) {
@@ -19,13 +21,8 @@ if (($_SESSION['usuario']['tipo'] ?? '') !== 'admin') {
 $usuarioModel = new Usuario();
 
 $idAdmin = (int) ($_SESSION['usuario']['id'] ?? 0);
-$admin = $usuarioModel->buscarPorId($idAdmin);
-
-// Confirma o tipo da conta no banco.
-if (!$admin || ($admin['tipo'] ?? '') !== 'admin') {
-    $_SESSION = [];
-    session_destroy();
-
+$admin = verificarContaSessao('admin');
+if (!$admin) {
     header('Location: ../login.php');
     exit;
 }
@@ -59,6 +56,7 @@ $nomeUsuario = $cliente['nome_usuario'] ?? '';
 $email = $cliente['email'] ?? '';
 $telefone = $cliente['telefone'] ?? '';
 $dataNascimento = $cliente['data_nascimento'] ?? '';
+$cpf = $cliente['cpf'] ?? '';
 
 // Processamento do formulário.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -74,6 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim((string) ($_POST['email'] ?? ''));
     $telefone = trim((string) ($_POST['telefone'] ?? ''));
     $dataNascimento = trim((string) ($_POST['data_nascimento'] ?? ''));
+    $cpf = Usuario::normalizarCpf(trim((string) ($_POST['cpf'] ?? '')));
 
     // Validação do nome.
     if ($nome === '') {
@@ -88,6 +87,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($emailExistente && (int) $emailExistente['id'] !== $idCliente) {
             $erros[] = 'Este e-mail já está sendo utilizado por outra conta.';
+        }
+    }
+
+    if (!Usuario::cpfValido($cpf)) {
+        $erros[] = 'Informe um CPF válido.';
+    } else {
+        $cpfExistente = $usuarioModel->buscarPorCpf($cpf);
+        if ($cpfExistente && (int) $cpfExistente['id'] !== $idCliente) {
+            $erros[] = 'Este CPF já está sendo utilizado por outra conta.';
         }
     }
 
@@ -107,6 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'nome_usuario' => $nomeUsuario,
             'email' => $email,
             'telefone' => $telefone,
+            'cpf' => $cpf,
             'data_nascimento' => $dataNascimento
         ];
 
@@ -153,6 +162,8 @@ $inicialAdmin = function_exists('mb_substr')
     <title>Editar Cliente | Estilo Barbearia</title>
 
     <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/admin-modules.css">
+    <link rel="stylesheet" href="../../css/site-responsive.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,78 +297,7 @@ $inicialAdmin = function_exists('mb_substr')
 </head>
 <body>
 <div class="dashboard">
-    <aside class="sidebar">
-
-        <a href="../index.html" class="brand">
-            <div class="brand-icon">✂</div>
-            <div class="brand-name">
-                ESTILO<br>BARBEARIA
-            </div>
-        </a>
-
-        <div class="sidebar-section-label">PAINEL</div>
-
-        <nav class="navigation" aria-label="Navegação administrativa">
-
-            <a href="index.php" class="nav-item">
-                <span>▦</span>
-                Visão geral
-            </a>
-
-            <a href="agendamentos.php" class="nav-item">
-                <span>▣</span>
-                Agendamentos
-            </a>
-
-            <a href="pedidos.php" class="nav-item">
-                <span>▤</span>
-                Pedidos
-            </a>
-
-            <a href="clientes.php" class="nav-item active">
-                <span>♙</span>
-                Clientes
-            </a>
-
-            <a href="servicos.php" class="nav-item">
-                <span>✂</span>
-                Serviços
-            </a>
-
-            <a href="produtos.php" class="nav-item">
-                <span>▤</span>
-                Produtos
-            </a>
-
-            <a href="profissionais.php" class="nav-item">
-                <span>♧</span>
-                Profissionais
-            </a>
-
-        </nav>
-
-        <div class="sidebar-section-label">CONTA</div>
-
-        <nav class="navigation" aria-label="Configurações da conta">
-            <a href="meuPerfil.php" class="nav-item">
-                <span>♙</span>
-                Meu perfil
-            </a>
-        </nav>
-
-        <div class="sidebar-footer">
-
-            <a href="../index.html" class="footer-button">
-                ↩ Voltar ao site
-            </a>
-
-            <a href="../logout.php" class="footer-button logout">
-                ⇥ Sair da conta
-            </a>
-
-        </div>
-
-    </aside>
+    <?php renderAdminNavigation('clientes', $nomeAdmin); ?>
 
     <main class="main-content">
 
@@ -466,6 +406,19 @@ $inicialAdmin = function_exists('mb_substr')
                             id="telefone"
                             name="telefone"
                             value="<?= escapar($telefone) ?>"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpf">CPF</label>
+                        <input
+                            type="text"
+                            id="cpf"
+                            name="cpf"
+                            value="<?= escapar($cpf) ?>"
+                            maxlength="14"
+                            inputmode="numeric"
+                            required
                         >
                     </div>
 

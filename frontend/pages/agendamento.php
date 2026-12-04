@@ -1,12 +1,15 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+require_once __DIR__ . '/../../backend/config/agendamento.config.php';
+require_once __DIR__ . '/../../backend/services/auth_guard.php';
+require_once __DIR__ . '/../../backend/models/agendamento.php';
+
+if (!verificarContaSessao('cliente')) {
     header('Location: login.php');
     exit;
 }
 
-require_once __DIR__ . '/../../backend/models/agendamento.php';
 $model = new Agendamento();
 
 if (empty($_SESSION['csrf_token'])) {
@@ -33,18 +36,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $acao = $_POST['acao'] ?? '';
         if ($acao === 'servico') {
-            $id = (int) ($_POST['servico_id'] ?? 0);
-            if ($model->buscarServico($id)) {
-                $draft['servico_id'] = $id;
+            $ids = array_values(array_unique(array_filter(
+                array_map('intval', (array) ($_POST['servico_ids'] ?? [])),
+                static fn (int $id): bool => $id > 0
+            )));
+            $servicosSelecionados = $model->buscarServicos($ids);
+            if (count($servicosSelecionados) === count($ids) && $ids) {
+                $draft['servico_ids'] = array_map(
+                    static fn (array $servico): int => (int) $servico['id'],
+                    $servicosSelecionados
+                );
                 $step = 2;
             } else {
-                $mensagem = 'Selecione um serviço válido.';
+                $mensagem = 'Selecione pelo menos um serviço válido.';
             }
         } elseif ($acao === 'profissional') {
             $id = (int) ($_POST['profissional_id'] ?? 0);
             if (
-                isset($draft['servico_id']) &&
-                $model->buscarProfissional($id, (int) $draft['servico_id'])
+                isset($draft['servico_ids']) &&
+                $model->buscarProfissional($id, $draft['servico_ids'])
             ) {
                 $draft['profissional_id'] = $id;
                 $step = 3;
@@ -54,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($acao === 'data') {
             $data = trim((string) ($_POST['data'] ?? ''));
             $dia = DateTime::createFromFormat('Y-m-d', $data);
-            if ($dia && $dia->format('Y-m-d') === $data && $dia->format('N') < 6) {
+            if ($dia && $dia->format('Y-m-d') === $data) {
                 $draft['data'] = $data;
                 $step = 4;
             } else {
@@ -62,13 +72,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } elseif ($acao === 'confirmar') {
             $hora = trim((string) ($_POST['hora'] ?? ''));
-            if (!isset($draft['servico_id'], $draft['profissional_id'], $draft['data'])) {
+            if (!isset($draft['servico_ids'], $draft['profissional_id'], $draft['data'])) {
                 $mensagem = 'Complete todas as etapas do agendamento.';
             } else {
                 try {
                     $id = $model->criar(
                         (int) $_SESSION['usuario']['id'],
-                        (int) $draft['servico_id'],
+                        $draft['servico_ids'],
                         (int) $draft['profissional_id'],
                         $draft['data'],
                         $hora
@@ -89,15 +99,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $servicos = $model->listarServicos();
-$profissionais = isset($draft['servico_id'])
-    ? $model->listarProfissionais((int) $draft['servico_id'])
+$profissionais = isset($draft['servico_ids'])
+    ? $model->listarProfissionais($draft['servico_ids'])
     : $model->listarProfissionais();
-$servico = isset($draft['servico_id']) ? $model->buscarServico((int) $draft['servico_id']) : null;
-$profissional = isset($draft['profissional_id'], $draft['servico_id'])
-    ? $model->buscarProfissional((int) $draft['profissional_id'], (int) $draft['servico_id'])
+$servicosSelecionados = isset($draft['servico_ids'])
+    ? $model->buscarServicos($draft['servico_ids'])
+    : [];
+$profissional = isset($draft['profissional_id'], $draft['servico_ids'])
+    ? $model->buscarProfissional((int) $draft['profissional_id'], $draft['servico_ids'])
     : null;
 $step = max(1, min(4, $step));
-if ($step >= 2 && !$servico) {
+if ($step >= 2 && !$servicosSelecionados) {
     $step = 1;
 } elseif ($step >= 3 && !$profissional) {
     $step = 2;
@@ -105,18 +117,22 @@ if ($step >= 2 && !$servico) {
     $step = 3;
 }
 $datas = [];
-for ($i = 0; $i < 60; $i++) {
+for ($i = 0; $i <= AGENDAMENTO_HORIZONTE_DIAS; $i++) {
     $dia = new DateTimeImmutable("+$i days");
-    if ($dia->format('N') < 6 && $dia->format('Y-m-d') >= (new DateTimeImmutable())->format('Y-m-d')) {
+    if ($dia->format('Y-m-d') >= (new DateTimeImmutable())->format('Y-m-d')) {
         $datas[] = $dia->format('Y-m-d');
     }
 }
 $horarios = [];
-if (isset($draft['profissional_id'], $draft['data'], $draft['servico_id'])) {
+if (isset($draft['profissional_id'], $draft['data'], $draft['servico_ids'])) {
+    $duracaoTotal = array_sum(array_map(
+        static fn (array $servico): int => (int) $servico['duracao_minutos'],
+        $servicosSelecionados
+    ));
     $horarios = $model->horariosDisponiveis(
         (int) $draft['profissional_id'],
         $draft['data'],
-        (int) $servico['duracao_minutos']
+        $duracaoTotal
     );
 }
 
@@ -130,6 +146,7 @@ $formData = [
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Novo agendamento | Estilo Barbearia</title>
+<link rel="stylesheet" href="../css/site-responsive.css">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a0a;--card:#161616;--gold:#e9c664;--gray:#999;--border:rgba(255,255,255,.09)}
@@ -155,31 +172,36 @@ $formData = [
 <?php if ($mensagem): ?><div class="alert"><?= escapar($mensagem) ?></div><?php endif; ?>
 
 <?php if ($step === 1): ?>
+<form method="POST">
+<input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
+<input type="hidden" name="acao" value="servico">
 <div class="grid">
 <?php foreach ($servicos as $item): ?>
 <article class="card">
 <h2><?= escapar($item['nome']) ?></h2><strong>R$ <?= number_format((float) $item['preco'], 2, ',', '.') ?></strong>
 <p><?= escapar($item['descricao']) ?></p><p><?= (int) $item['duracao_minutos'] ?> minutos</p>
-<form method="POST"><input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>"><input type="hidden" name="acao" value="servico"><input type="hidden" name="servico_id" value="<?= (int) $item['id'] ?>"><button>Selecionar</button></form>
+<label><input type="checkbox" name="servico_ids[]" value="<?= (int) $item['id'] ?>" <?= isset($draft['servico_ids']) && in_array((int) $item['id'], $draft['servico_ids'], true) ? 'checked' : '' ?>> Selecionar</label>
 </article>
 <?php endforeach; ?>
 </div>
+<div class="nav"><button class="btn" type="submit">Continuar</button></div>
+</form>
 <?php elseif ($step === 2): ?>
-<div class="summary"><?= escapar($servico['nome']) ?> · R$ <?= number_format((float) $servico['preco'], 2, ',', '.') ?> · <?= (int) $servico['duracao_minutos'] ?> min</div>
+<div class="summary"><?= escapar(implode(' + ', array_column($servicosSelecionados, 'nome'))) ?> · R$ <?= number_format(array_sum(array_map(static fn (array $s): float => (float) $s['preco'], $servicosSelecionados)), 2, ',', '.') ?> · <?= (int) array_sum(array_column($servicosSelecionados, 'duracao_minutos')) ?> min</div>
 <div class="grid">
 <?php foreach ($profissionais as $item): ?>
 <article class="card"><h2><?= escapar($item['nome']) ?></h2><p><?= escapar($item['especialidade']) ?></p><form method="POST"><input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>"><input type="hidden" name="acao" value="profissional"><input type="hidden" name="profissional_id" value="<?= (int) $item['id'] ?>"><button>Selecionar</button></form></article>
 <?php endforeach; ?>
 </div>
 <?php elseif ($step === 3): ?>
-<div class="summary"><?= escapar($servico['nome']) ?> · <?= escapar($profissional['nome']) ?></div>
+<div class="summary"><?= escapar(implode(' + ', array_column($servicosSelecionados, 'nome'))) ?> · <?= escapar($profissional['nome']) ?></div>
 <div class="dates">
 <?php foreach ($datas as $data): $dia = new DateTimeImmutable($data); ?>
 <form method="POST"><input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>"><input type="hidden" name="acao" value="data"><input type="hidden" name="data" value="<?= escapar($data) ?>"><button><?= $dia->format('d/m') ?><br><small><?= $formData[(int) $dia->format('w')] ?></small></button></form>
 <?php endforeach; ?>
 </div>
 <?php elseif ($step === 4): ?>
-<div class="summary"><?= escapar($servico['nome']) ?> · <?= escapar($profissional['nome']) ?> · <?= (new DateTimeImmutable($draft['data']))->format('d/m/Y') ?></div>
+<div class="summary"><?= escapar(implode(' + ', array_column($servicosSelecionados, 'nome'))) ?> · <?= escapar($profissional['nome']) ?> · <?= (new DateTimeImmutable($draft['data']))->format('d/m/Y') ?></div>
 <div class="times">
 <?php foreach ($horarios as $item): ?>
 <form method="POST"><input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>"><input type="hidden" name="acao" value="confirmar"><input type="hidden" name="hora" value="<?= escapar($item['hora']) ?>"><button <?= $item['disponivel'] ? '' : 'disabled' ?>><?= escapar($item['hora']) ?></button></form>

@@ -7,6 +7,8 @@ if (empty($_SESSION['csrf_token'])) {
 }
 
 require_once __DIR__ . '/../../../backend/models/usuario.php';
+require_once __DIR__ . '/../../../backend/services/auth_guard.php';
+require_once __DIR__ . '/../../includes/navigation/admin_navigation.php';
 
 // Verifica se existe uma sessão autenticada.
 if (!isset($_SESSION['usuario']) || !is_array($_SESSION['usuario'])) {
@@ -25,11 +27,9 @@ $usuarioModel = new Usuario();
 $idAdmin = (int) ($_SESSION['usuario']['id'] ?? 0);
 
 // Confirma o tipo de conta diretamente no banco.
-$admin = $usuarioModel->buscarPorId($idAdmin);
+$admin = verificarContaSessao('admin');
 
-if (!$admin || ($admin['tipo'] ?? '') !== 'admin') {
-    $_SESSION = [];
-    session_destroy();
+if (!$admin) {
 
     header('Location: ../login.php');
     exit;
@@ -92,6 +92,8 @@ if (!empty($cliente['data_nascimento'])) {
     <title>Detalhes do Cliente | Estilo Barbearia</title>
 
     <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/admin-modules.css">
+    <link rel="stylesheet" href="../../css/site-responsive.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,78 +244,7 @@ if (!empty($cliente['data_nascimento'])) {
 
 <body>
 <div class="dashboard">
-    <aside class="sidebar">
-
-        <a href="../index.html" class="brand">
-            <div class="brand-icon">✂</div>
-
-            <div class="brand-name">
-                ESTILO<br>BARBEARIA
-            </div>
-        </a>
-
-        <div class="sidebar-section-label">PAINEL</div>
-
-        <nav class="navigation" aria-label="Navegação administrativa">
-
-            <a href="index.php" class="nav-item">
-                <span>▦</span>
-                Visão geral
-            </a>
-
-            <a href="agendamentos.php" class="nav-item">
-                <span>▣</span>
-                Agendamentos
-            </a>
-
-            <a href="pedidos.php" class="nav-item">
-                <span>▤</span>
-                Pedidos
-            </a>
-
-            <a href="clientes.php" class="nav-item active">
-                <span>♙</span>
-                Clientes
-            </a>
-
-            <a href="servicos.php" class="nav-item">
-                <span>✂</span>
-                Serviços
-            </a>
-
-            <a href="produtos.php" class="nav-item">
-                <span>▤</span>
-                Produtos
-            </a>
-
-            <a href="profissionais.php" class="nav-item">
-                <span>♧</span>
-                Profissionais
-            </a>
-
-        </nav>
-
-        <div class="sidebar-section-label">CONTA</div>
-
-        <nav class="navigation" aria-label="Configurações da conta">
-            <a href="meuPerfil.php" class="nav-item">
-                <span>♙</span>
-                Meu perfil
-            </a>
-        </nav>
-
-        <div class="sidebar-footer">
-
-            <a href="../index.html" class="footer-button">
-                ↩ Voltar ao site
-            </a>
-
-            <a href="../logout.php" class="footer-button logout">
-                ⇥ Sair da conta
-            </a>
-
-        </div>
-    </aside>
+    <?php renderAdminNavigation('clientes', $nomeAdmin); ?>
 
     <main class="main-content">
         <header class="top-header">
@@ -438,7 +369,7 @@ if (!empty($cliente['data_nascimento'])) {
                 <form
                     action="excluir_cliente.php"
                     method="POST"
-                    onsubmit="return confirm('Tem certeza de que deseja excluir este cliente? Essa ação não poderá ser desfeita.');"
+                    onsubmit="return confirm('Deseja desativar este cliente? O histórico será preservado.');"
                 >
                     <input
                         type="hidden"
@@ -456,7 +387,7 @@ if (!empty($cliente['data_nascimento'])) {
                         type="submit"
                         class="delete-button"
                     >
-                        🗑 Excluir cliente
+                        🗑 Desativar cliente
                     </button>
                 </form>
             </div>

@@ -1,3 +1,5 @@
+@import url("navigation.css");
+
 :root {
     color-scheme: dark;
     --gold: #E9C664;
@@ -51,8 +53,9 @@ a { color: inherit; }
 
 .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 22px; }
 .product-card, .product-detail { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.product-image, .detail-image { display: flex; align-items: center; justify-content: center; min-height: 240px; background: #1d1d1d; }
-.product-image img, .detail-image img { width: 100%; height: 100%; max-height: 330px; object-fit: cover; }
+.product-image, .detail-image { display: flex; align-items: center; justify-content: center; min-height: 240px; overflow: hidden; background: #1d1d1d; }
+.product-image img { display: block; width: 100%; height: 240px; max-height: none; object-fit: cover; object-position: center; }
+.detail-image img { display: block; width: 100%; height: 390px; max-height: none; object-fit: cover; object-position: center; }
 .image-placeholder { color: rgba(233, 198, 100, .55); font: 700 28px 'Kadwa', serif; letter-spacing: .16em; }
 .product-body { padding: 20px; }
 .product-body h2 { margin: 10px 0 6px; font: 700 21px 'Kadwa', serif; }

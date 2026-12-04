@@ -1,0 +1,151 @@
+@import url("navigation.css");
+
+@media (max-width: 900px) {
+    .dashboard {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+    }
+    .dashboard,
+    .shop-shell {
+        display: block;
+    }
+
+    .sidebar,
+    .dashboard > .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .sidebar .navigation,
+    .sidebar .menu,
+    .dashboard > .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content,
+    .content,
+    .shop-content {
+        width: 100%;
+        min-width: 0;
+        padding: 24px 18px;
+    }
+
+    .main-grid,
+    .form-row,
+    .admin-form-grid,
+    .checkout-review,
+    .address-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .shop-header,
+    .topbar,
+    .top-header {
+        flex-wrap: wrap;
+    }
+
+    .admin-table-wrap,
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .admin-table,
+    .clients-table {
+        min-width: 760px;
+    }
+}
+
+@media (max-width: 560px) {
+    .sidebar .navigation,
+    .sidebar .menu,
+    .dashboard > .sidebar nav,
+    .dates,
+    .times,
+    .grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .shop-header nav,
+    .menu {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .topbar,
+    .top-header,
+    .shop-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .register-image,
+    .register-container {
+        display: block;
+    }
+
+    .register-image {
+        display: none;
+    }
+
+    .register-content {
+        padding: 24px 18px;
+    }
+
+    input,
+    select,
+    button {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard {
+        display: flex;
+    }
+    .dashboard > .sidebar.navigation-container,
+    .navigation-container {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        min-height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+        z-index: 60;
+    }
+
+    .navigation-links {
+        max-height: calc(100vh - 170px);
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .dashboard {
+        display: block;
+        height: 100vh;
+        overflow-y: auto;
+    }
+
+    .dashboard > .sidebar.navigation-container,
+    .navigation-container {
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        max-height: 48vh;
+    }
+
+    .navigation-links {
+        max-height: 28vh;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navigation-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

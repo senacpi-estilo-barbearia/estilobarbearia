@@ -1,0 +1,127 @@
+:root {
+    --cor-dourada: #E9C664;
+    --cor-dourada-hover: #D8B653;
+    --cor-fundo: #080808;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cor-dourada) var(--cor-fundo);
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--cor-fundo);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--cor-dourada);
+    border-radius: 10px;
+    border: 2px solid var(--cor-fundo);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--cor-dourada-hover);
+}
+
+.dashboard {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.dashboard > .sidebar.navigation-container,
+.navigation-container {
+    height: 100vh;
+    min-height: 0;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    overflow: hidden;
+}
+
+.navigation-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navigation-links {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
+}
+
+.navigation-actions {
+    flex-shrink: 0;
+    margin-top: 12px;
+}
+
+.navigation-user {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--cor-dourada);
+    border-radius: 50%;
+    background: rgba(233, 198, 100, .13);
+    color: var(--cor-dourada);
+    font-weight: 700;
+}
+
+.shop-header,
+.carrinho .topbar,
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.main-content,
+.dashboard > .content,
+.shop-content {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+    .dashboard {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .dashboard > .sidebar.navigation-container,
+    .navigation-container {
+        width: 250px;
+        min-width: 250px;
+        max-width: 82vw;
+    }
+
+    .navigation-links {
+        max-height: calc(100vh - 180px);
+    }
+}
+
+@media (max-width: 680px) {
+    .dashboard {
+        display: flex;
+    }
+
+    .dashboard > .sidebar.navigation-container,
+    .navigation-container {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .navigation-header .brand-name {
+        font-size: 12px;
+    }
+}

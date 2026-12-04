@@ -40,8 +40,19 @@ if ($statusFiltro !== '' && !isset($statusPermitidos[$statusFiltro])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = filter_input(INPUT_POST, 'pedido_id', FILTER_VALIDATE_INT);
     $novoStatus = (string) ($_POST['status'] ?? '');
+    $confirmarPagamento = (($_POST['acao'] ?? '') === 'confirmar_pagamento');
     if (!admin_csrf_valid()) {
         admin_flash('error', 'Solicitação inválida. Atualize a página e tente novamente.');
+    } elseif ($confirmarPagamento && $id && $id > 0) {
+        try {
+            if ($model->confirmarPagamento($id)) {
+                admin_flash('success', 'Pagamento confirmado na retirada.');
+            } else {
+                admin_flash('error', 'O pedido precisa estar concluído e ainda não pago.');
+            }
+        } catch (PDOException $e) {
+            admin_flash('error', 'Não foi possível confirmar o pagamento.');
+        }
     } elseif (!$id || $id < 1 || !isset($statusPermitidos[$novoStatus])) {
         admin_flash('error', 'Pedido ou status inválido.');
     } else {
@@ -131,7 +142,11 @@ admin_render_header('Pedidos', 'pedidos', 'Consulte pedidos, filtre resultados e
         <p><strong>Cliente:</strong> <?= admin_e($pedido['nome_completo']) ?> · <?= admin_e($pedido['email']) ?></p>
         <p><strong>Criado:</strong> <?= admin_e((new DateTimeImmutable($pedido['criado_em']))->format('d/m/Y H:i')) ?></p>
         <p><strong>Status:</strong> <?= admin_e($statusPermitidos[$pedido['status']] ?? $pedido['status']) ?></p>
-        <p><strong>Pagamento:</strong> Pendente (não processado pelo sistema)</p>
+        <p><strong>Pagamento:</strong>
+            <?= $pedido['status_pagamento'] === 'pago'
+                ? 'Pago na retirada'
+                : 'Pendente — pagamento presencial na retirada' ?>
+        </p>
         <div class="admin-table-wrap">
             <table class="admin-table">
                 <thead><tr><th>Produto (no pedido)</th><th>Preço unitário</th><th>Quantidade</th><th>Subtotal</th></tr></thead>
@@ -163,6 +178,14 @@ admin_render_header('Pedidos', 'pedidos', 'Consulte pedidos, filtre resultados e
                 <button class="admin-button" type="submit">Atualizar pedido</button>
             </form>
         <?php endif; ?>
+        <?php if ($pedido['status'] === 'concluido' && $pedido['status_pagamento'] !== 'pago'): ?>
+            <form method="POST" action="pedidos.php" class="admin-form-actions">
+                <input type="hidden" name="csrf_token" value="<?= admin_e($_SESSION['csrf_token']) ?>">
+                <input type="hidden" name="pedido_id" value="<?= (int) $pedido['id'] ?>">
+                <input type="hidden" name="acao" value="confirmar_pagamento">
+                <button class="admin-button" type="submit">Confirmar pagamento recebido na retirada</button>
+            </form>
+        <?php endif; ?>
     </section>
 <?php endif; ?>
 
@@ -179,7 +202,7 @@ admin_render_header('Pedidos', 'pedidos', 'Consulte pedidos, filtre resultados e
                     <td><?= admin_e((new DateTimeImmutable($itemPedido['criado_em']))->format('d/m/Y H:i')) ?></td>
                     <td>R$ <?= number_format((float) $itemPedido['total'], 2, ',', '.') ?></td>
                     <td><?= admin_e($statusPermitidos[$itemPedido['status']] ?? $itemPedido['status']) ?></td>
-                    <td>Pendente</td>
+                    <td><?= $itemPedido['status_pagamento'] === 'pago' ? 'Pago na retirada' : 'Na retirada' ?></td>
                     <td><a class="admin-button secondary" href="pedidos.php?id=<?= (int) $itemPedido['id'] ?>">Detalhes</a></td>
                 </tr>
             <?php endforeach; ?>

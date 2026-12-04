@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . '/../../../backend/models/usuario.php';
+require_once __DIR__ . '/../../../backend/services/auth_guard.php';
 
 // Verificar se existe uma sessão administrativa.
 if (
@@ -47,12 +48,8 @@ try {
 
     // Confirmar a identidade do administrador no banco.
     $idAdmin = (int) ($_SESSION['usuario']['id'] ?? 0);
-    $admin = $usuarioModel->buscarPorId($idAdmin);
-
-    if (!$admin || ($admin['tipo'] ?? '') !== 'admin') {
-        $_SESSION = [];
-        session_destroy();
-
+    $admin = verificarContaSessao('admin');
+    if (!$admin) {
         header('Location: ../login.php');
         exit;
     }
@@ -70,7 +67,7 @@ try {
     $excluido = $usuarioModel->excluirCliente($id);
 
     if ($excluido) {
-        $_SESSION['mensagem_sucesso'] = 'Cliente excluído com sucesso!';
+        $_SESSION['mensagem_sucesso'] = 'Cliente desativado com sucesso. O histórico foi preservado.';
     } else {
         $_SESSION['mensagem_erro'] = 'Não foi possível excluir o cliente.';
     }

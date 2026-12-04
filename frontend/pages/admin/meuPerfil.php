@@ -3,7 +3,9 @@
 session_start();
 
 require_once __DIR__ . '/../../../backend/models/usuario.php';
+require_once __DIR__ . '/../../../backend/services/auth_guard.php';
 require_once __DIR__ . '/../../../backend/services/image_upload_service.php';
+require_once __DIR__ . '/../../includes/navigation/admin_navigation.php';
 
 // Somente administradores autenticados podem acessar esta página.
 if (!isset($_SESSION['usuario']) || !is_array($_SESSION['usuario'])) {
@@ -19,18 +21,8 @@ if (($_SESSION['usuario']['tipo'] ?? '') !== 'admin') {
 $usuarioModel = new Usuario();
 $imageService = new ImageUploadService();
 $idUsuario = (int) ($_SESSION['usuario']['id'] ?? 0);
-$usuario = $usuarioModel->buscarPorId($idUsuario);
-
-// Confirma também o tipo de conta diretamente no banco.
-if (!$usuario || ($usuario['tipo'] ?? '') !== 'admin') {
-    $_SESSION = [];
-
-    if (ini_get('session.use_cookies')) {
-        $params = session_get_cookie_params();
-        setcookie(session_name(), '', time() - 42000, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
-    }
-
-    session_destroy();
+$usuario = verificarContaSessao('admin');
+if (!$usuario) {
     header('Location: ../login.php');
     exit;
 }
@@ -187,6 +179,10 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
     <meta name="robots" content="noindex, nofollow">
     <title>Meu Perfil | Painel Administrativo - Estilo Barbearia</title>
 
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/admin-modules.css">
+    <link rel="stylesheet" href="../../css/navigation.css">
+    <link rel="stylesheet" href="../../css/site-responsive.css">
     <link rel="stylesheet" href="../../css/meuPerfil.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,33 +230,7 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
 </head>
 <body>
 <div class="dashboard">
-    <aside class="sidebar">
-        <a href="index.php" class="brand" style="text-decoration:none;">
-            <div class="brand-icon">✂</div>
-            <div class="brand-name">ESTILO<br>BARBEARIA</div>
-        </a>
-
-        <span class="sidebar-section-label">PAINEL</span>
-        <nav class="navigation" aria-label="Navegação administrativa">
-            <a href="index.php" class="nav-item"><span>▦</span>Visão geral</a>
-            <a href="agendamentos.php" class="nav-item"><span>▣</span>Agendamentos</a>
-            <a href="pedidos.php" class="nav-item"><span>▤</span>Pedidos</a>
-            <a href="clientes.php" class="nav-item"><span>♙</span>Clientes</a>
-            <a href="servicos.php" class="nav-item"><span>✂</span>Serviços</a>
-            <a href="produtos.php" class="nav-item"><span>▤</span>Produtos</a>
-            <a href="profissionais.php" class="nav-item"><span>♧</span>Profissionais</a>
-        </nav>
-
-        <span class="sidebar-section-label">CONTA</span>
-        <nav class="navigation" aria-label="Configurações da conta">
-            <a href="meuPerfil.php" class="nav-item active" aria-current="page"><span>♙</span>Meu perfil</a>
-        </nav>
-
-        <div class="sidebar-footer">
-            <a href="../index.html" class="footer-button">↩ Voltar ao site</a>
-            <a href="../logout.php" class="footer-button logout">⇥ Sair da conta</a>
-        </div>
-    </aside>
+    <?php renderAdminNavigation('perfil', $nome, (string) ($fotoPerfil ?? '')); ?>
 
     <main class="main-content">
         <header class="top-header">

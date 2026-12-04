@@ -23,6 +23,11 @@ if (empty($_SESSION['csrf_token'])) {
 $mensagem = '';
 $tipoMensagem = '';
 
+if (isset($_GET['conta']) && $_GET['conta'] === 'desativada') {
+    $mensagem = 'Sua conta foi desativada.';
+    $tipoMensagem = 'erro';
+}
+
 $email = '';
 
 // Processar login
@@ -95,6 +100,7 @@ function escapar(string $valor): string
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Login - Estilo Barbearia</title>
+    <link rel="stylesheet" href="../css/site-responsive.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 

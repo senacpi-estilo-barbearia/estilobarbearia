@@ -29,6 +29,7 @@ class AuthController
         $nomeUsuario = trim($dados['nome_usuario'] ?? '');
         $telefone = trim($dados['telefone'] ?? '');
         $nascimento = $dados['data_nascimento'] ?? '';
+        $cpf = Usuario::normalizarCpf((string) ($dados['cpf'] ?? ''));
 
         // Validar campos obrigatórios
         if ($nome === '' || $email === '' || $senha === '') {
@@ -43,6 +44,20 @@ class AuthController
             return [
                 'sucesso' => false,
                 'mensagem' => 'Informe um e-mail válido.'
+            ];
+        }
+
+        if ($cpf === '' || !Usuario::cpfValido($cpf)) {
+            return [
+                'sucesso' => false,
+                'mensagem' => 'Informe um CPF válido.'
+            ];
+        }
+
+        if ($this->usuarioModel->buscarPorCpf($cpf)) {
+            return [
+                'sucesso' => false,
+                'mensagem' => 'Este CPF já está cadastrado.'
             ];
         }
 
@@ -80,6 +95,7 @@ class AuthController
                 'nome_usuario' => $nomeUsuario,
                 'telefone' => $telefone,
                 'data_nascimento' => $nascimento,
+                'cpf' => $cpf,
                 'email' => $email,
                 'senha' => $senha
             ]);
@@ -121,6 +137,13 @@ class AuthController
             return [
                 'sucesso' => false,
                 'mensagem' => 'E-mail ou senha incorretos.'
+            ];
+        }
+
+        if (array_key_exists('ativo', $usuario) && (int) $usuario['ativo'] !== 1) {
+            return [
+                'sucesso' => false,
+                'mensagem' => 'Esta conta está desativada.'
             ];
         }
 

@@ -16,6 +16,7 @@ $valores = [
     'nome_completo' => '',
     'telefone' => '',
     'data_nascimento' => '',
+    'cpf' => '',
     'email' => ''
 ];
 
@@ -34,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'nome_completo' => trim($_POST['nome_completo'] ?? ''),
         'telefone' => trim($_POST['telefone'] ?? ''),
         'data_nascimento' => trim($_POST['data_nascimento'] ?? ''),
+        'cpf' => trim($_POST['cpf'] ?? ''),
         'email' => strtolower(trim($_POST['email'] ?? ''))
     ];
 
@@ -55,6 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'nome_usuario' => '',
             'telefone' => $valores['telefone'],
             'data_nascimento' => $valores['data_nascimento'],
+            'cpf' => $valores['cpf'],
             'email' => $valores['email'],
             'senha' => $_POST['senha'] ?? ''
         ]);
@@ -94,6 +97,7 @@ function escapar(string $valor): string
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Criar conta - Estilo Barbearia</title>
+    <link rel="stylesheet" href="../css/site-responsive.css">
 
     <style>
 
@@ -375,27 +379,6 @@ function escapar(string $valor): string
 
             <?php endif; ?>
 
-            <section class="avatar-section">
-
-                <label>ESCOLHA SEU AVATAR</label>
-
-                <div class="avatar-list">
-
-                    <button type="button" class="avatar"></button>
-
-                    <button
-                        type="button"
-                        class="avatar selected"
-                    ></button>
-
-                    <button type="button" class="avatar"></button>
-
-                    <button type="button" class="avatar"></button>
-
-                </div>
-
-            </section>
-
             <form
                 class="register-form"
                 method="POST"
@@ -466,6 +449,21 @@ function escapar(string $valor): string
                 </div>
 
                 <div class="form-group">
+                    <label for="cpf">CPF</label>
+                    <input
+                        type="text"
+                        id="cpf"
+                        name="cpf"
+                        placeholder="000.000.000-00"
+                        value="<?= escapar($valores['cpf']) ?>"
+                        maxlength="14"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
 
                     <label for="email">
                         E-mail
@@ -515,7 +513,7 @@ function escapar(string $valor): string
 
                 <p>
                     Ao continuar, você concorda com os Termos de Uso e a
-                    <a href="privacidadeConta.html">Política de Privacidade</a>.
+                    <a href="privacidadeConta.php">Política de Privacidade</a>.
                 </p>
 
                 <a href="login.php" class="login-link">
