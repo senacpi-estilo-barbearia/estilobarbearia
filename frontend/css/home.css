@@ -18,7 +18,7 @@ body.home {
     margin: 0 auto;
 }
 
-/* Botão de destaque (Rectangle 3 da landing: 256 × 73, ouro 29% e borda interna #FFF9E7) */
+/* Botão de destaque (Rectangle 3 da landing: 256 × 73, ouro 29% e borda interna #FFF9E7 91%) */
 .btn-destaque {
     display: inline-flex;
     align-items: center;
@@ -28,7 +28,7 @@ body.home {
     padding: 0 40px;
     border-radius: 10px;
     background: rgba(233, 198, 100, 0.29);
-    box-shadow: inset 0 0 0 2px #fff9e7;
+    box-shadow: inset 0 0 0 1px rgba(255, 249, 231, 0.91);
     color: var(--site-texto);
     font-family: var(--fonte-titulo);
     font-size: 20px;
@@ -62,7 +62,7 @@ body.home {
     flex-direction: column;
     align-items: center;
     min-height: max(100vh, 720px);
-    padding: 130px 20px 56px;
+    padding: 126px 20px 64px;
     overflow: hidden;
     isolation: isolate;
 }
@@ -73,8 +73,8 @@ body.home {
     inset: 0;
     z-index: -1;
     background:
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.85) 100%),
-        url('../assets/images/main-background.png') center / cover no-repeat;
+        linear-gradient(to bottom, rgba(102, 102, 102, 0) 59.135%, #000000 100%),
+        url('../assets/images/main-background.png') center bottom / cover no-repeat;
     content: '';
     transform: scale(var(--hero-zoom, 1));
 }
@@ -83,28 +83,30 @@ body.home {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 0;
     margin: auto 0;
 }
 
 .hero-marca img {
-    width: 150px;
+    width: 187px;
     height: auto;
+    margin-right: -14px;
 }
 
 .hero h1 {
     font-family: var(--fonte-titulo);
     font-size: 61px;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.55;
     text-transform: uppercase;
 }
 
 .hero .slogan {
-    margin-top: 12px;
+    margin-top: 2px;
     font-family: var(--fonte-titulo);
     font-size: 31px;
     font-weight: 700;
+    line-height: 1.6;
     text-align: center;
     text-transform: uppercase;
 }
@@ -115,7 +117,7 @@ body.home {
     justify-content: center;
     width: 240px;
     height: 64px;
-    border: 1px solid #ffffff;
+    border: 1px solid rgba(255, 249, 231, 0.91);
     border-radius: 10px;
     font-family: var(--fonte-titulo);
     font-size: 16px;
@@ -259,7 +261,7 @@ body.home {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 96px;
+    gap: 112px;
     padding: 64px 20px 96px;
     background: #000000;
 }
@@ -291,7 +293,7 @@ body.home {
     margin-bottom: 36px;
     border-radius: 50%;
     background: #141414;
-    box-shadow: inset 0 0 0 2px #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
     font-size: 48px;
     line-height: 1;
 }
@@ -302,7 +304,7 @@ body.home {
 }
 
 .passo p {
-    max-width: 355px;
+    max-width: 391px;
     margin-top: 16px;
     color: #a9a9a9;
     font-size: 16px;
@@ -552,11 +554,13 @@ body.home {
 
     .hero-marca {
         flex-direction: column;
+        gap: 16px;
         text-align: center;
     }
 
     .hero-marca img {
         width: 120px;
+        margin-right: 0;
     }
 
     .hero h1 {

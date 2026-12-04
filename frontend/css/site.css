@@ -112,7 +112,7 @@ img {
     display: flex;
     flex-direction: column;
     gap: 48px;
-    width: min(1280px, 100%);
+    width: min(1280px, calc(100% - 80px));
     margin: 0 auto;
     padding: 80px 0 40px;
 }
@@ -275,6 +275,7 @@ img {
     }
 
     .site-rodape-interno {
+        width: 100%;
         padding: 64px 40px 40px;
     }
 

@@ -175,7 +175,7 @@
 
 .home .site-topo--visitante .site-menu {
     padding: 14px 72px;
-    background: rgba(25, 25, 25, 0.5);
+    background: rgba(255, 255, 255, 0.1);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
 }
@@ -193,6 +193,10 @@
 
 .home .site-topo--visitante .site-marca {
     display: none;
+}
+
+.home .site-topo--visitante .site-cta {
+    font-size: 16px;
 }
 
 /* =========================
