@@ -1,4 +1,4 @@
-git /** Comportamentos compartilhados das páginas do cliente. */
+/** Comportamentos compartilhados das páginas do cliente. */
 (() => {
   'use strict';
 

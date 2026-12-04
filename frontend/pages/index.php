@@ -49,7 +49,7 @@
 
     <main id="conteudo">
         <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
-            <a class="botao-conta" href="entrar.php">Entrar / Registrar</a>
+            <a class="botao-conta" href="login.php">Entrar / Registrar</a>
             <div class="hero-marca">
                 <img src="../assets/logos/logo.png" alt="" width="187" height="187">
                 <div>

@@ -46,7 +46,7 @@
                     <h2>Seus dados, protegidos</h2>
                     <p>Nome, contatos e informações do perfil só ficam disponíveis depois que você entra. Nenhum dado de conta é exibido nesta visita.</p>
                     <p class="nota"><span class="icone i-escudo" aria-hidden="true"></span><span>O acesso ao perfil exige autenticação.</span></p>
-                    <a class="link-ouro" href="visitante-alterar-foto.php">Alterar foto →</a>
+                    <a class="link-ouro" href="login.php">Alterar foto →</a>
                 </section>
                 <section class="painel coluna-lateral">
                     <h2>Explore sem conta</h2>

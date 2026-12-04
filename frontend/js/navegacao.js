@@ -42,7 +42,6 @@
     const SOMENTE_VISITANTE = {
         'visitante-minha-rotina.php': 'rotine.php',
         'visitante-meu-perfil.php': 'meuPerfil.php',
-        'visitante-alterar-foto.php': 'meuPerfil.php',
         'visitante-meus-agendamentos.php': 'meusAgendamentos.php',
         'visitante-enderecos.php': 'rotine.php',
         'visitante-seguranca.php': 'seguranca.php',
@@ -83,7 +82,13 @@
 
     /* ---------- Proteção das páginas ---------- */
     if (!areaAdmin) {
-        if (!logado && SOMENTE_CLIENTE.has(pagina)) {
+        // Login real com ?destino=: o servidor passa por meuPerfil.php (que declara a sessão real) e
+        // daqui o cliente segue para a página que pediu. Só vale para páginas da lista do cliente.
+        const destinoReal = html.dataset.sessaoReal === 'cliente'
+            ? new URLSearchParams(window.location.search).get('destino') : null;
+        if (destinoReal && destinoReal !== pagina && destinoReal !== 'sair-da-conta.php' && SOMENTE_CLIENTE.has(destinoReal)) {
+            redirecionar(destinoReal);
+        } else if (!logado && SOMENTE_CLIENTE.has(pagina)) {
             redirecionar(`login.php?destino=${encodeURIComponent(pagina)}`);
         } else if (logado && SOMENTE_VISITANTE[pagina]) {
             redirecionar(SOMENTE_VISITANTE[pagina]);
@@ -296,7 +301,11 @@
             botao.setAttribute('aria-expanded', String(abrir));
             botao.querySelector('.sr-only').textContent = abrir ? 'Fechar menu da conta' : 'Abrir menu da conta';
             document.body.classList.toggle('mc-sem-rolagem', abrir);
-            if (abrir) { const primeiro = layout.querySelector('.mc-barra a'); if (primeiro) primeiro.focus(); }
+            // Espera a transição de visibilidade da gaveta (0,25 s): antes disso o foco é recusado.
+            if (abrir) {
+                const primeiro = layout.querySelector('.mc-barra a');
+                if (primeiro) window.setTimeout(() => { if (layout.classList.contains('mc-aberto')) primeiro.focus(); }, 260);
+            }
         };
         botao.addEventListener('click', () => definir(!layout.classList.contains('mc-aberto')));
         if (fundo) fundo.addEventListener('click', () => definir(false));
