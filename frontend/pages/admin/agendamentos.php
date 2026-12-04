@@ -44,23 +44,23 @@
                 <ul class="indicadores" role="list" aria-label="Indicadores do dia">
                     <li class="indicador">
                         <h2>Agendamentos hoje</h2>
-                        <strong>24</strong>
+                        <strong>0</strong>
                         <p>Todos os profissionais</p>
                     </li>
                     <li class="indicador">
                         <h2>Concluídos</h2>
-                        <strong>12</strong>
+                        <strong>0</strong>
                         <p>50% dos horários do dia</p>
                     </li>
                     <li class="indicador">
                         <h2>Aguardando confirmação</h2>
-                        <strong>2</strong>
+                        <strong>0</strong>
                         <p>Confirme com os clientes</p>
                     </li>
                     <li class="indicador">
                         <h2>Ocupação da agenda</h2>
-                        <strong>75%</strong>
-                        <p>24 de 32 horários disponíveis</p>
+                        <strong>0%</strong>
+                        <p>0 de 32 horários disponíveis</p>
                     </li>
                 </ul>
 
@@ -96,11 +96,11 @@
                                 <button class="aba" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabela-agendamentos" data-filtro="concluido">Concluídos</button>
                                 <button class="aba" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="tabela-agendamentos" data-filtro="cancelado">Cancelados</button>
                             </div>
-                            <p class="contagem" id="contagem-agendamentos" aria-live="polite">24 agendamentos</p>
+                            <p class="contagem" id="contagem-agendamentos" aria-live="polite">0 agendamentos</p>
                         </div>
                     </div>
                     <div class="tabela-rolagem">
-                        <table class="tabela" id="tabela-agendamentos" data-total="24">
+                        <table class="tabela" id="tabela-agendamentos" data-total="0">
                             <caption class="sr-only">Agendamentos de 28 de agosto de 2026</caption>
                             <thead>
                                 <tr>
@@ -114,66 +114,12 @@
                                 </tr>
                             </thead>
                             <tbody>
-                            <tr data-status="concluido" data-profissional="felipe">
-                                <td class="horario"><time datetime="2026-08-28T14:00">14:00</time></td>
-                                <td class="cliente">João Pedro</td>
-                                <td class="servico">Corte simples</td>
-                                <td class="profissional-col">Felipe Santos</td>
-                                <td class="status"><span class="selo selo--concluido">Concluído</span></td>
-                                <td class="valor">R$ 35,00</td>
-                                <td class="acao"><a class="link-acao" href="#" data-aviso="Os detalhes de João Pedro serão exibidos quando a agenda estiver conectada.">Detalhes →<span class="sr-only"> do agendamento de João Pedro</span></a></td>
-                            </tr>
-                            <tr data-status="confirmado" data-profissional="lucas">
-                                <td class="horario"><time datetime="2026-08-28T14:30">14:30</time></td>
-                                <td class="cliente">Rafael Oliveira</td>
-                                <td class="servico">Corte + barba</td>
-                                <td class="profissional-col">Lucas “Razor”</td>
-                                <td class="status"><span class="selo selo--confirmado">Confirmado</span></td>
-                                <td class="valor">R$ 65,00</td>
-                                <td class="acao"><a class="link-acao" href="#" data-aviso="Os detalhes de Rafael Oliveira serão exibidos quando a agenda estiver conectada.">Detalhes →<span class="sr-only"> do agendamento de Rafael Oliveira</span></a></td>
-                            </tr>
-                            <tr data-status="confirmado" data-profissional="rodrigo">
-                                <td class="horario"><time datetime="2026-08-28T15:00">15:00</time></td>
-                                <td class="cliente">Bruno Almeida</td>
-                                <td class="servico">Barboterapia</td>
-                                <td class="profissional-col">Rodrigo Lima</td>
-                                <td class="status"><span class="selo selo--confirmado">Confirmado</span></td>
-                                <td class="valor">R$ 45,00</td>
-                                <td class="acao"><a class="link-acao" href="#" data-aviso="Os detalhes de Bruno Almeida serão exibidos quando a agenda estiver conectada.">Detalhes →<span class="sr-only"> do agendamento de Bruno Almeida</span></a></td>
-                            </tr>
-                            <tr data-status="pendente" data-profissional="arthur">
-                                <td class="horario"><time datetime="2026-08-28T15:30">15:30</time></td>
-                                <td class="cliente">Pedro Henrique</td>
-                                <td class="servico">Visagismo</td>
-                                <td class="profissional-col">Arthur Souza</td>
-                                <td class="status"><span class="selo selo--pendente">Pendente</span></td>
-                                <td class="valor">R$ 80,00</td>
-                                <td class="acao"><a class="link-acao" href="#" data-aviso="Os detalhes de Pedro Henrique serão exibidos quando a agenda estiver conectada.">Detalhes →<span class="sr-only"> do agendamento de Pedro Henrique</span></a></td>
-                            </tr>
-                            <tr data-status="confirmado" data-profissional="felipe">
-                                <td class="horario"><time datetime="2026-08-28T16:00">16:00</time></td>
-                                <td class="cliente">Matheus Costa</td>
-                                <td class="servico">Corte simples</td>
-                                <td class="profissional-col">Felipe Santos</td>
-                                <td class="status"><span class="selo selo--confirmado">Confirmado</span></td>
-                                <td class="valor">R$ 35,00</td>
-                                <td class="acao"><a class="link-acao" href="#" data-aviso="Os detalhes de Matheus Costa serão exibidos quando a agenda estiver conectada.">Detalhes →<span class="sr-only"> do agendamento de Matheus Costa</span></a></td>
-                            </tr>
-                            <tr data-status="cancelado" data-profissional="lucas">
-                                <td class="horario"><time datetime="2026-08-28T16:30">16:30</time></td>
-                                <td class="cliente">Gabriel Santos</td>
-                                <td class="servico">Corte + barba</td>
-                                <td class="profissional-col">Lucas “Razor”</td>
-                                <td class="status"><span class="selo selo--cancelado">Cancelado</span></td>
-                                <td class="valor">R$ 65,00</td>
-                                <td class="acao"><a class="link-acao" href="#" data-aviso="Os detalhes de Gabriel Santos serão exibidos quando a agenda estiver conectada.">Detalhes →<span class="sr-only"> do agendamento de Gabriel Santos</span></a></td>
-                            </tr>
-                                <tr class="vazio" hidden><td colspan="7">Nenhum agendamento encontrado com os filtros selecionados.</td></tr>
+                                <tr class="vazio"><td colspan="7">Nenhum agendamento encontrado.</td></tr>
                             </tbody>
                         </table>
                     </div>
                     <nav class="paginacao" aria-label="Paginação dos agendamentos">
-                        <p id="exibindo-agendamentos" aria-live="polite">Exibindo 1–6 de 24 agendamentos</p>
+                        <p id="exibindo-agendamentos" aria-live="polite">Nenhum agendamento encontrado</p>
                         <ol>
                             <li><button type="button" data-aviso="Você já está na primeira página.">‹&nbsp;&nbsp;Anterior</button></li>
                             <li><button type="button" aria-current="page">1</button></li>
