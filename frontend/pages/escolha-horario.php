@@ -561,26 +561,6 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
 
-        <!-- RESUMO DO SERVIÇO E PROFISSIONAL -->
-        <section class="booking-summary">
-
-            <div class="summary-service">
-                <span class="summary-title">Corte Simples</span>
-                <span class="summary-description">R$ 35,00 • 30 minutos</span>
-            </div>
-
-            <div class="summary-professional">
-                <span class="summary-title">Lucas 'Razor' Silva</span>
-            </div>
-
-        </section>
-
-        <!-- DATA SELECIONADA -->
-        <section class="selected-date">
-            <div class="calendar-icon"></div>
-            <span>Sexta-feira, 28 de Agosto</span>
-        </section>
-
         <!-- HORÁRIOS DISPONÍVEIS -->
         <section class="schedule-card">
 

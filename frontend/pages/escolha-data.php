@@ -533,20 +533,6 @@
         <!-- CALENDÁRIO -->
         <section class="calendar-card">
 
-            <!-- RESUMO DA RESERVA -->
-            <div class="booking-summary">
-
-                <div class="summary-service">
-                    <span class="summary-title">Corte Simples</span>
-                    <span class="summary-description">R$ 35,00 • 30 minutos</span>
-                </div>
-
-                <div class="summary-professional">
-                    <span class="summary-title">Lucas 'Razor' Silva</span>
-                </div>
-
-            </div>
-
             <!-- MÊS -->
             <div class="calendar-header">
 

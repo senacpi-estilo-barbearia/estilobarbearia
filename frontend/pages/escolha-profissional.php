@@ -505,19 +505,6 @@
 
         <div class="content-container">
 
-            <!-- SERVIÇO SELECIONADO -->
-            <section class="selected-service">
-
-                <span class="selected-label">Serviço selecionado</span>
-
-                <span class="selected-name">Corte Simples</span>
-
-                <span class="selected-details">
-                    R$ 35,00 &nbsp; • &nbsp; 30 minutos
-                </span>
-
-            </section>
-
             <!-- PROFISSIONAIS -->
             <section class="professionals-grid">
 

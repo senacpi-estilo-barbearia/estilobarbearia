@@ -225,20 +225,6 @@
 
   <div class="page-container">
     
-    <!-- Resumo dos Serviços -->
-    <div class="selection-summary">
-      <div class="badge">
-        <span class="badge-label">Serviço selecionado</span>
-        <span class="badge-value">Corte Simples</span>
-        <span class="badge-details">R$ 35,00 • 30 minutos</span>
-      </div>
-
-      <div class="badge">
-        <span class="badge-label">Profissional selecionado</span>
-        <span class="badge-value">Lucas 'Razor' Silva</span>
-      </div>
-    </div>
-
     <!-- Card de Confirmação -->
     <div class="success-card">
       <h1 class="success-title">Agendamento<br>concluído</h1>
@@ -247,15 +233,6 @@
       <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 6 9 17 4 12"></polyline>
       </svg>
-
-      <!-- Data e Hora -->
-      <div class="date-badge">
-        <svg class="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 16 14"></polyline>
-        </svg>
-        <span>Sexta-feira, 28 de Agosto às 14:30</span>
-      </div>
 
       <!-- Botão para Voltar -->
       <a class="btn-primary" href="index.php" data-href-cliente="rotine.php">
