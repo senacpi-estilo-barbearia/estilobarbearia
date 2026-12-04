@@ -41,8 +41,17 @@
                 <li data-categoria="cortes degrade"><figure><img src="..." alt="..."><figcaption>...</figcaption></figure></li>
                 O frame "Gallery-Row-1" do Figma ainda não possui imagens.
             -->
-            <ul class="galeria-grade" role="list"></ul>
-            <div class="galeria-vazia">
+            <ul class="galeria-grade" role="list">
+                <li data-categoria="cortes"><figure><img src="../assets/portfolio/foto-1.png" alt="Corte de cabelo moderno"><figcaption>Corte moderno</figcaption></figure></li>
+                <li data-categoria="cortes"><figure><img src="../assets/portfolio/foto-2.png" alt="Corte de cabelo clássico"><figcaption>Corte clássico</figcaption></figure></li>
+                <li data-categoria="barba"><figure><img src="../assets/portfolio/foto-3.png" alt="Barba completa"><figcaption>Barba completa</figcaption></figure></li>
+                <li data-categoria="barba"><figure><img src="../assets/portfolio/foto-4.png" alt="Barba bem aparada"><figcaption>Barba aparada</figcaption></figure></li>
+                <li data-categoria="degrade"><figure><img src="../assets/portfolio/foto-5.png" alt="Degradê baixo"><figcaption>Degradê baixo</figcaption></figure></li>
+                <li data-categoria="degrade"><figure><img src="../assets/portfolio/foto-6.png" alt="Degradê médio"><figcaption>Degradê médio</figcaption></figure></li>
+                <li data-categoria="pigmentacao"><figure><img src="../assets/portfolio/foto-7.png" alt="Pigmentação de barba"><figcaption>Pigmentação</figcaption></figure></li>
+                <li data-categoria="pigmentacao"><figure><img src="../assets/portfolio/foto-8.png" alt="Camuflagem de fios brancos"><figcaption>Camuflagem</figcaption></figure></li>
+            </ul>
+            <div class="galeria-vazia" hidden>
                 <strong>Galeria em preparação</strong>
                 <p id="estado-galeria" aria-live="polite">As fotos dos trabalhos da casa serão publicadas em breve.</p>
                 <a href="escolha-serviço.php">Agende seu horário →</a>

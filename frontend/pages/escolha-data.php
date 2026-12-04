@@ -533,20 +533,6 @@
         <!-- CALENDÁRIO -->
         <section class="calendar-card">
 
-            <!-- RESUMO DA RESERVA -->
-            <div class="booking-summary">
-
-                <div class="summary-service">
-                    <span class="summary-title">Corte Simples</span>
-                    <span class="summary-description">R$ 35,00 • 30 minutos</span>
-                </div>
-
-                <div class="summary-professional">
-                    <span class="summary-title">Lucas 'Razor' Silva</span>
-                </div>
-
-            </div>
-
             <!-- MÊS -->
             <div class="calendar-header">
 
@@ -634,6 +620,21 @@
         </div>
 
     </main>
+
+    <script>
+        // Seleção múltipla de datas: cada dia clicável alterna seu próprio estado
+        // ao ser clicado, sem desmarcar os demais. Inclui o dia que já vem
+        // selecionado no HTML (ex.: 28) para que também possa ser desmarcado.
+        document.addEventListener('DOMContentLoaded', function () {
+            var dias = document.querySelectorAll('.calendar-day:not(.empty):not(.unavailable)');
+
+            dias.forEach(function (dia) {
+                dia.addEventListener('click', function () {
+                    dia.classList.toggle('selected');
+                });
+            });
+        });
+    </script>
 
 </body>
 </html>

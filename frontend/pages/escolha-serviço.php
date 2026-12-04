@@ -658,5 +658,24 @@
 
     </main>
 
+    <script>
+        // Seleção múltipla de serviços: cada card alterna seu próprio estado
+        // ao ser clicado, sem desmarcar os demais. Assim é possível escolher
+        // todos os serviços da página (corte, barba, combos, infantil, etc.).
+        document.addEventListener('DOMContentLoaded', function () {
+            var cards = document.querySelectorAll('.service-card');
+
+            cards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    var selecionado = card.classList.toggle('selected');
+                    var status = card.querySelector('.service-status');
+                    if (status) {
+                        status.textContent = selecionado ? 'Selecionado' : 'Selecionar';
+                    }
+                });
+            });
+        });
+    </script>
+
 </body>
 </html>

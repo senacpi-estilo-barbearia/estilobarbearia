@@ -13,34 +13,6 @@
     <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/navegacao.css">
     <link rel="stylesheet" href="../css/animacoes.css">
-    <style>
-        .botao-conta {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            display: inline-block;
-            padding: 0.75rem 1.25rem;
-            border: 2px solid currentColor;
-            border-radius: 999px;
-            color: inherit;
-            font-weight: 700;
-            text-decoration: none;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .botao-conta:hover,
-        .botao-conta:focus-visible {
-            background-color: currentColor;
-            color: #fff;
-        }
-
-        @media (max-width: 600px) {
-            .botao-conta {
-                top: 1rem;
-                right: 1rem;
-            }
-        }
-    </style>
     <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js" integrity="sha384-nBgsjHMooWkZSws+BwZCIUfFVZTogsEqtZPFOlTYB/0EAQ2VEKdgw1WsP9A90HER" crossorigin="anonymous" defer></script>
     <script src="../js/animacoes.js"></script>
 </head>
@@ -49,7 +21,6 @@
 
     <main id="conteudo">
         <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
-            <a class="botao-conta" href="login.php">Entrar / Registrar</a>
             <div class="hero-marca">
                 <img src="../assets/logos/logo.png" alt="" width="187" height="187">
                 <div>

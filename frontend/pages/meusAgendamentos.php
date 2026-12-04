@@ -38,38 +38,9 @@
     </section>
 
     <div class="summary">
-      <p>1 próximo agendamento · 3 no histórico</p>
+      <p>Nenhum agendamento no momento.</p>
       <a class="btn-outline" href="escolha-serviço.php">Novo agendamento</a>
     </div>
-
-    <section class="panel next-appointment" aria-labelledby="proximo-titulo">
-      <div class="appointment-card">
-        <div class="date-box" aria-hidden="true">
-          <span class="month">AGO</span>
-          <span class="day">28</span>
-          <span class="weekday">SEXTA-FEIRA</span>
-        </div>
-
-        <div class="appointment-details">
-          <span class="label">PRÓXIMO AGENDAMENTO</span>
-          <h2 id="proximo-titulo">Sex, 28 Ago · 14:30</h2>
-          <p>Corte + Barba · Lucas “Razor”</p>
-        </div>
-
-        <img class="barber-photo" src="../assets/images/profissionais/lucas-rotina.jpg" alt="Lucas “Razor”, profissional do atendimento" width="106" height="116">
-      </div>
-
-      <div class="panel-divider"></div>
-
-      <div class="appointment-actions">
-        <button class="btn-gold details-button" type="button">Ver detalhes</button>
-        <button class="btn-secondary reschedule-button" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          Reagendar
-        </button>
-        <button class="btn-secondary cancel-button" type="button">Cancelar</button>
-      </div>
-    </section>
 
     <section class="panel history" aria-labelledby="historico-titulo">
       <h2 id="historico-titulo">Histórico de atendimentos</h2>
@@ -86,22 +57,7 @@
           </thead>
           <tbody>
             <tr>
-              <td class="date">30 JUL</td>
-              <td>Degradê baixo</td>
-              <td class="muted">Felipe</td>
-              <td><a href="#" class="details-link">Ver detalhes →<span class="sr-only"> do atendimento de 30 de julho</span></a></td>
-            </tr>
-            <tr>
-              <td class="date">02 JUL</td>
-              <td>Corte + Barba</td>
-              <td class="muted">Lucas</td>
-              <td><a href="#" class="details-link">Ver detalhes →<span class="sr-only"> do atendimento de 2 de julho</span></a></td>
-            </tr>
-            <tr>
-              <td class="date">08 JUN</td>
-              <td>Corte simples</td>
-              <td class="muted">Rodrigo</td>
-              <td><a href="#" class="details-link">Ver detalhes →<span class="sr-only"> do atendimento de 8 de junho</span></a></td>
+              <td colspan="4" class="vazio">Nenhum atendimento realizado ainda.</td>
             </tr>
           </tbody>
         </table>

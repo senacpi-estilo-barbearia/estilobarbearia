@@ -505,19 +505,6 @@
 
         <div class="content-container">
 
-            <!-- SERVIÇO SELECIONADO -->
-            <section class="selected-service">
-
-                <span class="selected-label">Serviço selecionado</span>
-
-                <span class="selected-name">Corte Simples</span>
-
-                <span class="selected-details">
-                    R$ 35,00 &nbsp; • &nbsp; 30 minutos
-                </span>
-
-            </section>
-
             <!-- PROFISSIONAIS -->
             <section class="professionals-grid">
 
@@ -526,7 +513,7 @@
 
                     <img
                         class="professional-image"
-                        src="https://placehold.co/248x260"
+                        src="../assets/images/profissionais/lucas-razor-silva.jpg"
                         alt="Foto de Lucas Silva"
                     >
 
@@ -554,7 +541,7 @@
 
                     <img
                         class="professional-image"
-                        src="https://placehold.co/248x260"
+                        src="../assets/images/profissionais/felipe-santos.jpg"
                         alt="Foto de Felipe Santos"
                     >
 
@@ -582,7 +569,7 @@
 
                     <img
                         class="professional-image"
-                        src="https://placehold.co/248x260"
+                        src="../assets/images/profissionais/rodrigo-lima.jpg"
                         alt="Foto de Rodrigo Lima"
                     >
 
@@ -610,7 +597,7 @@
 
                     <img
                         class="professional-image"
-                        src="https://placehold.co/248x260"
+                        src="../assets/images/profissionais/arthur-souza.jpg"
                         alt="Foto de Arthur Souza"
                     >
 
@@ -647,6 +634,24 @@
         </div>
 
     </main>
+
+    <script>
+        // Seleção múltipla de profissionais: cada card alterna seu próprio estado
+        // ao ser clicado, sem desmarcar os demais.
+        document.addEventListener('DOMContentLoaded', function () {
+            var cards = document.querySelectorAll('.professional-card');
+
+            cards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    var selecionado = card.classList.toggle('selected');
+                    var status = card.querySelector('.selection-status');
+                    if (status) {
+                        status.textContent = selecionado ? 'Selecionado' : 'Selecionar';
+                    }
+                });
+            });
+        });
+    </script>
 
 </body>
 </html>
