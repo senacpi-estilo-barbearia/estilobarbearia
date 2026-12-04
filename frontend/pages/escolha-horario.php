@@ -625,5 +625,19 @@
 
     </main>
 
+    <script>
+        // Seleção múltipla de horários: cada horário alterna seu próprio estado
+        // ao ser clicado, sem desmarcar os demais.
+        document.addEventListener('DOMContentLoaded', function () {
+            var horarios = document.querySelectorAll('.time-option:not(.unavailable)');
+
+            horarios.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    btn.classList.toggle('selected');
+                });
+            });
+        });
+    </script>
+
 </body>
 </html>

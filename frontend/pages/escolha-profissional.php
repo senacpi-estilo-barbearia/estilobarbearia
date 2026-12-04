@@ -648,5 +648,23 @@
 
     </main>
 
+    <script>
+        // Seleção múltipla de profissionais: cada card alterna seu próprio estado
+        // ao ser clicado, sem desmarcar os demais.
+        document.addEventListener('DOMContentLoaded', function () {
+            var cards = document.querySelectorAll('.professional-card');
+
+            cards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    var selecionado = card.classList.toggle('selected');
+                    var status = card.querySelector('.selection-status');
+                    if (status) {
+                        status.textContent = selecionado ? 'Selecionado' : 'Selecionar';
+                    }
+                });
+            });
+        });
+    </script>
+
 </body>
 </html>

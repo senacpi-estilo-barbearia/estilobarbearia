@@ -635,5 +635,20 @@
 
     </main>
 
+    <script>
+        // Seleção múltipla de datas: cada dia clicável alterna seu próprio estado
+        // ao ser clicado, sem desmarcar os demais. Inclui o dia que já vem
+        // selecionado no HTML (ex.: 28) para que também possa ser desmarcado.
+        document.addEventListener('DOMContentLoaded', function () {
+            var dias = document.querySelectorAll('.calendar-day:not(.empty):not(.unavailable)');
+
+            dias.forEach(function (dia) {
+                dia.addEventListener('click', function () {
+                    dia.classList.toggle('selected');
+                });
+            });
+        });
+    </script>
+
 </body>
 </html>
