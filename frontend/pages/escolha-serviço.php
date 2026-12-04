@@ -1,3 +1,64 @@
+<?php
+session_start();
+require_once __DIR__ . '/../../backend/models/agendamento.php';
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+function escapar(string $valor): string
+{
+    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+}
+
+$agendamentoModel = new Agendamento();
+$mensagemErro = '';
+$servicos = [];
+
+try {
+    $servicos = $agendamentoModel->listarServicos();
+} catch (PDOException $e) {
+    error_log('Erro ao listar serviços: ' . $e->getMessage());
+    $mensagemErro = 'Não foi possível carregar os serviços no momento.';
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token = $_POST['csrf_token'] ?? '';
+    $servicoId = (int) ($_POST['servico_id'] ?? 0);
+
+    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) {
+        $mensagemErro = 'Solicitação inválida. Atualize a página e tente novamente.';
+    } else {
+        try {
+            $servicoValido = $servicoId > 0 ? $agendamentoModel->buscarServico($servicoId) : false;
+            if ($servicoValido) {
+                $servicoAnterior = (int) ($_SESSION['agendamento']['servico_id'] ?? 0);
+                $_SESSION['agendamento']['servico_id'] = $servicoId;
+                if ($servicoAnterior !== $servicoId) {
+                    unset(
+                        $_SESSION['agendamento']['profissional_id'],
+                        $_SESSION['agendamento']['data'],
+                        $_SESSION['agendamento']['hora']
+                    );
+                }
+                unset($_SESSION['agendamento_id']);
+                header('Location: escolha-profissional.php');
+                exit;
+            }
+            $mensagemErro = 'Selecione um serviço válido para continuar.';
+        } catch (PDOException $e) {
+            error_log('Erro ao selecionar serviço: ' . $e->getMessage());
+            $mensagemErro = 'Não foi possível registrar o serviço. Tente novamente.';
+        }
+    }
+}
+
+$servicoSelecionadoId = (int) ($_SESSION['agendamento']['servico_id'] ?? 0);
+$idsServicos = array_map(static fn(array $s): int => (int) $s['id'], $servicos);
+if (!in_array($servicoSelecionadoId, $idsServicos, true)) {
+    $servicoSelecionadoId = $idsServicos[0] ?? 0;
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -147,11 +208,24 @@
             background-color: #161616;
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px;
+            cursor: pointer;
 
             display: flex;
             flex-direction: column;
             gap: 20px;
             transition: border-color 0.2s ease;
+        }
+
+        .alert-error {
+            width: 100%;
+            max-width: 1280px;
+            padding: 14px 20px;
+            border: 1px solid #dc3545;
+            border-radius: 12px;
+            background: rgba(220, 53, 69, 0.14);
+            color: #ff8b94;
+            text-align: center;
+            font-size: 14px;
         }
 
         .service-card.selected {
@@ -477,200 +551,94 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
 
-        <section class="services-container">
+        <?php if ($mensagemErro !== ''): ?>
+            <div class="alert-error" role="alert"><?= escapar($mensagemErro) ?></div>
+        <?php endif; ?>
 
-            <!-- PRIMEIRA LINHA -->
-            <div class="services-row">
+        <form method="post" action="escolha-serviço.php" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:40px;">
+            <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
+            <input type="hidden" name="servico_id" id="servico-id-input" value="<?= (int) $servicoSelecionadoId ?>">
 
-                <article class="service-card selected">
+            <section class="services-container" role="radiogroup" aria-label="Serviços disponíveis">
+                <?php if (!$servicos): ?>
+                    <p style="text-align:center;color:#999999;">Nenhum serviço ativo disponível no momento.</p>
+                <?php else: ?>
+                    <?php foreach (array_chunk($servicos, 3) as $linha): ?>
+                        <div class="services-row">
+                            <?php foreach ($linha as $servico): ?>
+                                <?php $selecionado = (int) $servico['id'] === $servicoSelecionadoId; ?>
+                                <article
+                                    class="service-card<?= $selecionado ? ' selected' : '' ?>"
+                                    data-servico-id="<?= (int) $servico['id'] ?>"
+                                    role="radio"
+                                    aria-checked="<?= $selecionado ? 'true' : 'false' ?>"
+                                    tabindex="0"
+                                >
+                                    <div class="service-top">
+                                        <h2 class="service-name"><?= escapar((string) $servico['nome']) ?></h2>
+                                        <div class="service-radio"></div>
+                                    </div>
 
-                    <div class="service-top">
-                        <h2 class="service-name">Corte Simples</h2>
-                        <div class="service-radio"></div>
-                    </div>
+                                    <p class="service-price">R$ <?= number_format((float) $servico['preco'], 2, ',', '.') ?></p>
 
-                    <p class="service-price">R$ 35,00</p>
+                                    <p class="service-description">
+                                        <?= escapar((string) ($servico['descricao'] ?? '')) ?>
+                                    </p>
 
-                    <p class="service-description">
-                        Corte de cabelo tradicional à máquina ou tesoura, finalizado com lavagem e pomada modeladora.
-                    </p>
+                                    <div class="service-divider"></div>
 
-                    <div class="service-divider"></div>
+                                    <div class="service-footer">
+                                        <span class="service-duration">
+                                            <span class="clock-icon"></span>
+                                            <?= (int) $servico['duracao_minutos'] ?> minutos
+                                        </span>
 
-                    <div class="service-footer">
-                        <span class="service-duration">
-                            <span class="clock-icon"></span>
-                            30 minutos
-                        </span>
+                                        <span class="service-status"><?= $selecionado ? 'Selecionado' : 'Selecionar' ?></span>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </section>
 
-                        <span class="service-status">Selecionado</span>
-                    </div>
-
-                </article>
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <h2 class="service-name">Barba Completa</h2>
-                        <div class="service-radio"></div>
-                    </div>
-
-                    <p class="service-price">R$ 25,00</p>
-
-                    <p class="service-description">
-                        Barboterapia premium com toalha quente, óleo hidratante, massagem facial e navalha afiada.
-                    </p>
-
-                    <div class="service-divider"></div>
-
-                    <div class="service-footer">
-                        <span class="service-duration">
-                            <span class="clock-icon"></span>
-                            25 minutos
-                        </span>
-
-                        <span class="service-status">Selecionar</span>
-                    </div>
-
-                </article>
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <h2 class="service-name">Corte + Barba</h2>
-                        <div class="service-radio"></div>
-                    </div>
-
-                    <p class="service-price">R$ 55,00</p>
-
-                    <p class="service-description">
-                        O combo clássico de respeito. Alinhamento de cabelo e barba completo com toalha quente inclusa.
-                    </p>
-
-                    <div class="service-divider"></div>
-
-                    <div class="service-footer">
-                        <span class="service-duration">
-                            <span class="clock-icon"></span>
-                            50 minutos
-                        </span>
-
-                        <span class="service-status">Selecionar</span>
-                    </div>
-
-                </article>
-
+            <!-- BOTÕES -->
+            <div class="navigation-buttons">
+                <a href="index.php" data-href-cliente="rotine.php" class="btn-back">Voltar</a>
+                <button type="submit" class="btn-next"<?= !$servicos ? ' disabled' : '' ?>>PRÓXIMO →</button>
             </div>
-
-            <!-- SEGUNDA LINHA -->
-            <div class="services-row">
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <h2 class="service-name">Combo Imperial</h2>
-                        <div class="service-radio"></div>
-                    </div>
-
-                    <p class="service-price">R$ 65,00</p>
-
-                    <p class="service-description">
-                        Corte premium, barba detalhada e design de sobrancelha para um visual totalmente renovado.
-                    </p>
-
-                    <div class="service-divider"></div>
-
-                    <div class="service-footer">
-                        <span class="service-duration">
-                            <span class="clock-icon"></span>
-                            60 minutos
-                        </span>
-
-                        <span class="service-status">Selecionar</span>
-                    </div>
-
-                </article>
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <h2 class="service-name">Corte Infantil</h2>
-                        <div class="service-radio"></div>
-                    </div>
-
-                    <p class="service-price">R$ 30,00</p>
-
-                    <p class="service-description">
-                        Atendimento paciente e especializado para crianças. Estilo garantido com muita descontração.
-                    </p>
-
-                    <div class="service-divider"></div>
-
-                    <div class="service-footer">
-                        <span class="service-duration">
-                            <span class="clock-icon"></span>
-                            30 minutos
-                        </span>
-
-                        <span class="service-status">Selecionar</span>
-                    </div>
-
-                </article>
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <h2 class="service-name">Pigmentação</h2>
-                        <div class="service-radio"></div>
-                    </div>
-
-                    <p class="service-price">R$ 45,00</p>
-
-                    <p class="service-description">
-                        Camuflagem de fios brancos e preenchimento de falhas na barba com pigmento importado de longa duração.
-                    </p>
-
-                    <div class="service-divider"></div>
-
-                    <div class="service-footer">
-                        <span class="service-duration">
-                            <span class="clock-icon"></span>
-                            40 minutos
-                        </span>
-
-                        <span class="service-status">Selecionar</span>
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- BOTÕES -->
-        <div class="navigation-buttons">
-
-            <a href="index.php" data-href-cliente="rotine.php" class="btn-back">Voltar</a>
-
-            <a href="escolha-profissional.php" class="btn-next">PRÓXIMO →</a>
-
-        </div>
+        </form>
 
     </main>
 
     <script>
-        // Seleção múltipla de serviços: cada card alterna seu próprio estado
-        // ao ser clicado, sem desmarcar os demais. Assim é possível escolher
-        // todos os serviços da página (corte, barba, combos, infantil, etc.).
         document.addEventListener('DOMContentLoaded', function () {
             var cards = document.querySelectorAll('.service-card');
+            var input = document.getElementById('servico-id-input');
+
+            function selecionarCard(alvo) {
+                cards.forEach(function (card) {
+                    var ativo = card === alvo;
+                    card.classList.toggle('selected', ativo);
+                    card.setAttribute('aria-checked', ativo ? 'true' : 'false');
+                    var status = card.querySelector('.service-status');
+                    if (status) {
+                        status.textContent = ativo ? 'Selecionado' : 'Selecionar';
+                    }
+                });
+                if (input && alvo.dataset.servicoId) {
+                    input.value = alvo.dataset.servicoId;
+                }
+            }
 
             cards.forEach(function (card) {
                 card.addEventListener('click', function () {
-                    var selecionado = card.classList.toggle('selected');
-                    var status = card.querySelector('.service-status');
-                    if (status) {
-                        status.textContent = selecionado ? 'Selecionado' : 'Selecionar';
+                    selecionarCard(card);
+                });
+                card.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selecionarCard(card);
                     }
                 });
             });

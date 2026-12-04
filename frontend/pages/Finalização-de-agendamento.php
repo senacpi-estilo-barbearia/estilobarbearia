@@ -1,3 +1,130 @@
+<?php
+session_start();
+require_once __DIR__ . '/../../backend/models/agendamento.php';
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+function escapar(string $valor): string
+{
+    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+}
+
+function formatarDataHoraAgendamento(string $data, string $hora): string
+{
+    $horaLimpa = substr($hora, 0, 5);
+    $dt = DateTimeImmutable::createFromFormat('Y-m-d H:i', "$data $horaLimpa");
+    if (!$dt) {
+        return trim("$data $horaLimpa");
+    }
+
+    $dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    $meses = [
+        1 => 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+    ];
+
+    return sprintf(
+        '%s, %s de %s às %s',
+        $dias[(int) $dt->format('w')],
+        $dt->format('d'),
+        $meses[(int) $dt->format('n')],
+        $dt->format('H:i')
+    );
+}
+
+$agendamentoModel = new Agendamento();
+$mensagemErro = '';
+$agendamentoId = null;
+$servico = false;
+$profissional = false;
+$data = '';
+$hora = '';
+$dadosValidos = false;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirmar'])) {
+    $token = $_POST['csrf_token'] ?? '';
+    $rascunho = $_SESSION['agendamento'] ?? [];
+
+    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) {
+        $mensagemErro = 'Solicitação inválida. Atualize a página e tente novamente.';
+    } elseif (empty($rascunho['servico_id']) || empty($rascunho['profissional_id']) || empty($rascunho['data']) || empty($rascunho['hora'])) {
+        $mensagemErro = 'Dados do agendamento incompletos. Selecione todas as etapas novamente.';
+    } else {
+        try {
+            $usuarioId = (isset($_SESSION['usuario']['id']) && ($_SESSION['usuario']['tipo'] ?? '') === 'cliente')
+                ? (int) $_SESSION['usuario']['id']
+                : $agendamentoModel->obterUsuarioVisitante();
+
+            $agendamentoId = $agendamentoModel->criar(
+                $usuarioId,
+                (int) $rascunho['servico_id'],
+                (int) $rascunho['profissional_id'],
+                (string) $rascunho['data'],
+                (string) $rascunho['hora']
+            );
+            $_SESSION['agendamento_id'] = $agendamentoId;
+            unset($_SESSION['agendamento']);
+            header('Location: Finalização-de-agendamento.php');
+            exit;
+        } catch (InvalidArgumentException | RuntimeException $e) {
+            $mensagemErro = $e->getMessage();
+        } catch (Throwable $e) {
+            error_log('Erro ao concluir agendamento: ' . $e->getMessage());
+            $mensagemErro = 'Não foi possível concluir o agendamento. Tente novamente.';
+        }
+    }
+}
+
+if (!empty($_SESSION['agendamento_id'])) {
+    try {
+        $registro = $agendamentoModel->buscarPorId((int) $_SESSION['agendamento_id']);
+        if ($registro) {
+            $agendamentoId = (int) $registro['id'];
+            $servico = [
+                'nome' => $registro['servico_nome'],
+                'preco' => (float) $registro['servico_preco'],
+                'duracao_minutos' => (int) $registro['duracao_minutos'],
+            ];
+            $profissional = [
+                'nome' => $registro['profissional_nome'],
+            ];
+            $data = (string) $registro['data_agendamento'];
+            $hora = substr((string) $registro['hora_agendamento'], 0, 5);
+            $dadosValidos = true;
+        } else {
+            unset($_SESSION['agendamento_id']);
+        }
+    } catch (Throwable $e) {
+        error_log('Erro ao carregar agendamento concluído: ' . $e->getMessage());
+        $mensagemErro = 'Não foi possível carregar os dados do agendamento concluído.';
+    }
+}
+
+if (!$agendamentoId) {
+    $rascunho = $_SESSION['agendamento'] ?? [];
+    $servicoId = (int) ($rascunho['servico_id'] ?? 0);
+    $profissionalId = (int) ($rascunho['profissional_id'] ?? 0);
+    $data = trim((string) ($rascunho['data'] ?? ''));
+    $hora = trim((string) ($rascunho['hora'] ?? ''));
+
+    if ($servicoId > 0 && $profissionalId > 0 && $data !== '' && $hora !== '') {
+        try {
+            $servico = $agendamentoModel->buscarServico($servicoId);
+            $profissional = $servico
+                ? $agendamentoModel->buscarProfissional($profissionalId, $servicoId)
+                : false;
+            $dadosValidos = (bool) ($servico && $profissional);
+        } catch (Throwable $e) {
+            error_log('Erro ao carregar prévia do agendamento: ' . $e->getMessage());
+            $mensagemErro = 'Não foi possível carregar os dados selecionados.';
+        }
+    }
+}
+
+$clienteLogado = isset($_SESSION['usuario']) && ($_SESSION['usuario']['tipo'] ?? '') === 'cliente';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -216,7 +343,13 @@
 <body>
 
   <!-- Botão Voltar (Seta) -->
-  <a class="back-arrow-btn" href="escolha-horario.php" aria-label="Voltar">
+  <?php if ($agendamentoId): ?>
+    <a class="back-arrow-btn" href="index.php" data-href-cliente="rotine.php" aria-label="Voltar ao início">
+  <?php elseif ($dadosValidos): ?>
+    <a class="back-arrow-btn" href="escolha-horario.php" aria-label="Voltar">
+  <?php else: ?>
+    <a class="back-arrow-btn" href="escolha-serviço.php" aria-label="Voltar para escolha do serviço">
+  <?php endif; ?>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="19" y1="12" x2="5" y2="12"></line>
       <polyline points="12 19 5 12 12 5"></polyline>
@@ -225,6 +358,27 @@
 
   <div class="page-container">
     
+    <?php if ($mensagemErro !== ''): ?>
+    <div style="background:rgba(255,0,0,0.15);border:1px solid #ff4d4d;color:#ff4d4d;padding:12px 16px;border-radius:8px;margin-bottom:16px;text-align:center;" role="alert">
+        <?= escapar($mensagemErro) ?>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($agendamentoId && $dadosValidos): ?>
+    <!-- Resumo do agendamento concluído -->
+    <div class="selection-summary">
+      <div class="badge">
+        <span class="badge-label">Serviço</span>
+        <span class="badge-value"><?= escapar((string) $servico['nome']) ?></span>
+        <span class="badge-details">R$ <?= number_format((float) $servico['preco'], 2, ',', '.') ?> • <?= (int) $servico['duracao_minutos'] ?> min</span>
+      </div>
+
+      <div class="badge">
+        <span class="badge-label">Profissional</span>
+        <span class="badge-value"><?= escapar((string) $profissional['nome']) ?></span>
+      </div>
+    </div>
+
     <!-- Card de Confirmação -->
     <div class="success-card">
       <h1 class="success-title">Agendamento<br>concluído</h1>
@@ -234,11 +388,77 @@
         <polyline points="20 6 9 17 4 12"></polyline>
       </svg>
 
+      <!-- Data e Hora -->
+      <div class="date-badge">
+        <svg class="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span><?= escapar(formatarDataHoraAgendamento($data, $hora)) ?></span>
+      </div>
+
       <!-- Botão para Voltar -->
-      <a class="btn-primary" href="index.php" data-href-cliente="rotine.php">
-        Voltar à página inicial
+      <?php if ($clienteLogado): ?>
+        <a class="btn-primary" href="meusAgendamentos.php">
+          Ver meus agendamentos
+        </a>
+      <?php else: ?>
+        <a class="btn-primary" href="index.php" data-href-cliente="meusAgendamentos.php">
+          Voltar à página inicial
+        </a>
+      <?php endif; ?>
+    </div>
+    <?php elseif ($dadosValidos): ?>
+    <!-- Resumo antes de confirmar -->
+    <div class="selection-summary">
+      <div class="badge">
+        <span class="badge-label">Serviço selecionado</span>
+        <span class="badge-value"><?= escapar((string) $servico['nome']) ?></span>
+        <span class="badge-details">R$ <?= number_format((float) $servico['preco'], 2, ',', '.') ?> • <?= (int) $servico['duracao_minutos'] ?> min</span>
+      </div>
+
+      <div class="badge">
+        <span class="badge-label">Profissional selecionado</span>
+        <span class="badge-value"><?= escapar((string) $profissional['nome']) ?></span>
+      </div>
+    </div>
+
+    <!-- Card de Confirmação -->
+    <div class="success-card">
+      <h1 class="success-title">Confirmar<br>agendamento</h1>
+
+      <!-- Ícone de Confirmação (Check) -->
+      <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+
+      <!-- Data e Hora -->
+      <div class="date-badge">
+        <svg class="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span><?= escapar(formatarDataHoraAgendamento($data, $hora)) ?></span>
+      </div>
+
+      <!-- Botão para Confirmar -->
+      <form method="post" action="Finalização-de-agendamento.php" style="margin:0;">
+        <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
+        <button class="btn-primary" type="submit" name="confirmar" value="1">Confirmar Agendamento</button>
+      </form>
+    </div>
+    <?php else: ?>
+    <!-- Estado sem seleção -->
+    <div class="success-card">
+      <h1 class="success-title">Nenhum agendamento<br>selecionado</h1>
+      <p style="color:var(--text-secondary);text-align:center;max-width:440px;">
+        Escolha o serviço, profissional, data e horário antes de finalizar o seu agendamento.
+      </p>
+      <a class="btn-primary" href="escolha-serviço.php">
+        Iniciar agendamento
       </a>
     </div>
+    <?php endif; ?>
 
   </div>
 

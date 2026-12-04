@@ -1,3 +1,95 @@
+<?php
+session_start();
+require_once __DIR__ . '/../../backend/models/agendamento.php';
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+function escapar(string $valor): string
+{
+    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+}
+
+function fotoProfissionalUrl(array $profissional): string
+{
+    $fotoBanco = trim((string) ($profissional['foto'] ?? ''));
+    if ($fotoBanco !== '') {
+        $arquivo = basename($fotoBanco);
+        if (is_file(__DIR__ . '/../assets/images/profissionais/' . $arquivo)) {
+            return '../assets/images/profissionais/' . $arquivo;
+        }
+    }
+
+    $mapa = [
+        "Lucas 'Razor' Silva" => 'lucas-razor-silva.jpg',
+        'Felipe Santos' => 'felipe-santos.jpg',
+        'Rodrigo Lima' => 'rodrigo-lima.jpg',
+        'Arthur Souza' => 'arthur-souza.jpg',
+    ];
+    $nome = (string) ($profissional['nome'] ?? '');
+    $arquivo = $mapa[$nome] ?? 'lucas-razor-silva.jpg';
+    return '../assets/images/profissionais/' . $arquivo;
+}
+
+$servicoId = (int) ($_SESSION['agendamento']['servico_id'] ?? 0);
+if ($servicoId <= 0) {
+    header('Location: escolha-serviço.php');
+    exit;
+}
+
+$agendamentoModel = new Agendamento();
+$mensagemErro = '';
+$servico = false;
+$profissionais = [];
+
+try {
+    $servico = $agendamentoModel->buscarServico($servicoId);
+    if (!$servico) {
+        header('Location: escolha-serviço.php');
+        exit;
+    }
+    $profissionais = $agendamentoModel->listarProfissionais($servicoId);
+} catch (PDOException $e) {
+    error_log('Erro ao carregar profissionais: ' . $e->getMessage());
+    $mensagemErro = 'Não foi possível carregar os profissionais no momento.';
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token = $_POST['csrf_token'] ?? '';
+    $profissionalId = (int) ($_POST['profissional_id'] ?? 0);
+
+    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) {
+        $mensagemErro = 'Solicitação inválida. Atualize a página e tente novamente.';
+    } else {
+        try {
+            $profissionalValido = $profissionalId > 0
+                ? $agendamentoModel->buscarProfissional($profissionalId, $servicoId)
+                : false;
+            if ($profissionalValido) {
+                $profAnterior = (int) ($_SESSION['agendamento']['profissional_id'] ?? 0);
+                $_SESSION['agendamento']['profissional_id'] = $profissionalId;
+                if ($profAnterior !== $profissionalId) {
+                    unset($_SESSION['agendamento']['hora']);
+                }
+                unset($_SESSION['agendamento_id']);
+                header('Location: escolha-data.php');
+                exit;
+            }
+            $mensagemErro = 'Selecione um profissional válido para continuar.';
+        } catch (PDOException $e) {
+            error_log('Erro ao selecionar profissional: ' . $e->getMessage());
+            $mensagemErro = 'Não foi possível registrar o profissional. Tente novamente.';
+        }
+    }
+}
+
+$profissionalSelecionadoId = (int) ($_SESSION['agendamento']['profissional_id'] ?? 0);
+$idsProfissionais = array_map(static fn(array $p): int => (int) $p['id'], $profissionais);
+if (!in_array($profissionalSelecionadoId, $idsProfissionais, true)) {
+    $profissionalSelecionadoId = $idsProfissionais[0] ?? 0;
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -195,12 +287,24 @@
             background-color: #161616;
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
+            cursor: pointer;
 
             display: flex;
             flex-direction: column;
             gap: 16px;
 
             transition: border-color 0.2s ease;
+        }
+
+        .alert-error {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #dc3545;
+            border-radius: 12px;
+            background: rgba(220, 53, 69, 0.14);
+            color: #ff8b94;
+            text-align: center;
+            font-size: 14px;
         }
 
         .professional-card.selected {
@@ -505,148 +609,97 @@
 
         <div class="content-container">
 
-            <!-- PROFISSIONAIS -->
-            <section class="professionals-grid">
+            <?php if ($servico): ?>
+                <div class="selected-service">
+                    <span class="selected-label">Serviço selecionado</span>
+                    <span class="selected-name"><?= escapar((string) $servico['nome']) ?></span>
+                    <span class="selected-details">R$ <?= number_format((float) $servico['preco'], 2, ',', '.') ?> • <?= (int) $servico['duracao_minutos'] ?> minutos</span>
+                </div>
+            <?php endif; ?>
 
-                <!-- LUCAS -->
-                <article class="professional-card selected">
+            <?php if ($mensagemErro !== ''): ?>
+                <div class="alert-error" role="alert"><?= escapar($mensagemErro) ?></div>
+            <?php endif; ?>
 
-                    <img
-                        class="professional-image"
-                        src="../assets/images/profissionais/lucas-razor-silva.jpg"
-                        alt="Foto de Lucas Silva"
-                    >
+            <form method="post" action="escolha-profissional.php" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:40px;">
+                <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
+                <input type="hidden" name="profissional_id" id="profissional-id-input" value="<?= (int) $profissionalSelecionadoId ?>">
 
-                    <div class="professional-info">
-                        <h2 class="professional-name">
-                            Lucas 'Razor' Silva
-                        </h2>
+                <!-- PROFISSIONAIS -->
+                <section class="professionals-grid" role="radiogroup" aria-label="Profissionais disponíveis">
+                    <?php if (!$profissionais): ?>
+                        <p style="grid-column:1/-1;text-align:center;color:#999999;">Nenhum profissional disponível para este serviço.</p>
+                    <?php else: ?>
+                        <?php foreach ($profissionais as $prof): ?>
+                            <?php $selecionado = (int) $prof['id'] === $profissionalSelecionadoId; ?>
+                            <article
+                                class="professional-card<?= $selecionado ? ' selected' : '' ?>"
+                                data-profissional-id="<?= (int) $prof['id'] ?>"
+                                role="radio"
+                                aria-checked="<?= $selecionado ? 'true' : 'false' ?>"
+                                tabindex="0"
+                            >
+                                <img
+                                    class="professional-image"
+                                    src="<?= escapar(fotoProfissionalUrl($prof)) ?>"
+                                    alt="Foto de <?= escapar((string) $prof['nome']) ?>"
+                                >
 
-                        <p class="professional-role">
-                            Fundador & Master Barber
-                        </p>
-                    </div>
+                                <div class="professional-info">
+                                    <h2 class="professional-name"><?= escapar((string) $prof['nome']) ?></h2>
+                                    <p class="professional-role"><?= escapar((string) ($prof['especialidade'] ?? 'Barbeiro')) ?></p>
+                                </div>
 
-                    <div class="card-divider"></div>
+                                <div class="card-divider"></div>
 
-                    <div class="professional-footer">
-                        <span class="selection-status">Selecionado</span>
-                        <div class="selection-radio"></div>
-                    </div>
+                                <div class="professional-footer">
+                                    <span class="selection-status"><?= $selecionado ? 'Selecionado' : 'Selecionar' ?></span>
+                                    <div class="selection-radio"></div>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </section>
 
-                </article>
-
-                <!-- FELIPE -->
-                <article class="professional-card">
-
-                    <img
-                        class="professional-image"
-                        src="../assets/images/profissionais/felipe-santos.jpg"
-                        alt="Foto de Felipe Santos"
-                    >
-
-                    <div class="professional-info">
-                        <h2 class="professional-name">
-                            Felipe Santos
-                        </h2>
-
-                        <p class="professional-role">
-                            Especialista em Degradê
-                        </p>
-                    </div>
-
-                    <div class="card-divider"></div>
-
-                    <div class="professional-footer">
-                        <span class="selection-status">Selecionar</span>
-                        <div class="selection-radio"></div>
-                    </div>
-
-                </article>
-
-                <!-- RODRIGO -->
-                <article class="professional-card">
-
-                    <img
-                        class="professional-image"
-                        src="../assets/images/profissionais/rodrigo-lima.jpg"
-                        alt="Foto de Rodrigo Lima"
-                    >
-
-                    <div class="professional-info">
-                        <h2 class="professional-name">
-                            Rodrigo Lima
-                        </h2>
-
-                        <p class="professional-role">
-                            Especialista em Barboterapia
-                        </p>
-                    </div>
-
-                    <div class="card-divider"></div>
-
-                    <div class="professional-footer">
-                        <span class="selection-status">Selecionar</span>
-                        <div class="selection-radio"></div>
-                    </div>
-
-                </article>
-
-                <!-- ARTHUR -->
-                <article class="professional-card">
-
-                    <img
-                        class="professional-image"
-                        src="../assets/images/profissionais/arthur-souza.jpg"
-                        alt="Foto de Arthur Souza"
-                    >
-
-                    <div class="professional-info">
-                        <h2 class="professional-name">
-                            Arthur Souza
-                        </h2>
-
-                        <p class="professional-role">
-                            Especialista Visagismo
-                        </p>
-                    </div>
-
-                    <div class="card-divider"></div>
-
-                    <div class="professional-footer">
-                        <span class="selection-status">Selecionar</span>
-                        <div class="selection-radio"></div>
-                    </div>
-
-                </article>
-
-            </section>
-
-            <!-- BOTÕES -->
-            <div class="navigation-buttons">
-
-                <a href="escolha-serviço.php" class="btn-back">Voltar</a>
-
-                <a href="escolha-data.php" class="btn-next">PRÓXIMO →</a>
-
-            </div>
+                <!-- BOTÕES -->
+                <div class="navigation-buttons">
+                    <a href="escolha-serviço.php" class="btn-back">Voltar</a>
+                    <button type="submit" class="btn-next"<?= !$profissionais ? ' disabled' : '' ?>>PRÓXIMO →</button>
+                </div>
+            </form>
 
         </div>
 
     </main>
 
     <script>
-        // Seleção múltipla de profissionais: cada card alterna seu próprio estado
-        // ao ser clicado, sem desmarcar os demais.
         document.addEventListener('DOMContentLoaded', function () {
             var cards = document.querySelectorAll('.professional-card');
+            var input = document.getElementById('profissional-id-input');
+
+            function selecionarCard(alvo) {
+                cards.forEach(function (card) {
+                    var ativo = card === alvo;
+                    card.classList.toggle('selected', ativo);
+                    card.setAttribute('aria-checked', ativo ? 'true' : 'false');
+                    var status = card.querySelector('.selection-status');
+                    if (status) {
+                        status.textContent = ativo ? 'Selecionado' : 'Selecionar';
+                    }
+                });
+                if (input && alvo.dataset.profissionalId) {
+                    input.value = alvo.dataset.profissionalId;
+                }
+            }
 
             cards.forEach(function (card) {
                 card.addEventListener('click', function () {
-                    var selecionado = card.classList.toggle('selected');
-                    var status = card.querySelector('.selection-status');
-                    if (status) {
-                        status.textContent = selecionado ? 'Selecionado' : 'Selecionar';
+                    selecionarCard(card);
+                });
+                card.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selecionarCard(card);
                     }
                 });
             });

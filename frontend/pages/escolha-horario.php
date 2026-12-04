@@ -1,3 +1,99 @@
+<?php
+session_start();
+require_once __DIR__ . '/../../backend/models/agendamento.php';
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+function escapar(string $valor): string
+{
+    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+}
+
+function formatarDataPt(string $dataIso): string
+{
+    $dt = DateTimeImmutable::createFromFormat('Y-m-d', $dataIso);
+    if (!$dt) {
+        return $dataIso;
+    }
+    $dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    $meses = [
+        1 => 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+    ];
+    return sprintf('%s, %s de %s', $dias[(int) $dt->format('w')], $dt->format('d'), $meses[(int) $dt->format('n')]);
+}
+
+$servicoId = (int) ($_SESSION['agendamento']['servico_id'] ?? 0);
+$profissionalId = (int) ($_SESSION['agendamento']['profissional_id'] ?? 0);
+$data = trim((string) ($_SESSION['agendamento']['data'] ?? ''));
+
+if ($servicoId <= 0) {
+    header('Location: escolha-serviço.php');
+    exit;
+}
+if ($profissionalId <= 0) {
+    header('Location: escolha-profissional.php');
+    exit;
+}
+$dtData = DateTimeImmutable::createFromFormat('Y-m-d', $data);
+if (!$dtData || $dtData->format('Y-m-d') !== $data || $data < (new DateTimeImmutable('today'))->format('Y-m-d') || (int) $dtData->format('N') > 5) {
+    header('Location: escolha-data.php');
+    exit;
+}
+
+$agendamentoModel = new Agendamento();
+$mensagemErro = '';
+$servico = false;
+$profissional = false;
+$horarios = [];
+
+try {
+    $servico = $agendamentoModel->buscarServico($servicoId);
+    if (!$servico) {
+        header('Location: escolha-serviço.php');
+        exit;
+    }
+    $profissional = $agendamentoModel->buscarProfissional($profissionalId, $servicoId);
+    if (!$profissional) {
+        header('Location: escolha-profissional.php');
+        exit;
+    }
+    $horarios = $agendamentoModel->horariosDisponiveis($profissionalId, $data, (int) $servico['duracao_minutos']);
+} catch (PDOException $e) {
+    error_log('Erro ao carregar horários: ' . $e->getMessage());
+    $mensagemErro = 'Não foi possível carregar os horários disponíveis.';
+}
+
+$horariosValidos = [];
+foreach ($horarios as $item) {
+    if (!empty($item['disponivel'])) {
+        $horariosValidos[] = (string) $item['hora'];
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token = $_POST['csrf_token'] ?? '';
+    $horaEscolhida = trim((string) ($_POST['hora'] ?? ''));
+
+    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'], $token)) {
+        $mensagemErro = 'Solicitação inválida. Atualize a página e tente novamente.';
+    } elseif (!in_array($horaEscolhida, $horariosValidos, true)) {
+        $mensagemErro = 'Selecione um horário disponível para continuar.';
+    } else {
+        $_SESSION['agendamento']['hora'] = $horaEscolhida;
+        unset($_SESSION['agendamento_id']);
+        header('Location: Finalização-de-agendamento.php');
+        exit;
+    }
+}
+
+$horaSessao = (string) ($_SESSION['agendamento']['hora'] ?? '');
+$horaSelecionada = in_array($horaSessao, $horariosValidos, true)
+    ? $horaSessao
+    : ($horariosValidos[0] ?? '');
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -352,6 +448,23 @@
             background: #D9B653;
         }
 
+        .btn-next[disabled] {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .alert-error {
+            width: 800px;
+            max-width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #dc3545;
+            border-radius: 12px;
+            background: rgba(220, 53, 69, 0.14);
+            color: #ff8b94;
+            text-align: center;
+            font-size: 14px;
+        }
+
         /* ==============================
            RESPONSIVIDADE
         ============================== */
@@ -561,59 +674,93 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
 
-        <!-- HORÁRIOS DISPONÍVEIS -->
-        <section class="schedule-card">
-
-            <div class="time-grid">
-
-                <button class="time-option">09:00</button>
-                <button class="time-option">09:30</button>
-                <button class="time-option">10:00</button>
-                <button class="time-option">10:30</button>
-
-                <button class="time-option unavailable" disabled>11:00</button>
-                <button class="time-option">11:30</button>
-                <button class="time-option">14:00</button>
-                <button class="time-option selected">14:30</button>
-
-                <button class="time-option">15:00</button>
-                <button class="time-option">15:30</button>
-                <button class="time-option unavailable" disabled>16:00</button>
-                <button class="time-option">16:30</button>
-
-                <button class="time-option">17:00</button>
-                <button class="time-option">17:30</button>
-                <button class="time-option">18:00</button>
-
+        <?php if ($servico && $profissional): ?>
+            <div class="booking-summary">
+                <div class="summary-service">
+                    <span class="summary-title"><?= escapar((string) $servico['nome']) ?></span>
+                    <span class="summary-description">R$ <?= number_format((float) $servico['preco'], 2, ',', '.') ?> • <?= (int) $servico['duracao_minutos'] ?> min</span>
+                </div>
+                <div class="summary-professional">
+                    <span class="summary-title"><?= escapar((string) $profissional['nome']) ?></span>
+                    <span class="summary-description"><?= escapar((string) ($profissional['especialidade'] ?? 'Profissional')) ?></span>
+                </div>
             </div>
+        <?php endif; ?>
 
-        </section>
-
-        <!-- NAVEGAÇÃO -->
-        <div class="navigation-buttons">
-
-            <a href="escolha-data.php" class="btn btn-back">
-                Voltar
-            </a>
-
-            <a class="btn btn-next" href="Finalização-de-agendamento.php">
-                Confirmar Agendamento
-                <span>✓</span>
-            </a>
-
+        <div class="selected-date">
+            <span class="calendar-icon" aria-hidden="true"></span>
+            <span><?= escapar(formatarDataPt($data)) ?></span>
         </div>
+
+        <?php if ($mensagemErro !== ''): ?>
+            <div class="alert-error" role="alert"><?= escapar($mensagemErro) ?></div>
+        <?php endif; ?>
+
+        <form method="post" action="escolha-horario.php" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:40px;">
+            <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
+            <input type="hidden" name="hora" id="hora-selecionada-input" value="<?= escapar($horaSelecionada) ?>">
+
+            <!-- HORÁRIOS DISPONÍVEIS -->
+            <section class="schedule-card">
+                <?php if (!$horariosValidos): ?>
+                    <p style="text-align:center;color:#999999;">Não há horários disponíveis para esta data. Escolha outro dia.</p>
+                <?php else: ?>
+                    <div class="time-grid">
+                        <?php foreach ($horarios as $item): ?>
+                            <?php
+                            $horaItem = (string) $item['hora'];
+                            $disponivel = !empty($item['disponivel']);
+                            $selecionado = $disponivel && $horaItem === $horaSelecionada;
+                            $classes = 'time-option';
+                            if (!$disponivel) {
+                                $classes .= ' unavailable';
+                            } elseif ($selecionado) {
+                                $classes .= ' selected';
+                            }
+                            ?>
+                            <button
+                                type="button"
+                                class="<?= $classes ?>"
+                                <?php if ($disponivel): ?>
+                                    data-hora="<?= escapar($horaItem) ?>"
+                                    aria-pressed="<?= $selecionado ? 'true' : 'false' ?>"
+                                <?php else: ?>
+                                    disabled
+                                <?php endif; ?>
+                            ><?= escapar($horaItem) ?></button>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </section>
+
+            <!-- NAVEGAÇÃO -->
+            <div class="navigation-buttons">
+                <a href="escolha-data.php" class="btn btn-back">Voltar</a>
+                <button type="submit" class="btn btn-next"<?= $horaSelecionada === '' ? ' disabled' : '' ?>>
+                    Confirmar Agendamento
+                    <span>✓</span>
+                </button>
+            </div>
+        </form>
 
     </main>
 
     <script>
-        // Seleção múltipla de horários: cada horário alterna seu próprio estado
-        // ao ser clicado, sem desmarcar os demais.
         document.addEventListener('DOMContentLoaded', function () {
             var horarios = document.querySelectorAll('.time-option:not(.unavailable)');
+            var input = document.getElementById('hora-selecionada-input');
 
             horarios.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    btn.classList.toggle('selected');
+                    horarios.forEach(function (b) {
+                        b.classList.remove('selected');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
+                    btn.classList.add('selected');
+                    btn.setAttribute('aria-pressed', 'true');
+                    if (input && btn.dataset.hora) {
+                        input.value = btn.dataset.hora;
+                    }
                 });
             });
         });

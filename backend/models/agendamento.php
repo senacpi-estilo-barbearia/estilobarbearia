@@ -12,6 +12,37 @@ class Agendamento
         $this->pdo = $pdo;
     }
 
+    /**
+     * Retorna o ID do usuário visitante (cadastro opcional).
+     * Cria um visitante padrão no banco se ainda não existir.
+     */
+    public function obterUsuarioVisitante(): int
+    {
+        $email = 'visitante@estilobarbearia.local';
+
+        $stmt = $this->pdo->prepare("SELECT id FROM usuarios WHERE email = :email");
+        $stmt->execute([':email' => $email]);
+        $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($usuario) {
+            return (int) $usuario['id'];
+        }
+
+        $stmt = $this->pdo->prepare(
+            "INSERT IGNORE INTO usuarios (nome_completo, email, senha_hash, tipo)
+             VALUES (:nome, :email, :senha, 'cliente')"
+        );
+        $stmt->execute([
+            ':nome' => 'Visitante',
+            ':email' => $email,
+            ':senha' => password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT),
+        ]);
+
+        $stmt = $this->pdo->prepare("SELECT id FROM usuarios WHERE email = :email");
+        $stmt->execute([':email' => $email]);
+        return (int) $stmt->fetchColumn();
+    }
+
     public function listarServicos(): array
     {
         $stmt = $this->pdo->query("SELECT * FROM servicos WHERE ativo = 1 ORDER BY id");
@@ -209,6 +240,22 @@ class Agendamento
         );
         $stmt->execute([':usuario_id' => $usuarioId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function buscarPorId(int $id): array|false
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT a.id, a.usuario_id, a.servico_id, a.profissional_id,
+                    a.data_agendamento, a.hora_agendamento, a.status,
+                    s.nome AS servico_nome, s.preco AS servico_preco, s.duracao_minutos,
+                    p.nome AS profissional_nome, p.especialidade AS profissional_especialidade
+             FROM agendamentos a
+             JOIN servicos s ON s.id = a.servico_id
+             JOIN profissionais p ON p.id = a.profissional_id
+             WHERE a.id = :id"
+        );
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function cancelar(int $id, int $usuarioId): bool
