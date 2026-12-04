@@ -3,14 +3,14 @@
 require_once __DIR__ . '/_bootstrap.php';
 require_once __DIR__ . '/../../../backend/models/agendamento.php';
 require_once __DIR__ . '/../../../backend/models/servico.php';
-require_once __DIR__ . '/../../../backend/models/produto.php';
+require_once __DIR__ . '/../../../backend/models/profissional.php';
 
 $nomeAdmin = $adminName;
 $inicial = $adminInitial;
 $agendamentosHoje = (new Agendamento())->contarConfirmadosHoje();
 $clientesAtivos = $adminModel->contarClientes();
 $servicosAtivos = (new Servico())->contarAtivos();
-$produtosAtivos = (new Produto())->contarAtivos();
+$profissionaisAtivos = (new Profissional())->contarAtivos();
 
 function escapar(string $valor): string
 {
@@ -64,11 +64,6 @@ function escapar(string $valor): string
                 Agendamentos
             </a>
 
-            <a href="pedidos.php" class="nav-item">
-                <span>▤</span>
-                Pedidos
-            </a>
-
             <a href="clientes.php" class="nav-item">
                 <span>♙</span>
                 Clientes
@@ -77,11 +72,6 @@ function escapar(string $valor): string
             <a href="servicos.php" class="nav-item">
                 <span>✂</span>
                 Serviços
-            </a>
-
-            <a href="produtos.php" class="nav-item">
-                <span>▤</span>
-                Produtos
             </a>
 
             <a href="profissionais.php" class="nav-item">
@@ -234,15 +224,15 @@ function escapar(string $valor): string
             <article class="summary-card">
 
                 <div class="summary-card-top">
-                    <span class="summary-icon">▤</span>
+                    <span class="summary-icon">♧</span>
                     <span class="summary-status">Disponíveis</span>
                 </div>
 
-                <p class="summary-label">Produtos</p>
-                <strong class="summary-value"><?= $produtosAtivos ?></strong>
+                <p class="summary-label">Profissionais</p>
+                <strong class="summary-value"><?= $profissionaisAtivos ?></strong>
 
                 <span class="summary-description">
-                    Produtos ativos para retirada na loja
+                    Profissionais ativos para agendamento
                 </span>
 
             </article>
@@ -258,7 +248,7 @@ function escapar(string $valor): string
 
                 <p>
                     Use o menu para atualizar a agenda, os cadastros da equipe,
-                    os serviços e o catálogo de produtos disponíveis para retirada.
+                    os serviços e os clientes.
                 </p>
             </div>
 

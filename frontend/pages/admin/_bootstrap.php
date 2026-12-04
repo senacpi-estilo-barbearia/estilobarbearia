@@ -94,10 +94,8 @@ function admin_render_header(string $title, string $activePage, string $descript
             <nav class="navigation" aria-label="Navegação administrativa">
                 <a href="index.php" class="nav-item <?= $activePage === 'inicio' ? 'active' : '' ?>"><span>▦</span>Visão geral</a>
                 <a href="agendamentos.php" class="nav-item <?= $activePage === 'agendamentos' ? 'active' : '' ?>"><span>▣</span>Agendamentos</a>
-                <a href="pedidos.php" class="nav-item <?= $activePage === 'pedidos' ? 'active' : '' ?>"><span>▤</span>Pedidos</a>
                 <a href="clientes.php" class="nav-item <?= $activePage === 'clientes' ? 'active' : '' ?>"><span>♙</span>Clientes</a>
                 <a href="servicos.php" class="nav-item <?= $activePage === 'servicos' ? 'active' : '' ?>"><span>✂</span>Serviços</a>
-                <a href="produtos.php" class="nav-item <?= $activePage === 'produtos' ? 'active' : '' ?>"><span>▤</span>Produtos</a>
                 <a href="profissionais.php" class="nav-item <?= $activePage === 'profissionais' ? 'active' : '' ?>"><span>♧</span>Profissionais</a>
             </nav>
             <div class="sidebar-section-label">CONTA</div>

@@ -314,11 +314,6 @@ unset(
                 Agendamentos
             </a>
 
-            <a href="pedidos.php" class="nav-item">
-                <span>▤</span>
-                Pedidos
-            </a>
-
             <a href="clientes.php" class="nav-item active" aria-current="page">
                 <span>♙</span>
                 Clientes
@@ -327,11 +322,6 @@ unset(
             <a href="servicos.php" class="nav-item">
                 <span>✂</span>
                 Serviços
-            </a>
-
-            <a href="produtos.php" class="nav-item">
-                <span>▤</span>
-                Produtos
             </a>
 
             <a href="profissionais.php" class="nav-item">
