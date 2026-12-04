@@ -1,6 +1,9 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/../../backend/services/sessao.php';
+iniciar_sessao();
+require_once __DIR__ . '/../../backend/services/entrada.php';
+normalizar_entrada();
 
 require_once __DIR__ . '/../../backend/models/usuario.php';
 require_once __DIR__ . '/../../backend/services/image_upload_service.php';
@@ -134,6 +137,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $mensagem = 'Informe um e-mail válido.';
 
+        // Validar tamanhos (limites das colunas do banco)
+        } elseif (mb_strlen($dados['nome_completo'], 'UTF-8') > 150) {
+
+            $mensagem = 'O nome completo deve ter no máximo 150 caracteres.';
+
+        } elseif (strlen($dados['email']) > 191) {
+
+            $mensagem = 'O e-mail deve ter no máximo 191 caracteres.';
+
+        } elseif (strlen($dados['nome_usuario']) > 50) {
+
+            $mensagem = 'O nome de usuário deve ter no máximo 50 caracteres.';
+
+        } elseif (strlen($dados['telefone']) > 20) {
+
+            $mensagem = 'O telefone deve ter no máximo 20 caracteres.';
+
         // Validar nome de usuário
         } elseif (
             $dados['nome_usuario'] !== '' &&
@@ -151,7 +171,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             DateTime::createFromFormat(
                 '!Y-m-d',
                 $dados['data_nascimento']
-            )->format('Y-m-d') !== $dados['data_nascimento']
+            )->format('Y-m-d') !== $dados['data_nascimento'] ||
+            DateTime::createFromFormat('!Y-m-d', $dados['data_nascimento']) > new DateTime('today')
         )) {
 
             $mensagem = 'Informe uma data de nascimento válida.';

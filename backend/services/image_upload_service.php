@@ -79,7 +79,9 @@ class ImageUploadService
         $marker = '/frontend/';
         $position = stripos($scriptPath, $marker);
         if ($position === false) {
-            return null;
+            // Sem "/frontend/" no caminho (raiz pública em frontend/pages): URL relativa à página.
+            $nivel = stripos($scriptPath, '/admin/') !== false ? '../../' : '../';
+            return $nivel . $relativePath;
         }
 
         $frontendBase = substr($scriptPath, 0, $position + strlen('/frontend'));

@@ -1,6 +1,7 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/../../backend/services/sessao.php';
+iniciar_sessao();
 
 $_SESSION = [];
 

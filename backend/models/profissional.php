@@ -101,7 +101,8 @@ class Profissional
     {
         $stmt = $this->pdo->prepare("UPDATE profissionais SET ativo = :ativo WHERE id = :id");
         $stmt->execute([':ativo' => $ativo ? 1 : 0, ':id' => $id]);
-        return $stmt->rowCount() > 0;
+        // Sem linhas alteradas, o registro pode já estar no estado pedido: confere se existe.
+        return $stmt->rowCount() > 0 || $this->buscar($id) !== false;
     }
 
     public function contarAtivos(): int

@@ -2,6 +2,9 @@
 
 require_once __DIR__ . '/../config/connection.database.php';
 
+// Horários de atendimento são de Brasília; sem isso o PHP usa o fuso do php.ini (no XAMPP, Europe/Berlin).
+date_default_timezone_set('America/Sao_Paulo');
+
 class Agendamento
 {
     private PDO $pdo;
@@ -170,6 +173,27 @@ class Agendamento
                 $ocupadoFim = (clone $ocupadoInicio)->modify("+{$ocupado['duracao_minutos']} minutes");
                 if ($dataHora < $ocupadoFim && $fim > $ocupadoInicio) {
                     throw new RuntimeException('Este horário acabou de ser reservado.');
+                }
+            }
+
+            // O mesmo cliente não pode ter dois agendamentos sobrepostos, nem com profissionais diferentes.
+            $stmt = $this->pdo->prepare(
+                "SELECT a.hora_agendamento, s.duracao_minutos
+                 FROM agendamentos a
+                 JOIN servicos s ON s.id = a.servico_id
+                 WHERE a.usuario_id = :usuario_id
+                   AND a.data_agendamento = :data
+                   AND a.status = 'confirmado'"
+            );
+            $stmt->execute([':usuario_id' => $usuarioId, ':data' => $data]);
+            foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $proprio) {
+                $proprioInicio = DateTime::createFromFormat('Y-m-d H:i:s', "$data {$proprio['hora_agendamento']}");
+                if (!$proprioInicio) {
+                    continue;
+                }
+                $proprioFim = (clone $proprioInicio)->modify("+{$proprio['duracao_minutos']} minutes");
+                if ($dataHora < $proprioFim && $fim > $proprioInicio) {
+                    throw new RuntimeException('Você já tem um agendamento nesse horário.');
                 }
             }
 

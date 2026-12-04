@@ -1,5 +1,10 @@
-
 <?php
+
+// As migrações alteram o banco: só podem ser executadas pela linha de comando.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('Este script só pode ser executado pela linha de comando.');
+}
 
 require_once __DIR__ . '/../config/connection.database.php';
 

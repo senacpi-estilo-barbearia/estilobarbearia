@@ -1,5 +1,8 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../backend/services/sessao.php';
+iniciar_sessao();
+require_once __DIR__ . '/../../backend/services/entrada.php';
+normalizar_entrada();
 
 if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
     header('Location: login.php');
@@ -13,9 +16,9 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-function escapar(string $valor): string
+function escapar(?string $valor): string
 {
-    return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
 }
 
 if (!isset($_SESSION['agendamento_draft'])) {
@@ -54,7 +57,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($acao === 'data') {
             $data = trim((string) ($_POST['data'] ?? ''));
             $dia = DateTime::createFromFormat('Y-m-d', $data);
-            if ($dia && $dia->format('Y-m-d') === $data && $dia->format('N') < 6) {
+            $hoje = new DateTimeImmutable('today');
+            $dentroDoPrazo = $data >= $hoje->format('Y-m-d') && $data <= $hoje->modify('+59 days')->format('Y-m-d');
+            if ($dia && $dia->format('Y-m-d') === $data && $dia->format('N') < 6 && $dentroDoPrazo) {
                 $draft['data'] = $data;
                 $step = 4;
             } else {

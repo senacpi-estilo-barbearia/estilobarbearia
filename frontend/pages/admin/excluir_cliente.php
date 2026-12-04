@@ -1,6 +1,9 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/../../../backend/services/sessao.php';
+iniciar_sessao();
+require_once __DIR__ . '/../../../backend/services/entrada.php';
+normalizar_entrada();
 
 require_once __DIR__ . '/../../../backend/models/usuario.php';
 

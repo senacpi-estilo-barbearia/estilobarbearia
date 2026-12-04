@@ -1,6 +1,9 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/../../backend/services/sessao.php';
+iniciar_sessao();
+require_once __DIR__ . '/../../backend/services/entrada.php';
+normalizar_entrada();
 
 require_once __DIR__ . '/../../backend/controllers/auth_controller.php';
 
@@ -438,7 +441,7 @@ function escapar(string $valor): string
             <footer>
                 <p>
                     Ao continuar, você concorda com os Termos de Uso e a
-                    <a href="privacidadeConta.html">Política de Privacidade</a>.
+                    <a href="visitante-privacidade.php">Política de Privacidade</a>.
                 </p>
 
                 <a href="login.php" class="login-link">Já tem conta? Entrar</a>

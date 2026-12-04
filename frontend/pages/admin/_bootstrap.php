@@ -1,8 +1,10 @@
 <?php
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/../../../backend/services/sessao.php';
+iniciar_sessao();
+
+require_once __DIR__ . '/../../../backend/services/entrada.php';
+normalizar_entrada();
 
 require_once __DIR__ . '/../../../backend/models/usuario.php';
 require_once __DIR__ . '/../../../backend/services/image_upload_service.php';
@@ -84,7 +86,7 @@ function admin_render_header(string $title, string $activePage, string $descript
     <body>
     <div class="dashboard">
         <aside class="sidebar">
-            <a href="../index.html" class="brand">
+            <a href="../index.php" class="brand">
                 <div class="brand-icon">✂</div>
                 <div class="brand-name">ESTILO<br>BARBEARIA</div>
             </a>
@@ -103,7 +105,7 @@ function admin_render_header(string $title, string $activePage, string $descript
                 <a href="meuPerfil.php" class="nav-item"><span>♙</span>Meu perfil</a>
             </nav>
             <div class="sidebar-footer">
-                <a href="../index.html" class="footer-button">↩ Voltar ao site</a>
+                <a href="../index.php" class="footer-button">↩ Voltar ao site</a>
                 <a href="../logout.php" class="footer-button logout">⇥ Sair da conta</a>
             </div>
         </aside>

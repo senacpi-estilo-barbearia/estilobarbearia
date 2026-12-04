@@ -1,6 +1,9 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/../../../backend/services/sessao.php';
+iniciar_sessao();
+require_once __DIR__ . '/../../../backend/services/entrada.php';
+normalizar_entrada();
 
 require_once __DIR__ . '/../../../backend/models/usuario.php';
 require_once __DIR__ . '/../../../backend/services/image_upload_service.php';
@@ -132,7 +135,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mensagem = 'O telefone deve ter no máximo 20 caracteres.';
         } elseif ($dados['data_nascimento'] !== '' && (
             !DateTime::createFromFormat('!Y-m-d', $dados['data_nascimento']) ||
-            DateTime::createFromFormat('!Y-m-d', $dados['data_nascimento'])->format('Y-m-d') !== $dados['data_nascimento']
+            DateTime::createFromFormat('!Y-m-d', $dados['data_nascimento'])->format('Y-m-d') !== $dados['data_nascimento'] ||
+            DateTime::createFromFormat('!Y-m-d', $dados['data_nascimento']) > new DateTime('today')
         )) {
             $mensagem = 'Informe uma data de nascimento válida.';
         } else {

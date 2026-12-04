@@ -1,6 +1,9 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/../../../backend/services/sessao.php';
+iniciar_sessao();
+require_once __DIR__ . '/../../../backend/services/entrada.php';
+normalizar_entrada();
 
 require_once __DIR__ . '/../../../backend/models/usuario.php';
 
@@ -95,9 +98,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($dataNascimento !== '') {
         $dataValida = DateTime::createFromFormat('!Y-m-d', $dataNascimento);
 
-        if (!$dataValida || $dataValida->format('Y-m-d') !== $dataNascimento) {
+        if (!$dataValida || $dataValida->format('Y-m-d') !== $dataNascimento || $dataValida > new DateTime('today')) {
             $erros[] = 'Informe uma data de nascimento válida.';
         }
+    }
+
+    // Validação do nome de usuário (mesmo formato exigido no perfil do cliente).
+    if ($nomeUsuario !== '' && (!preg_match('/^[a-zA-Z0-9._]+$/', $nomeUsuario) || strlen($nomeUsuario) > 50)) {
+        $erros[] = 'Nome de usuário inválido. Use apenas letras, números, ponto ou sublinhado, com até 50 caracteres.';
     }
 
     if (empty($erros)) {

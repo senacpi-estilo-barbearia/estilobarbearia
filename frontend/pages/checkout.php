@@ -1,5 +1,8 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../backend/services/sessao.php';
+iniciar_sessao();
+require_once __DIR__ . '/../../backend/services/entrada.php';
+normalizar_entrada();
 if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
     header('Location: login.php');
     exit;
@@ -22,6 +25,7 @@ if (empty($_SESSION['checkout_idempotencia'])) {
 
 $usuarioId = (int) $_SESSION['usuario']['id'];
 $mensagem = '';
+$sucesso = '';
 $erro = false;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrf = $_POST['csrf_token'] ?? '';
@@ -36,9 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $pedidoId = (new Pedido())->criarDoCarrinho($usuarioId, $chave);
             $_SESSION['checkout_idempotencia'] = bin2hex(random_bytes(32));
-            $_SESSION['order_flash'] = 'Pedido criado. O pagamento não foi processado; a retirada é presencial.';
-            header('Location: meusPedidos.php?id=' . $pedidoId);
-            exit;
+            $sucesso = 'Pedido nº ' . $pedidoId . ' criado. O pagamento não foi processado; a retirada é presencial.';
         } catch (DomainException | InvalidArgumentException $e) {
             $mensagem = $e->getMessage();
         } catch (PDOException $e) {
@@ -87,9 +89,9 @@ foreach ($itens as $item) {
     <header class="shop-header">
         <a class="shop-brand" href="rotine.php">ESTILO<br>BARBEARIA</a>
         <nav aria-label="Navegação da loja">
-            <a href="loja.php">Loja</a>
-            <a href="carrinho.php">Carrinho</a>
-            <a href="meusPedidos.php">Meus pedidos</a>
+            <a href="index.php">Loja</a>
+            <a href="checkout.php">Carrinho</a>
+            <a href="meuPerfil.php">Meus pedidos</a>
             <a href="logout.php">Sair</a>
         </nav>
     </header>
@@ -102,13 +104,16 @@ foreach ($itens as $item) {
         <?php if ($mensagem !== ''): ?>
             <div class="shop-message error" role="alert"><?= checkout_e($mensagem) ?></div>
         <?php endif; ?>
+        <?php if ($sucesso !== ''): ?>
+            <div class="shop-message" role="status"><?= checkout_e($sucesso) ?></div>
+        <?php endif; ?>
         <?php if ($erro): ?>
             <div class="shop-message error" role="alert">Não foi possível consultar seu carrinho. Tente novamente.</div>
         <?php elseif (!$itens): ?>
-            <div class="shop-empty">Seu carrinho está vazio. <a class="text-button" href="loja.php">Voltar à loja</a></div>
+            <div class="shop-empty">Seu carrinho está vazio. <a class="text-button" href="index.php">Voltar à loja</a></div>
         <?php elseif ($temIndisponiveis): ?>
             <div class="shop-message error" role="alert">Há produtos indisponíveis. Remova-os do carrinho antes de continuar.</div>
-            <a class="primary-button button-link" href="carrinho.php">Voltar ao carrinho</a>
+            <a class="primary-button button-link" href="checkout.php">Voltar ao carrinho</a>
         <?php else: ?>
             <section class="checkout-review">
                 <div class="checkout-lines">
@@ -138,7 +143,7 @@ foreach ($itens as $item) {
                         <label class="checkout-confirm"><input type="checkbox" name="confirmar" value="1" required> Confirmo os produtos e quantidades acima.</label>
                         <button class="primary-button" type="submit">Criar pedido</button>
                     </form>
-                    <a class="text-button" href="carrinho.php">Voltar e alterar o carrinho</a>
+                    <a class="text-button" href="checkout.php">Voltar e alterar o carrinho</a>
                 </aside>
             </section>
         <?php endif; ?>

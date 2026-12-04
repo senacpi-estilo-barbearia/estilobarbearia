@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../models/usuario.php';
+require_once __DIR__ . '/../services/sessao.php';
 
 class AuthController
 {
@@ -15,7 +16,7 @@ class AuthController
     private function iniciarSessao(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
-            session_start();
+            iniciar_sessao();
         }
     }
 
@@ -38,6 +39,20 @@ class AuthController
             ];
         }
 
+        // Validar tamanhos (limites das colunas do banco)
+        if (mb_strlen($nome, 'UTF-8') > 150) {
+            return ['sucesso' => false, 'mensagem' => 'O nome completo deve ter no máximo 150 caracteres.'];
+        }
+        if (strlen($email) > 191) {
+            return ['sucesso' => false, 'mensagem' => 'O e-mail deve ter no máximo 191 caracteres.'];
+        }
+        if (strlen($telefone) > 20) {
+            return ['sucesso' => false, 'mensagem' => 'O telefone deve ter no máximo 20 caracteres.'];
+        }
+        if (strlen($nomeUsuario) > 50) {
+            return ['sucesso' => false, 'mensagem' => 'O nome de usuário deve ter no máximo 50 caracteres.'];
+        }
+
         // Validar e-mail
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return [
@@ -54,11 +69,19 @@ class AuthController
             ];
         }
 
+        // O bcrypt só considera os 72 primeiros bytes: senhas maiores seriam truncadas em silêncio.
+        if (strlen($senha) > 72) {
+            return [
+                'sucesso' => false,
+                'mensagem' => 'A senha deve possuir no máximo 72 caracteres.'
+            ];
+        }
+
         // Validar data de nascimento
         if ($nascimento !== '') {
             $data = DateTime::createFromFormat('!Y-m-d', $nascimento);
 
-            if (!$data || $data->format('Y-m-d') !== $nascimento) {
+            if (!$data || $data->format('Y-m-d') !== $nascimento || $data > new DateTime('today')) {
                 return [
                     'sucesso' => false,
                     'mensagem' => 'Informe uma data de nascimento válida.'
@@ -99,6 +122,9 @@ class AuthController
     }
 
     // Realizar login
+    // Hash de uma senha qualquer, usado só para o tempo de resposta do login não revelar se o e-mail existe.
+    private const HASH_FALSO = '$2y$10$05U0rzk7BRIY6.LzA49lFuS0HY5LQz99R9J42HQFBQulOnm8uSlKe';
+
     public function login(string $email, string $senha): array
     {
         $email = strtolower(trim($email));
@@ -113,11 +139,11 @@ class AuthController
         // Buscar usuário
         $usuario = $this->usuarioModel->buscarPorEmail($email);
 
+        // Sempre confere um hash (um falso, se o e-mail não existe): o tempo de resposta é o mesmo.
+        $senhaConfere = password_verify($senha, $usuario ? $usuario['senha_hash'] : self::HASH_FALSO);
+
         // Verificar existência e senha
-        if (
-            !$usuario ||
-            !password_verify($senha, $usuario['senha_hash'])
-        ) {
+        if (!$usuario || !$senhaConfere) {
             return [
                 'sucesso' => false,
                 'mensagem' => 'E-mail ou senha incorretos.'

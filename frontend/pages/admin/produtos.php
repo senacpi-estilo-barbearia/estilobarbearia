@@ -56,8 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($form['nome'] === '' || strlen($form['nome']) > 150) {
         $errors[] = 'Informe um nome com até 150 caracteres.';
     }
-    if ($preco === false || $preco < 0) {
-        $errors[] = 'Informe um preço válido, maior ou igual a zero.';
+    if ($preco === false || $preco < 0 || $preco > 99999999.99) {
+        $errors[] = 'Informe um preço válido, entre 0 e 99.999.999,99.';
     }
     $descricaoTamanho = function_exists('mb_strlen')
         ? mb_strlen($form['descricao'], 'UTF-8')

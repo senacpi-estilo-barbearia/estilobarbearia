@@ -57,11 +57,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($form['nome'] === '' || strlen($form['nome']) > 100) {
         $errors[] = 'Informe um nome com até 100 caracteres.';
     }
-    if ($preco === false || $preco < 0) {
-        $errors[] = 'Informe um preço válido, maior ou igual a zero.';
+    if ($preco === false || $preco < 0 || $preco > 99999999.99) {
+        $errors[] = 'Informe um preço válido, entre 0 e 99.999.999,99.';
     }
     if ($duracao === false || $duracao < 1 || $duracao > 480) {
         $errors[] = 'A duração deve estar entre 1 e 480 minutos.';
+    }
+    if (is_array(filter_input(INPUT_POST, 'id', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY))) {
+        $errors[] = 'Serviço inválido.';
+    } elseif ($editId && !$model->buscar($editId)) {
+        $errors[] = 'Serviço não encontrado.';
     }
 
     if (!$errors) {

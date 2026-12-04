@@ -1,15 +1,33 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/../../backend/services/sessao.php';
+iniciar_sessao();
+require_once __DIR__ . '/../../backend/services/entrada.php';
+normalizar_entrada();
 
 require_once __DIR__ . '/../../backend/controllers/auth_controller.php';
+
+// Páginas do cliente para onde o login pode devolver o usuário (?destino=).
+// Lista fechada: nunca aceita um endereço livre, o que evitaria redirecionamento para outro site.
+$destinosPermitidos = [
+    'rotine.php', 'meuPerfil.php', 'meusAgendamentos.php', 'notificacao.php',
+    'seguranca.php', 'privacidadeConta.php', 'privacidadeContaConfirmar.php'
+];
+$destino = $_POST['destino'] ?? $_GET['destino'] ?? '';
+if (!is_string($destino) || !in_array($destino, $destinosPermitidos, true)) {
+    $destino = '';
+}
+
+// O cliente entra sempre por meuPerfil.php: é ali que a interface fica sabendo da sessão real
+// (data-sessao-real) e, em seguida, o navegacao.js leva o cliente ao destino pedido.
+$paginaInicialCliente = 'meuPerfil.php' . ($destino !== '' ? '?destino=' . rawurlencode($destino) : '');
 
 // Redirecionar usuários que já estão autenticados
 if (isset($_SESSION['usuario'])) {
     if ($_SESSION['usuario']['tipo'] === 'admin') {
         header('Location: admin/index.php');
     } else {
-        header('Location: meuPerfil.php');
+        header('Location: ' . $paginaInicialCliente);
     }
 
     exit;
@@ -56,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($resultado['tipo'] === 'admin') {
                     header('Location: admin/index.php');
                 } else {
-                    header('Location: meuPerfil.php');
+                    header('Location: ' . $paginaInicialCliente);
                 }
 
                 exit;
@@ -377,6 +395,7 @@ function escapar(string $valor): string
             <form class="login-form" id="login-form" method="POST" action="login.php">
 
                 <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
+                <input type="hidden" name="destino" value="<?= escapar($destino) ?>">
 
                 <div class="form-group">
                     <label for="email">E-mail</label>
