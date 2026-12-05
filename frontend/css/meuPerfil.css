@@ -1,0 +1,670 @@
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #080808;
+    --sidebar: #151515;
+    --card: #151515;
+    --input: #0D0D0D;
+    --hover: #1D1D1D;
+
+    --gold: #E9C664;
+    --gold-bg: rgba(233, 198, 100, 0.13);
+
+    --white: #FFFFFF;
+    --gray: #999999;
+
+    --border: rgba(255, 255, 255, 0.09);
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: 'Instrument Sans', sans-serif;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 280px;
+    min-width: 280px;
+    min-height: 100vh;
+
+    padding: 40px 24px;
+
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+
+    background: var(--gold-bg);
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.brand-name {
+    font-family: 'Kadwa', serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+
+/* NAVEGAÇÃO */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    height: 42px;
+    padding: 0 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border-radius: 10px;
+
+    color: var(--gray);
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s;
+}
+
+.nav-item span {
+    font-size: 18px;
+}
+
+.nav-item:hover:not(.disabled) {
+    background: var(--gold-bg);
+    color: var(--gold);
+}
+
+.nav-item:focus-visible,
+.footer-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.nav-item.disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.nav-item.active {
+    background: var(--gold-bg);
+    color: var(--gold);
+    font-weight: 700;
+}
+
+
+/* RODAPÉ */
+
+.sidebar-footer {
+    margin-top: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-button {
+    height: 46px;
+    padding: 0 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--white);
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.footer-button:hover {
+    border-color: rgba(233, 198, 100, 0.5);
+    color: var(--gold);
+}
+
+.footer-button.logout {
+    background: var(--gold-bg);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.footer-button.logout:hover {
+    background: rgba(233, 198, 100, 0.22);
+}
+
+
+/* =========================
+   CONTEÚDO PRINCIPAL
+========================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+
+    padding: 56px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+
+/* CABEÇALHO */
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.user-avatar-small {
+    width: 32px;
+    height: 32px;
+
+    background: var(--gold-bg);
+    border: 1px solid rgba(233, 198, 100, 0.27);
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--gold);
+    font-family: 'Kadwa', serif;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.user-avatar-small img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+/* TÍTULO */
+
+.page-title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.page-title h1 {
+    font-family: 'Kadwa', serif;
+    font-size: 42px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.page-title p {
+    color: var(--gray);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+
+/* =========================
+   CARTÃO DE PERFIL
+========================= */
+
+.profile-card {
+    padding: 28px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.profile-photo {
+    width: 88px;
+    height: 88px;
+    min-width: 88px;
+
+    background: var(--gold-bg);
+    border: 1px solid rgba(233, 198, 100, 0.27);
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--gold);
+    font-family: 'Kadwa', serif;
+    font-size: 32px;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-description {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-description h2 {
+    font-family: 'Kadwa', serif;
+    font-size: 24px;
+    line-height: 1.45;
+}
+
+.profile-description p {
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 22.5px;
+}
+
+
+/* BOTÕES DA FOTO */
+
+.photo-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.photo-upload-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.photo-upload-form input[type="file"] {
+    max-width: 220px;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.photo-button,
+.remove-photo {
+    height: 48px;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.remove-photo {
+    background: transparent;
+}
+
+.remove-photo:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+.personal-card {
+    padding: 28px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* CABEÇALHO DO FORMULÁRIO */
+
+.card-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-heading h2 {
+    font-family: 'Kadwa', serif;
+    font-size: 24px;
+    line-height: 1.45;
+}
+
+.card-heading p {
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 22.5px;
+}
+
+
+/* LINHAS */
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* CAMPOS */
+
+.form-group {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 52px;
+
+    padding: 0 16px;
+
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+
+    color: var(--white);
+    font-size: 15px;
+
+    transition: 0.2s;
+}
+
+.form-group input::placeholder {
+    color: var(--gray);
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(233, 198, 100, 0.08);
+}
+
+.form-group small {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 18px;
+}
+
+
+/* AVISO */
+
+.form-notice {
+    padding-top: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-notice span {
+    color: var(--gray);
+    font-size: 20px;
+}
+
+.form-notice p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 19.5px;
+}
+
+
+/* DIVISÓRIA */
+
+.form-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+}
+
+
+/* =========================
+   BOTÕES DO FORMULÁRIO
+========================= */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.save-button {
+    width: 240px;
+    height: 64px;
+
+    background: var(--gold-bg);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+
+    color: var(--white);
+    font-family: 'Kadwa', serif;
+    font-size: 16px;
+
+    transition: 0.2s;
+}
+
+.save-button:hover {
+    background: rgba(233, 198, 100, 0.22);
+}
+
+.cancel-button {
+    height: 48px;
+    padding: 0 20px;
+
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-hint {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .main-content {
+        padding: 32px;
+    }
+
+    .profile-card {
+        flex-wrap: wrap;
+    }
+
+    .photo-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 24px 16px;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar-footer {
+        margin-top: 0;
+    }
+
+    .main-content {
+        padding: 24px 16px;
+    }
+
+    .page-title h1 {
+        font-size: 32px;
+    }
+
+    .page-title p {
+        font-size: 14px;
+    }
+
+    .profile-card {
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .profile-description {
+        flex-basis: calc(100% - 110px);
+    }
+
+    .photo-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .photo-button,
+    .remove-photo {
+        width: 100%;
+    }
+
+    .personal-card {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .save-button,
+    .cancel-button {
+        width: 100%;
+    }
+
+}

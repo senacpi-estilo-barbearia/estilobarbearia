@@ -1,0 +1,605 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #080808;
+  --sidebar: #151515;
+  --panel: #151515;
+  --input: #0D0D0D;
+  --secondary: #1D1D1D;
+  --gold: #E9C664;
+  --text: #FFFFFF;
+  --muted: #999999;
+  --border: rgba(255, 255, 255, 0.09);
+  --gold-bg: rgba(233, 198, 100, 0.13);
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  overflow-y: auto;
+  background: #151515;
+  padding: 40px 24px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Kadwa', serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--gold-bg);
+  color: var(--gold);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navigation a {
+  height: 42px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  text-decoration: none;
+<<<<<<< HEAD
+  transition: background-color .2s, color .2s;
+}
+
+.menu a:hover,
+.menu a:focus-visible,
+.menu a.active {
+  background: rgba(233, 198, 100, 0.13);
+  color: #E9C664;
+}
+
+.menu a:focus-visible,
+.sidebar-footer a:focus-visible,
+.new-appointment:focus-visible,
+.cancel-button:focus-visible {
+  outline: 2px solid #E9C664;
+  outline-offset: 3px;
+}
+
+.menu a.active {
+  font-weight: 700;
+}
+
+.menu .disabled {
+  color: #696969;
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.menu .disabled > span {
+  color: inherit;
+}
+
+.sidebar-footer {
+}
+
+.home-button {
+  color: white;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+}
+
+.logout-button {
+  color: var(--gold);
+  background: var(--gold-bg);
+  border: 1px solid var(--gold);
+}
+
+/* CONTEÚDO */
+
+.main-content {
+>>>>>>> origin/frontend-integracao-main
+  flex: 1;
+  min-width: 0;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.breadcrumb {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.avatar-small {
+  width: 32px;
+  height: 32px;
+  background: var(--gold-bg);
+  border: 1px solid rgba(233, 198, 100, .27);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-family: 'Kadwa', serif;
+  font-weight: 700;
+}
+
+.page-heading h1 {
+  font-family: 'Kadwa', serif;
+  font-size: 42px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* RESUMO + NOVO AGENDAMENTO */
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.summary p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.btn-outline {
+  min-width: 210px;
+  height: 56px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid white;
+  border-radius: 10px;
+  color: white;
+  font-family: 'Kadwa', serif;
+  font-size: 16px;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* PAINÉIS */
+
+.panel {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel h2 {
+  font-family: 'Kadwa', serif;
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.panel-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+/* PRÓXIMO AGENDAMENTO */
+
+.appointment-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.date-box {
+  width: 102px;
+  min-width: 102px;
+  height: 116px;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.date-box .month {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.date-box .day {
+  font-family: 'Kadwa', serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.date-box .weekday {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.appointment-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.appointment-details .label {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.appointment-details h2 {
+  font-size: 26px;
+}
+
+.appointment-details p {
+  font-size: 15px;
+}
+
+.barber-photo {
+  width: 106px;
+  height: 116px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.appointment-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-gold {
+  width: 210px;
+  height: 56px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  color: white;
+  font-family: 'Kadwa', serif;
+  font-size: 16px;
+}
+
+.btn-gold:hover {
+  background: rgba(233, 198, 100, .25);
+}
+
+.btn-secondary {
+  height: 42px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* HISTÓRICO */
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.history-table th {
+  padding: 0 0 16px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-table td {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-table tr:last-child td {
+  border-bottom: none;
+}
+
+.history-table th:first-child,
+.history-table td:first-child {
+  width: 12%;
+}
+
+.history-table th:nth-child(2),
+.history-table td:nth-child(2) {
+  width: 55%;
+}
+
+.history-table th:last-child,
+.history-table td:last-child {
+  text-align: right;
+}
+
+.history-table .date {
+  font-weight: 700;
+}
+
+.history-table .muted {
+  color: var(--muted);
+}
+
+.details-link {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.details-link:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+  .main-content {
+    padding: 36px;
+  }
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 80px;
+    min-width: 80px;
+    padding: 24px 12px;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .brand > div:last-child,
+  .navigation a span,
+  .sidebar-bottom span {
+    display: none;
+  }
+
+  .navigation a,
+  .sidebar-bottom a {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .main-content {
+    padding: 28px 20px;
+  }
+
+  .page-heading h1 {
+    font-size: 32px;
+  }
+
+  .summary {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .barber-photo {
+    display: none;
+  }
+
+  .appointment-actions {
+    flex-wrap: wrap;
+  }
+
+  .history-table th:nth-child(2),
+  .history-table td:nth-child(2) {
+    width: auto;
+  }
+
+  .history-table td {
+    padding-right: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sidebar {
+    width: 64px;
+    min-width: 64px;
+    padding: 20px 8px;
+  }
+
+  .main-content {
+    padding: 24px 14px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .page-heading h1 {
+    font-size: 28px;
+  }
+
+  .appointment-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .date-box {
+    width: 100%;
+    height: auto;
+    padding: 12px;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .date-box .day {
+    font-size: 28px;
+  }
+
+  .appointment-details h2 {
+    font-size: 22px;
+  }
+
+  .appointment-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-gold,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Histórico em linhas empilhadas: data | serviço + profissional | link */
+  .history-table thead {
+    display: none;
+  }
+
+  .history-table tr {
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .history-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .history-table td,
+  .history-table td:first-child,
+  .history-table td:nth-child(2),
+  .history-table td:last-child {
+    width: auto;
+    padding: 0;
+    border: none;
+  }
+
+  .history-table td.date {
+    grid-row: 1 / 3;
+  }
+
+  .history-table td.muted {
+    grid-column: 2;
+    font-size: 13px;
+  }
+
+  .history-table td:last-child {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}

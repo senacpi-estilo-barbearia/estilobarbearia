@@ -1,0 +1,493 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  :root {
+    --background: #080808;
+    --sidebar: #151515;
+    --panel: #151515;
+    --input: #0D0D0D;
+    --secondary: #1D1D1D;
+    --gold: #E9C664;
+    --text: #FFFFFF;
+    --muted: #999999;
+    --border: rgba(255,255,255,0.09);
+    --gold-bg: rgba(233,198,100,0.13);
+  }
+  
+  body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+  }
+  
+  button,
+  input {
+    font-family: inherit;
+  }
+  
+  .dashboard {
+    display: flex;
+    min-height: 100vh;
+  }
+  
+  /* SIDEBAR */
+  
+  .sidebar {
+    width: 280px;
+    min-width: 280px;
+    min-height: 100vh;
+    padding: 40px 24px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Kadwa', serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+  
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--gold-bg);
+    color: var(--gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+  }
+  
+  .navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .navigation a {
+    height: 42px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: .2s;
+  }
+  
+  .navigation a:hover {
+    background: var(--secondary);
+    color: white;
+  }
+  
+  .navigation a.active {
+    background: var(--gold-bg);
+    color: var(--gold);
+    font-weight: 700;
+  }
+  
+  .sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .sidebar-bottom a {
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .home-button {
+    color: white;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+  }
+  
+  .logout-button {
+    color: var(--gold);
+    background: var(--gold-bg);
+    border: 1px solid var(--gold);
+  }
+  
+  /* CONTEÚDO */
+  
+  .main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .breadcrumb {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  
+  .user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  
+  .avatar-small {
+    width: 32px;
+    height: 32px;
+    background: var(--gold-bg);
+    border: 1px solid rgba(233,198,100,.27);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: 'Kadwa', serif;
+    font-weight: 700;
+  }
+  
+  .page-heading h1 {
+    font-family: 'Kadwa', serif;
+    font-size: 42px;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  
+  .page-heading p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  
+  /* PAINÉIS */
+  
+  .panel {
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .panel-heading h2 {
+    font-family: 'Kadwa', serif;
+    font-size: 24px;
+    line-height: 1.45;
+  }
+  
+  .panel-heading p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 22.5px;
+  }
+  
+  /* SENHAS */
+  
+  .password-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  
+  .password-fields {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .field label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .field input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+  }
+  
+  .field input:focus {
+    border-color: var(--gold);
+  }
+  
+  .field input::placeholder {
+    color: var(--muted);
+  }
+  
+  .field-row {
+    display: flex;
+    gap: 20px;
+  }
+  
+  /* DICAS DE SENHA */
+  
+  .password-tips {
+    width: 340px;
+    flex-shrink: 0;
+    padding: 24px;
+    background: var(--input);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .password-tips h3 {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .tip {
+    display: flex;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+  
+  /* DIVISÓRIAS E BOTÕES */
+  
+  .panel-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+  }
+  
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  button {
+    cursor: pointer;
+    transition: .2s;
+  }
+  
+  .btn-primary {
+    width: 240px;
+    height: 64px;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    color: white;
+    font-family: 'Kadwa', serif;
+    font-size: 16px;
+  }
+  
+  .btn-primary:hover {
+    background: rgba(233,198,100,.25);
+  }
+  
+  .btn-secondary {
+    min-height: 48px;
+    padding: 0 20px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  
+  /* SESSÕES */
+  
+  .session-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .device-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--muted);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+  }
+  
+  .device-details {
+    flex: 1;
+  }
+  
+  .device-details h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  .device-details p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+  
+  .session-status {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  
+  .session-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  
+  .session-actions p {
+    flex: 1;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 19.5px;
+  }
+  
+  /* RESPONSIVIDADE */
+  
+  @media (max-width: 1100px) {
+    .main-content {
+      padding: 36px;
+    }
+  
+    .password-layout {
+      flex-direction: column;
+    }
+  
+    .password-tips {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 800px) {
+    .sidebar {
+      width: 80px;
+      min-width: 80px;
+      padding: 24px 12px;
+    }
+  
+    .brand {
+      justify-content: center;
+    }
+  
+    .brand > div:last-child,
+    .navigation a span,
+    .sidebar-bottom span {
+      display: none;
+    }
+  
+    .navigation a,
+    .sidebar-bottom a {
+      justify-content: center;
+      padding: 0;
+    }
+  
+    .main-content {
+      padding: 28px 20px;
+    }
+  
+    .page-heading h1 {
+      font-size: 32px;
+    }
+  
+    .field-row {
+      flex-direction: column;
+    }
+  
+    .session-actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+  
+  @media (max-width: 520px) {
+    .sidebar {
+      width: 64px;
+      min-width: 64px;
+      padding: 20px 8px;
+    }
+  
+    .main-content {
+      padding: 24px 14px;
+    }
+  
+    .panel {
+      padding: 18px;
+    }
+  
+    .topbar {
+      gap: 10px;
+    }
+  
+    .page-heading h1 {
+      font-size: 28px;
+    }
+  
+    .form-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .btn-primary {
+      width: 100%;
+    }
+  
+    .session-info {
+      flex-wrap: wrap;
+    }
+  }
+  
