@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . '/_bootstrap.php';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -91,7 +94,7 @@
                         <div class="capacidade" role="progressbar" aria-label="Ocupação da agenda de Lucas ‘Razor’ Silva" aria-valuemin="0" aria-valuemax="8" aria-valuenow="7"><span style="width:87.5%"></span></div>
                         <p class="proximo-livre">Próximo livre às 15:00</p>
                         <div class="cartao-acoes">
-                            <a class="ver-agenda" href="agendamentos.php">Ver agenda&nbsp;&nbsp;→<span class="sr-only"> de Lucas ‘Razor’ Silva</span></a>
+                            <a class="ver-agenda" href="agenda.php">Ver agenda&nbsp;&nbsp;→<span class="sr-only"> de Lucas ‘Razor’ Silva</span></a>
                             <button class="editar" type="button" data-aviso="Esta ação estará disponível quando o painel estiver conectado ao sistema de agendamentos.">Editar<span class="sr-only"> Lucas ‘Razor’ Silva</span></button>
                         </div>
                     </li>
@@ -104,7 +107,7 @@
                         <div class="capacidade" role="progressbar" aria-label="Ocupação da agenda de Felipe Santos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="6"><span style="width:75.0%"></span></div>
                         <p class="proximo-livre">Próximo livre às 15:00</p>
                         <div class="cartao-acoes">
-                            <a class="ver-agenda" href="agendamentos.php">Ver agenda&nbsp;&nbsp;→<span class="sr-only"> de Felipe Santos</span></a>
+                            <a class="ver-agenda" href="agenda.php">Ver agenda&nbsp;&nbsp;→<span class="sr-only"> de Felipe Santos</span></a>
                             <button class="editar" type="button" data-aviso="Esta ação estará disponível quando o painel estiver conectado ao sistema de agendamentos.">Editar<span class="sr-only"> Felipe Santos</span></button>
                         </div>
                     </li>
@@ -117,7 +120,7 @@
                         <div class="capacidade" role="progressbar" aria-label="Ocupação da agenda de Rodrigo Lima" aria-valuemin="0" aria-valuemax="8" aria-valuenow="6"><span style="width:75.0%"></span></div>
                         <p class="proximo-livre">Próximo livre às 15:30</p>
                         <div class="cartao-acoes">
-                            <a class="ver-agenda" href="agendamentos.php">Ver agenda&nbsp;&nbsp;→<span class="sr-only"> de Rodrigo Lima</span></a>
+                            <a class="ver-agenda" href="agenda.php">Ver agenda&nbsp;&nbsp;→<span class="sr-only"> de Rodrigo Lima</span></a>
                             <button class="editar" type="button" data-aviso="Esta ação estará disponível quando o painel estiver conectado ao sistema de agendamentos.">Editar<span class="sr-only"> Rodrigo Lima</span></button>
                         </div>
                     </li>
@@ -130,7 +133,7 @@
                         <div class="capacidade" role="progressbar" aria-label="Ocupação da agenda de Arthur Souza" aria-valuemin="0" aria-valuemax="8" aria-valuenow="5"><span style="width:62.5%"></span></div>
                         <p class="proximo-livre">Disponível agora</p>
                         <div class="cartao-acoes">
-                            <a class="ver-agenda" href="agendamentos.php">Ver agenda&nbsp;&nbsp;→<span class="sr-only"> de Arthur Souza</span></a>
+                            <a class="ver-agenda" href="agenda.php">Ver agenda&nbsp;&nbsp;→<span class="sr-only"> de Arthur Souza</span></a>
                             <button class="editar" type="button" data-aviso="Esta ação estará disponível quando o painel estiver conectado ao sistema de agendamentos.">Editar<span class="sr-only"> Arthur Souza</span></button>
                         </div>
                     </li>

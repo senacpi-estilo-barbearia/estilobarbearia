@@ -55,13 +55,15 @@ O núcleo de autenticação, perfil, agendamento real, loja/carrinho/pedidos e p
 | Área | Situação atual |
 |---|---|
 | **Site institucional** (`index.php`, `portfolio.php`) | Conteúdo estático montado em PHP, com componentes compartilhados. Os botões de agendamento ainda levam ao fluxo antigo. |
-| **Autenticação e sessão** | Cadastro, login, logout e perfis `cliente`/`admin` integrados. O login do painel (`admin/login.php`) é demonstrativo. |
+| **Autenticação e sessão** | Cadastro, login e logout integrados para `cliente` e `admin`; o perfil `barbeiro` tem acesso restrito à própria agenda. |
 | **Perfil e uploads** | Perfil de cliente e de administrador integrados, com foto. Upload de imagem de produto também integrado. |
 | **Agendamento real** (`agendamento.php`) | Fluxo em quatro etapas, um serviço por agendamento, validação do vínculo profissional-serviço e bloqueio de conflito. Ainda não está linkado na navegação pública. |
 | **Área do cliente** (`rotine.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php`, `privacidadeContaConfirmar.php`, `meusAgendamentos.php`) | Telas demonstrativas com dados fictícios; a navegação usa o estado de demonstração do `localStorage`. |
 | **Loja e pedidos** (`loja.php`, `produto.php`, `carrinho.php`, `checkout.php`, `meusPedidos.php`) | Integrados, exclusivos de clientes autenticados. Em uma base limpa, o catálogo de produtos começa vazio. |
-| **Painel administrativo real** (`admin/index.php`, `clientes.php`, `cliente.php`, `editar_cliente.php`, `excluir_cliente.php`, `servicos.php`, `produtos.php`, `pedidos.php`, `meuPerfil.php`) | Integrado ao banco, com validação no servidor e CSRF nas operações que alteram estado. |
-| **Painel administrativo legado** (`admin/agendamentos.php`, `admin/profissionais.php`, `admin/login.php`) | Telas antigas/demonstrativas; não usam os models reais e não têm a mesma guarda das telas integradas. |
+| **Painel administrativo real** (`admin/index.php`, `admin/agenda.php`, `admin/acessos_barbeiros.php`, `clientes.php`, `cliente.php`, `editar_cliente.php`, `excluir_cliente.php`, `servicos.php`, `produtos.php`, `pedidos.php`, `meuPerfil.php`) | Agenda filtrável por barbeiro, cancelamento com CSRF e criação de contas individuais de barbeiro. |
+| **Painel do barbeiro** (`barbeiro/agenda.php`) | Lista somente os agendamentos associados ao próprio cadastro profissional; permite cancelar horários confirmados. |
+| **Telas de pontuação** (`admin/pontuacao.php`, `admin/resgatar.php`) | Mantidas sem links de navegação por decisão da equipe; não fazem parte do sistema ativo. |
+| **Painel administrativo legado** (`admin/agendamentos.php`, `admin/profissionais.php`) | Mantido como demonstração e protegido para administradores; os links de agenda levam à página real. `admin/login.php` redireciona ao login único. |
 | **Fluxo antigo de agendamento** (`escolha-serviço.php` → `Finalização-de-agendamento.php`) | Estático, ainda linkado pelo site público. |
 | **Navbar e menu da conta** | Gerados por `navegacao.js` com estado demonstrativo no `localStorage`. `login.php` e `meuPerfil.php` declaram `data-sessao-real` para sincronizar a demonstração com a sessão real. |
 | **Páginas de visitante** (`visitante-*.php`, `sessao-encerrada.php`, `sair-da-conta.php`) | Demonstrativas. |
@@ -119,7 +121,7 @@ As funcionalidades estão divididas entre o que já está integrado ao PHP/MySQL
 
 - Cadastro de cliente com nome, e-mail e senha; telefone e data de nascimento são opcionais.
 - Login com verificação de hash, regeneração do ID da sessão e logout.
-- Controle de acesso por perfil: `cliente` e `admin`.
+- Controle de acesso por perfil: `cliente`, `admin` e `barbeiro`; barbeiros acessam somente a própria agenda.
 - Perfil de cliente e de administrador, com edição de dados e foto.
 - Agendamento real em quatro etapas: serviço → profissional → data → horário.
 - Validação de vínculo entre profissional e serviço, bloqueio de conflitos e gravação transacional.
@@ -129,6 +131,8 @@ As funcionalidades estão divididas entre o que já está integrado ao PHP/MySQL
 - Checkout transacional com chave de idempotência e snapshot dos itens do pedido.
 - Consulta de pedidos pelo cliente e pela administração, com filtros e transições de status.
 - Painel administrativo com visão geral, clientes, serviços, produtos, pedidos e perfil.
+- Administrador pode criar um acesso individual para cada barbeiro e consultar/cancelar agendamentos de qualquer profissional.
+- O barbeiro consulta apenas os próprios agendamentos por data e pode cancelar os horários confirmados da sua agenda.
 - Upload de imagens de perfil e de produtos com validação de MIME, tamanho e dimensões.
 - CSRF nos formulários que alteram estado e escape de saída com `htmlspecialchars()`.
 
@@ -166,7 +170,7 @@ Esta seção registra as regras efetivamente implementadas ou previstas no códi
 | **`RN-CLI-02`** | **Dados obrigatórios** | O cadastro exige **nome completo**, **e-mail** e **senha** com pelo menos 8 caracteres. Telefone e data de nascimento são opcionais. |
 | **`RN-CLI-03`** | **Histórico de atendimentos** | Os agendamentos são vinculados ao usuário. O model possui listagem e cancelamento, mas a tela `meusAgendamentos.php` ainda é demonstrativa. |
 | **`RN-CLI-04`** | **Exclusão de cliente** | A exclusão feita pelo painel é física. Agendamentos e carrinho são removidos em cascata; pedidos vinculados impedem a exclusão (`ON DELETE RESTRICT`). |
-| **`RN-CLI-05`** | **Perfis de acesso** | Os perfis válidos são `cliente` e `admin`. Profissionais são registros de catálogo, não contas de acesso. |
+| **`RN-CLI-05`** | **Perfis de acesso** | Os perfis válidos são `cliente`, `admin` e `barbeiro`. A conta do barbeiro é vinculada ao cadastro profissional e só acessa a própria agenda. |
 
 ### 💈 2. Gestão de Profissionais (`RN-PRO`)
 
@@ -221,7 +225,7 @@ Esta seção registra as regras efetivamente implementadas ou previstas no códi
 | **`SEG-02`** | **Prevenção contra SQL Injection** | As consultas usam **prepared statements** com PDO. Não há concatenação de entrada de usuário em SQL. |
 | **`SEG-03`** | **Proteção contra XSS** | Dados dinâmicos são escapados na saída com `htmlspecialchars($valor, ENT_QUOTES, 'UTF-8')` ou helper equivalente. |
 | **`SEG-04`** | **Criptografia de senhas** | As senhas usam `password_hash()` com `PASSWORD_DEFAULT` e verificação com `password_verify()`. |
-| **`SEG-05`** | **Autenticação e sessão** | O acesso é controlado por sessão PHP. O login regenera o ID da sessão e os perfis válidos são `cliente` e `admin`. |
+| **`SEG-05`** | **Autenticação e sessão** | O acesso é controlado por sessão PHP. O login regenera o ID da sessão; barbeiros são limitados à própria agenda e administradores acessam o painel. |
 | **`SEG-06`** | **CSRF** | Formulários que alteram estado enviam `csrf_token`, validado com `hash_equals()`. |
 | **`SEG-07`** | **Uploads** | O upload usa `ImageUploadService`, que valida MIME real, tamanho de até 5 MB e dimensões, e gera nome aleatório. |
 | **`SEG-08`** | **Credenciais** | A configuração local fica em `backend/config/connection.database.php`. O tratamento definitivo das credenciais é acompanhado como pendência `S-01` em `docs/08-pendencias-e-decisoes.md`. |
@@ -339,7 +343,8 @@ A aplicação segue uma arquitetura web tradicional de várias páginas. Não h�
 
 - O login real fica em `frontend/pages/login.php` e usa `AuthController`.
 - A sessão guarda `$_SESSION['usuario']` com `id`, `nome`, `email` e `tipo`.
-- Os tipos válidos são `cliente` e `admin`.
+- Os tipos válidos são `cliente`, `admin` e `barbeiro`.
+- Contas de barbeiro são vinculadas a um cadastro em `profissionais`; o login não libera o restante do painel administrativo.
 - O login usa `password_verify()` e regenera o ID da sessão com `session_regenerate_id(true)`.
 - O logout fica em `frontend/pages/logout.php` e destrói a sessão.
 - Páginas do cliente redirecionam visitantes para `login.php`.
@@ -415,7 +420,8 @@ O banco local se chama `estilobarbearia`, usa InnoDB e `utf8mb4_unicode_ci`. A c
 
 | Tabela | Função | Observações |
 | :--- | :--- | :--- |
-| `usuarios` | Contas de clientes e administradores. | `email` único; `tipo` `cliente`/`admin`; `senha_hash`; `foto_perfil`. |
+| `usuarios` | Contas de clientes, administradores e barbeiros. | `email` único; `tipo` `cliente`/`admin`/`barbeiro`; senha com hash. |
+| `profissional_usuarios` | Vínculo entre uma conta de barbeiro e seu cadastro profissional. | Relação 1:1; necessária para autenticar e limitar a agenda exibida. |
 | `servicos` | Catálogo de serviços. | Nome, descrição, preço, duração e status ativo. |
 | `profissionais` | Equipe da barbearia. | Nome, especialidade, foto e status ativo. |
 | `profissional_servicos` | Vínculo N:N entre profissionais e serviços. | Permite filtrar profissionais por serviço. |
@@ -434,6 +440,7 @@ Os scripts ficam em `backend/database/` e são aplicados em ordem por `backend/m
 - `002_admin_catalogos.sql` — vínculo `profissional_servicos` e tabela `produtos`.
 - `003_produtos_detalhes.sql` — adiciona `descricao` e `imagem` à tabela `produtos`, caso ainda não existam.
 - `004_carrinho_pedidos.sql` — tabelas `carrinho_itens`, `pedidos` e `pedido_itens`.
+- `005_acessos_barbeiros.sql` — perfil `barbeiro` e vínculo entre conta e profissional.
 
 > **O script não cria o banco.** Crie o banco `estilobarbearia` antes de executar `apply.php`. O script aplica as cinco migrações em sequência e interrompe com erro se não conseguir conectar.
 
@@ -647,7 +654,8 @@ O script aplica, em ordem:
 - `001_agendamentos.sql`;
 - `002_admin_catalogos.sql`;
 - `003_produtos_detalhes.sql`;
-- `004_carrinho_pedidos.sql`.
+- `004_carrinho_pedidos.sql`;
+- `005_acessos_barbeiros.sql`.
 
 Ao final, deve exibir uma mensagem de sucesso para cada arquivo. Se aparecer `Unknown database 'estilobarbearia'`, o banco ainda não foi criado. Se aparecer erro de acesso, confira usuário e senha em `backend/config/connection.database.php`.
 

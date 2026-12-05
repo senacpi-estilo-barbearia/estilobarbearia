@@ -59,7 +59,7 @@ function escapar(string $valor): string
                 Visão geral
             </a>
 
-            <a href="agendamentos.php" class="nav-item">
+            <a href="agenda.php" class="nav-item">
                 <span>▣</span>
                 Agendamentos
             </a>
@@ -84,9 +84,19 @@ function escapar(string $valor): string
                 Produtos
             </a>
 
+            <a href="portfolio.php" class="nav-item">
+                <span>▧</span>
+                Portfólio
+            </a>
+
             <a href="profissionais.php" class="nav-item">
                 <span>♧</span>
                 Profissionais
+            </a>
+
+            <a href="acessos_barbeiros.php" class="nav-item">
+                <span>♙</span>
+                Acessos dos barbeiros
             </a>
 
         </nav>

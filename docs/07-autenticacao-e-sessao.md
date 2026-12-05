@@ -48,7 +48,7 @@ Interface pública já existente, que a integração deve preservar:
 | Visitante | navbar pública; menu de visitante na área da conta | páginas públicas e de visitante |
 | Cliente | navbar do cliente; menu da conta | páginas públicas e exclusivas do cliente |
 | Administrador | menu do painel | painel administrativo |
-| Profissional? | a definir | `Q-07` |
+| Barbeiro | menu da agenda profissional | agenda do próprio cadastro e cancelamento de horários confirmados |
 
 ## 3. Comportamentos esperados (PROPOSTO)
 
@@ -82,6 +82,13 @@ Interface pública já existente, que a integração deve preservar:
 19/11/2026: o arquivo foi movido para `frontend/legacy/login.php`.
 
 ## 6. Requisitos registrados no placeholder antigo (hoje `frontend/legacy/login.php`)
+
+### Decisão da equipe em 04/12/2026 — acesso de barbeiros
+
+- Cada barbeiro tem uma conta com perfil separado `barbeiro`, vinculada a um cadastro da tabela `profissionais`.
+- O barbeiro consulta somente os agendamentos atribuídos a ele e pode cancelar horários confirmados da própria agenda.
+- O administrador continua podendo consultar a agenda de todos os profissionais e cancelar qualquer agendamento confirmado.
+- O perfil de barbeiro não pode acessar as páginas administrativas gerais.
 
 O placeholder obsoleto do modelo do curso, que ficava em `frontend/pages/login.php` e foi movido sem
 alteração para `frontend/legacy/login.php` (`Q-13`), traz em seu comentário os requisitos abaixo. Eles

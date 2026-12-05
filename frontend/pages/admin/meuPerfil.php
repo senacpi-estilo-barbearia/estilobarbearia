@@ -243,7 +243,7 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
         <span class="sidebar-section-label">PAINEL</span>
         <nav class="navigation" aria-label="Navegação administrativa">
             <a href="index.php" class="nav-item"><span>▦</span>Visão geral</a>
-            <a href="agendamentos.php" class="nav-item"><span>▣</span>Agendamentos</a>
+            <a href="agenda.php" class="nav-item"><span>▣</span>Agendamentos</a>
             <a href="pedidos.php" class="nav-item"><span>▤</span>Pedidos</a>
             <a href="clientes.php" class="nav-item"><span>♙</span>Clientes</a>
             <a href="servicos.php" class="nav-item"><span>✂</span>Serviços</a>

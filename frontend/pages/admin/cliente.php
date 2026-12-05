@@ -261,7 +261,7 @@ if (!empty($cliente['data_nascimento'])) {
                 Visão geral
             </a>
 
-            <a href="agendamentos.php" class="nav-item">
+            <a href="agenda.php" class="nav-item">
                 <span>▣</span>
                 Agendamentos
             </a>

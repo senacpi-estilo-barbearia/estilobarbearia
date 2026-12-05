@@ -26,8 +26,6 @@
     const CLIENTE = {
         nome: 'Rafael Martins',
         primeiroNome: 'Rafael',
-        pontos: '1.250',
-        nivel: 'Membro Gold',
         avatar: 'avatar-cliente.png'
     };
 
@@ -177,13 +175,8 @@
                 <ul class="site-links">${itens.map((i) => link(i, paginaDo(i.href) === pagina)).join('')}</ul>
             </nav>
             <div class="usuario">
-                <span class="pontos-selo">
-                    <img src="${raizAssets}icons/logado/estrela-topo.svg" alt="" width="14" height="14">
-                    ${esc(CLIENTE.pontos)} PTS
-                </span>
-                <a class="usuario-dados" href="rotine.php" aria-label="Minha conta: ${esc(CLIENTE.nome)}, ${esc(CLIENTE.nivel)}">
+                <a class="usuario-dados" href="rotine.php" aria-label="Minha conta: ${esc(CLIENTE.nome)}">
                     <strong>${esc(CLIENTE.nome)}</strong>
-                    <span>${esc(CLIENTE.nivel.toUpperCase())}</span>
                 </a>
                 <a class="usuario-foto" href="rotine.php" aria-hidden="true" tabindex="-1">
                     <img src="${raizAssets}images/logado/${CLIENTE.avatar}" alt="" width="40" height="40">

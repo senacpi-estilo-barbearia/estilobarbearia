@@ -78,6 +78,68 @@ class Usuario {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    public function buscarProfissionalVinculado(int $usuarioId): array|false
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT p.id, p.nome, p.ativo
+             FROM profissional_usuarios pu
+             JOIN profissionais p ON p.id = pu.profissional_id
+             WHERE pu.usuario_id = :usuario_id
+             LIMIT 1"
+        );
+        $stmt->execute([':usuario_id' => $usuarioId]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function criarAcessoBarbeiro(int $profissionalId, string $email, string $senha): int
+    {
+        $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare("SELECT nome FROM profissionais WHERE id = :id FOR UPDATE");
+            $stmt->execute([':id' => $profissionalId]);
+            $profissional = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$profissional) {
+                throw new InvalidArgumentException('Profissional não encontrado.');
+            }
+
+            $stmt = $this->pdo->prepare(
+                "SELECT 1 FROM profissional_usuarios WHERE profissional_id = :id LIMIT 1"
+            );
+            $stmt->execute([':id' => $profissionalId]);
+            if ($stmt->fetchColumn()) {
+                throw new InvalidArgumentException('Este profissional já possui acesso.');
+            }
+
+            $stmt = $this->pdo->prepare(
+                "INSERT INTO usuarios (nome_completo, email, senha_hash, tipo)
+                 VALUES (:nome, :email, :senha_hash, 'barbeiro')"
+            );
+            $stmt->execute([
+                ':nome' => $profissional['nome'],
+                ':email' => $email,
+                ':senha_hash' => password_hash($senha, PASSWORD_DEFAULT)
+            ]);
+            $usuarioId = (int) $this->pdo->lastInsertId();
+
+            $stmt = $this->pdo->prepare(
+                "INSERT INTO profissional_usuarios (profissional_id, usuario_id)
+                 VALUES (:profissional_id, :usuario_id)"
+            );
+            $stmt->execute([
+                ':profissional_id' => $profissionalId,
+                ':usuario_id' => $usuarioId
+            ]);
+
+            $this->pdo->commit();
+            return $usuarioId;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
+    }
+
     // Atualizar dados pessoais
     public function atualizarPerfil(int $id, array $dados): bool
     {

@@ -282,6 +282,10 @@ class Agendamento
             $where[] = 'a.data_agendamento = :data';
             $params[':data'] = $filtros['data'];
         }
+        if (!empty($filtros['profissional_id'])) {
+            $where[] = 'a.profissional_id = :profissional_id';
+            $params[':profissional_id'] = (int) $filtros['profissional_id'];
+        }
 
         $sql = "SELECT a.id, a.data_agendamento, a.hora_agendamento, a.status,
                        u.nome_completo AS cliente, u.telefone,
@@ -316,6 +320,36 @@ class Agendamento
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([':status' => $status, ':id' => $id]);
+        return $stmt->rowCount() > 0;
+    }
+
+    public function listarPorProfissionalEData(int $profissionalId, string $data): array
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT a.id, a.data_agendamento, a.hora_agendamento, a.status,
+                    u.nome_completo AS cliente, s.nome AS servico, s.duracao_minutos
+             FROM agendamentos a
+             JOIN usuarios u ON u.id = a.usuario_id
+             JOIN servicos s ON s.id = a.servico_id
+             WHERE a.profissional_id = :profissional_id
+               AND a.data_agendamento = :data
+               AND a.status = 'confirmado'
+             ORDER BY a.hora_agendamento"
+        );
+        $stmt->execute([':profissional_id' => $profissionalId, ':data' => $data]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function cancelarPorProfissional(int $id, int $profissionalId): bool
+    {
+        $stmt = $this->pdo->prepare(
+            "UPDATE agendamentos
+             SET status = 'cancelado'
+             WHERE id = :id
+               AND profissional_id = :profissional_id
+               AND status = 'confirmado'"
+        );
+        $stmt->execute([':id' => $id, ':profissional_id' => $profissionalId]);
         return $stmt->rowCount() > 0;
     }
 

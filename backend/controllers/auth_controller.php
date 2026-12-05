@@ -124,8 +124,19 @@ class AuthController
             ];
         }
 
+        $profissional = false;
+        if (($usuario['tipo'] ?? '') === 'barbeiro') {
+            $profissional = $this->usuarioModel->buscarProfissionalVinculado((int) $usuario['id']);
+            if (!$profissional) {
+                return [
+                    'sucesso' => false,
+                    'mensagem' => 'E-mail ou senha incorretos.'
+                ];
+            }
+        }
+
         // Verificar tipo de conta
-        if (!in_array($usuario['tipo'], ['cliente', 'admin'], true)) {
+        if (!in_array($usuario['tipo'], ['cliente', 'admin', 'barbeiro'], true)) {
             return [
                 'sucesso' => false,
                 'mensagem' => 'Tipo de conta inválido.'
@@ -143,6 +154,9 @@ class AuthController
             'email' => $usuario['email'],
             'tipo' => $usuario['tipo']
         ];
+        if ($profissional) {
+            $_SESSION['usuario']['profissional_id'] = (int) $profissional['id'];
+        }
 
         return [
             'sucesso' => true,

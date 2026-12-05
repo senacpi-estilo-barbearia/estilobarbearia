@@ -1,0 +1,38 @@
+:root { color-scheme: dark; --barbeiro-bg: #090909; --barbeiro-card: #151515; --barbeiro-border: #2d2d2d; --barbeiro-text: #ececec; --barbeiro-muted: #a5a5a5; --barbeiro-gold: #d9b952; }
+* { box-sizing: border-box; }
+body.barbeiro-app { min-width: 320px; min-height: 100vh; margin: 0; background: var(--barbeiro-bg); color: var(--barbeiro-text); font-family: 'Instrument Sans', Arial, sans-serif; }
+.barbeiro-header { min-height: 80px; padding: 14px 5%; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--barbeiro-border); }
+.barbeiro-marca { display: flex; flex-direction: column; gap: 3px; color: var(--barbeiro-text); text-decoration: none; }
+.barbeiro-marca strong { font: 700 19px/1.2 'Kadwa', Georgia, serif; }
+.barbeiro-marca span, .barbeiro-label { color: var(--barbeiro-gold); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.barbeiro-conta { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+.barbeiro-conta a { color: var(--barbeiro-gold); text-decoration: none; }
+.barbeiro-main { width: min(92%, 1180px); margin: 0 auto; padding: 58px 0 80px; }
+.barbeiro-titulo { margin-bottom: 34px; }
+.barbeiro-label { margin: 0 0 10px; }
+.barbeiro-titulo h1 { margin: 0 0 10px; font: 700 clamp(32px, 5vw, 44px)/1.2 'Kadwa', Georgia, serif; }
+.barbeiro-titulo p:last-child { margin: 0; color: var(--barbeiro-muted); font-size: 17px; }
+.barbeiro-card { padding: 28px; background: var(--barbeiro-card); border: 1px solid var(--barbeiro-border); border-radius: 12px; }
+.barbeiro-filtro { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; }
+.barbeiro-filtro label { width: 100%; color: var(--barbeiro-muted); font-size: 13px; font-weight: 600; }
+.barbeiro-filtro input { min-height: 44px; padding: 10px 12px; background: #101010; border: 1px solid var(--barbeiro-border); border-radius: 8px; color: var(--barbeiro-text); font: inherit; }
+.barbeiro-filtro button, .barbeiro-cancelar { min-height: 42px; padding: 0 16px; border: 1px solid var(--barbeiro-gold); border-radius: 8px; background: var(--barbeiro-gold); color: #111; font: 700 13px 'Instrument Sans', Arial, sans-serif; cursor: pointer; }
+.barbeiro-data { margin: 28px 0 0; color: var(--barbeiro-gold); font-weight: 600; }
+.barbeiro-lista { margin: 16px 0 0; padding: 0; list-style: none; }
+.barbeiro-horario { min-height: 86px; display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: 20px; border-top: 1px solid var(--barbeiro-border); }
+.barbeiro-horario time { color: var(--barbeiro-gold); font-size: 21px; font-weight: 700; }
+.barbeiro-detalhes { display: flex; flex-direction: column; gap: 6px; }
+.barbeiro-detalhes span { color: var(--barbeiro-muted); font-size: 14px; }
+.barbeiro-cancelar { background: transparent; color: #f1a3a3; border-color: #704444; }
+.barbeiro-cancelar:hover { background: #421e1e; }
+.barbeiro-vazio, .barbeiro-alerta { margin: 24px 0 0; padding: 16px; border-radius: 8px; background: #1b1b1b; color: var(--barbeiro-muted); }
+.barbeiro-alerta { margin: 0 0 18px; color: var(--barbeiro-text); }
+.barbeiro-alerta.erro { border: 1px solid #704444; color: #f1a3a3; }
+.barbeiro-filtro button:focus-visible, .barbeiro-cancelar:focus-visible, .barbeiro-conta a:focus-visible { outline: 2px solid var(--barbeiro-gold); outline-offset: 3px; }
+@media (max-width: 620px) {
+    .barbeiro-main { padding-top: 38px; }
+    .barbeiro-card { padding: 18px; }
+    .barbeiro-horario { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 14px 0; }
+    .barbeiro-horario form { grid-column: 2; }
+    .barbeiro-horario form button { width: 100%; }
+}
