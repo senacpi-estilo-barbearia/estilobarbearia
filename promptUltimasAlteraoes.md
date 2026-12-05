@@ -246,4 +246,4 @@ Barbeiro: manter barbeiro/agenda.php (só a própria agenda) ou permitir que ele
 admin e “admin máximo” hoje têm exatamente o mesmo poder. Se o máximo deve ver lucro/faturamento e os demais não, isso exige mudança em autenticação/permissões.
 passar a usar dados reais e o crud. Se um usuario cria um evento aquilo dever ser mostrado para os devidos prfissionais como admin e barbeiro. e tambem na sessao de meus agendamentos.
 
-IMPONTISSIMOS: Arquitetura orientada a eventos (Event-Driven Architecture, EDA):possibilidade de alterar, excluir(desativar) criar dados e devem ser mostrados para todos!!!
+IMPONTISSIMOS: possibilidade de alterar, excluir(desativar) criar dados e devem ser mostrados para todos
