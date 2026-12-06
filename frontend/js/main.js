@@ -21,7 +21,7 @@ git /** Comportamentos compartilhados das páginas do cliente. */
       event.preventDefault();
       if (!formulario.reportValidity()) return;
       if (window.SessaoDemo) window.SessaoDemo.entrar();
-      else window.location.href = 'rotine.php';
+      else window.location.href = 'meuPerfil.php';
     });
   });
 

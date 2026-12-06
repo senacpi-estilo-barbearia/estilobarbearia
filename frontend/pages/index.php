@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-sessao-real="nenhuma">
 <head>
     <meta charset="UTF-8">
     <script src="../js/navegacao.js"></script>
@@ -28,7 +28,7 @@
                     <p class="slogan">Corte, Estilo e Atitude</p>
                 </div>
             </div>
-            <a class="hero-acao" href="escolha-serviço.php">Fazer Agendamento</a>
+            <a class="hero-acao" href="admin/login.php">Fazer Agendamento</a>
         </section>
 
         <section class="servicos" id="servicos" aria-labelledby="titulo-servicos">
@@ -47,7 +47,7 @@
                         <p>Corte de cabelo tradicional à máquina ou tesoura, finalizado com lavagem e pomada modeladora.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">30 minutos</span>
-                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Corte Simples</span></a>
+                            <a class="agendar" href="admin/login.php">Agendar<span class="sr-only"> Corte Simples</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -58,7 +58,7 @@
                         <p>Barboterapia premium com toalha quente, óleo hidratante, massagem facial e navalha afiada.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">25 minutos</span>
-                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Barba Completa</span></a>
+                            <a class="agendar" href="admin/login.php">Agendar<span class="sr-only"> Barba Completa</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -69,7 +69,7 @@
                         <p>O combo clássico de respeito. Alinhamento de cabelo e barba completo com toalha quente inclusa.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">50 minutos</span>
-                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Corte + Barba</span></a>
+                            <a class="agendar" href="admin/login.php">Agendar<span class="sr-only"> Corte + Barba</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -80,7 +80,7 @@
                         <p>Corte premium, barba detalhada e design de sobrancelha para um visual totalmente renovado.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">60 minutos</span>
-                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Combo Imperial</span></a>
+                            <a class="agendar" href="admin/login.php">Agendar<span class="sr-only"> Combo Imperial</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -91,7 +91,7 @@
                         <p>Atendimento paciente e especializado para crianças. Estilo garantido com muita descontração.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">30 minutos</span>
-                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Corte Infantil</span></a>
+                            <a class="agendar" href="admin/login.php">Agendar<span class="sr-only"> Corte Infantil</span></a>
                         </div>
                     </li>
                     <li class="servico">
@@ -102,7 +102,7 @@
                         <p>Camuflagem de fios brancos e preenchimento de falhas na barba com pigmento importado de longa duração.</p>
                         <div class="servico-rodape">
                             <span class="duracao"><img src="../assets/icons/home/relogio.svg" alt="" width="16" height="16">40 minutos</span>
-                            <a class="agendar" href="escolha-serviço.php">Agendar<span class="sr-only"> Pigmentação</span></a>
+                            <a class="agendar" href="admin/login.php">Agendar<span class="sr-only"> Pigmentação</span></a>
                         </div>
                     </li>
                 </ul>
@@ -128,7 +128,7 @@
                     <p>Informe seus dados e confirme seu agendamento</p>
                 </li>
             </ol>
-            <a class="btn-destaque" href="escolha-serviço.php">Iniciar agora</a>
+            <a class="btn-destaque" href="admin/login.php">Iniciar agora</a>
         </section>
 
         <section class="equipe-home" id="barbeiros" aria-labelledby="titulo-barbeiros">

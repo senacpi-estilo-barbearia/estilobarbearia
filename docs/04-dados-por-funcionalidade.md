@@ -28,7 +28,7 @@ Campos com `?` são opcionais ou dependem de decisão. Valores concretos ficam e
 | Confirmação | resumo: serviço, profissional, data, horário, valor, duração | confirmação do agendamento |
 
 - **Precisa guardar (servidor):** agendamento com cliente, serviço, profissional, início, fim, status e valor.
-- **Respostas a exibir:** agendamento confirmado ou pendente; horário indisponível; necessidade de login (`Q-04`).
+- **Respostas a exibir:** agendamento confirmado ou pendente; horário indisponível; necessidade de login (`Q-04`, resolvida em 06/12/2026).
 - **Estado de interface (front):** rascunho das escolhas entre as etapas (limitações em `01-arquitetura.md`, seção 4.7).
 
 ## 3. Acesso

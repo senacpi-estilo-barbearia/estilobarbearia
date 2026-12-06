@@ -25,7 +25,7 @@ registrados como encontrados no código, com a tela de origem.
 | **Q-01** | Forma de integração: o servidor devolve dados ao JavaScript ou monta as páginas? Qual formato e meio de comunicação? (A conversão para `.php` — E-05 — permite as duas formas e não resolve esta dúvida.) |
 | **Q-02** | Quais dados oficiais (D-01 a D-09) vêm do servidor e quem os cadastra? |
 | **Q-03** | No agendamento, o cliente pode escolher "qualquer profissional"? |
-| **Q-04** | Agendar exige conta? O visitante pode consultar datas e horários? |
+| **Q-04** | **Resolvida em 06/12/2026:** o agendamento exige conta de cliente autenticada. Visitantes são redirecionados para `login.php` antes de acessar qualquer etapa, inclusive datas e horários. |
 | **Q-05** | Cadastro: campos obrigatórios, regras de senha, formato do telefone, idade mínima, entrada automática ou confirmação por e-mail? |
 | **Q-06** | Planos: como é a contratação e a cobrança? O upgrade proporcional mostrado no Figma vale? |
 | **Q-07** | Resolvida em 04/12/2026: cada barbeiro tem perfil separado, consulta e cancela somente a própria agenda; o administrador pode consultar e cancelar agendamentos de todos os barbeiros. |

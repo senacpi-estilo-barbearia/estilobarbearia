@@ -42,7 +42,16 @@ frontend/pages/escolha-serviço.php
 - Entradas no fluxo: "Fazer Agendamento", "Agendar" e "Iniciar agora" (início), "Serviços" (navbar
   do cliente), "Novo agendamento" (Meus agendamentos), "Fazer Agendamento" e "Agendar novamente"
   (Minha rotina).
-- **Limitação atual:** nenhuma escolha é feita nem guardada; a confirmação é fixa.
+- **Limitação registrada na época:** nenhuma escolha era feita nem guardada; a confirmação era fixa.
+
+> **Atualização de 06/12/2026:** o fluxo foi integrado ao banco e passou a exigir cliente autenticado.
+> As cinco etapas redirecionam visitantes para `login.php` antes de qualquer `POST`. Os botões de
+> agendamento da página inicial (`Fazer Agendamento`, `Iniciar agora` e `Agendar`) entram por
+> `admin/login.php`, que redireciona para o login único em `login.php`.
+
+> **Correção de navegação de 06/12/2026:** `rotine.php` foi removida. Os links de início e conta do
+> cliente agora levam a `meuPerfil.php`; o item “Minha rotina” permanece indisponível até existir uma
+> tela correspondente.
 
 ## 3. Acesso (login e cadastro)
 

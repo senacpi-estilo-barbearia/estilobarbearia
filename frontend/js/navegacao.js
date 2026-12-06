@@ -31,22 +31,22 @@
 
     // Páginas que exigem o cliente de demonstração. Visitante é levado ao login.
     const SOMENTE_CLIENTE = new Set([
-        'rotine.php', 'meuPerfil.php',
-        'meusAgendamentos.php', 'notificacao.php', 'seguranca.php', 'privacidadeConta.php',
+        'meuPerfil.php',
+        'meusAgendamentos.php', 'seguranca.php', 'privacidadeConta.php',
         'privacidadeContaConfirmar.php', 'sair-da-conta.php'
     ]);
 
     // Telas "não logado": quem já entrou vê a versão da própria conta.
     const SOMENTE_VISITANTE = {
-        'visitante-minha-rotina.php': 'rotine.php',
+        'visitante-minha-rotina.php': 'meuPerfil.php',
         'visitante-meu-perfil.php': 'meuPerfil.php',
         'visitante-alterar-foto.php': 'meuPerfil.php',
         'visitante-meus-agendamentos.php': 'meusAgendamentos.php',
-        'visitante-enderecos.php': 'rotine.php',
+        'visitante-enderecos.php': 'meuPerfil.php',
         'visitante-seguranca.php': 'seguranca.php',
-        'visitante-notificacoes.php': 'notificacao.php',
+        'visitante-notificacoes.php': 'meuPerfil.php',
         'visitante-privacidade.php': 'privacidadeConta.php',
-        'sessao-encerrada.php': 'rotine.php'
+        'sessao-encerrada.php': 'meuPerfil.php'
     };
 
     const html = document.documentElement;
@@ -96,7 +96,7 @@
 
     /* ---------- API usada pelos formulários demonstrativos ---------- */
     const destinoSeguro = (destino) => (destino && SOMENTE_CLIENTE.has(destino) && destino !== 'sair-da-conta.php'
-        ? destino : 'rotine.php');
+        ? destino : 'meuPerfil.php');
 
     window.SessaoDemo = Object.freeze({
         logado,
@@ -163,7 +163,7 @@
         return `
 <header class="site-topo site-topo--logado">
     <div class="site-menu">
-        <a class="site-marca" href="rotine.php" aria-label="Estilo Barbearia — minha conta">
+        <a class="site-marca" href="meuPerfil.php" aria-label="Estilo Barbearia — minha conta">
             <span class="marca-icone"><img src="${raizAssets}icons/logado/logo-circulo-x.svg" alt="" width="24" height="24"></span>
             ESTILO BARBEARIA
         </a>
@@ -175,10 +175,10 @@
                 <ul class="site-links">${itens.map((i) => link(i, paginaDo(i.href) === pagina)).join('')}</ul>
             </nav>
             <div class="usuario">
-                <a class="usuario-dados" href="rotine.php" aria-label="Minha conta: ${esc(CLIENTE.nome)}">
+                <a class="usuario-dados" href="meuPerfil.php" aria-label="Minha conta: ${esc(CLIENTE.nome)}">
                     <strong>${esc(CLIENTE.nome)}</strong>
                 </a>
-                <a class="usuario-foto" href="rotine.php" aria-hidden="true" tabindex="-1">
+                <a class="usuario-foto" href="meuPerfil.php" aria-hidden="true" tabindex="-1">
                     <img src="${raizAssets}images/logado/${CLIENTE.avatar}" alt="" width="40" height="40">
                 </a>
             </div>
@@ -191,12 +191,12 @@
     // frame "Meus agendamentos" do Figma), com gaveta em telas menores.
     function menuCliente(ativo) {
         const itens = [
-            { id: 'rotina', texto: 'Minha rotina', href: 'rotine.php', icone: 'rotina' },
+            { id: 'rotina', texto: 'Minha rotina', href: null, icone: 'rotina' },
             { id: 'perfil', texto: 'Meu perfil', href: 'meuPerfil.php', icone: 'perfil' },
             { id: 'agendamentos', texto: 'Meus agendamentos', href: 'meusAgendamentos.php', icone: 'agendamentos' },
             { id: 'enderecos', texto: 'Endereços', href: null, icone: 'enderecos' },
             { id: 'seguranca', texto: 'Segurança', href: 'seguranca.php', icone: 'seguranca' },
-            { id: 'notificacoes', texto: 'Notificações', href: 'notificacao.php', icone: 'notificacoes' },
+            { id: 'notificacoes', texto: 'Notificações', href: null, icone: 'notificacoes' },
             { id: 'privacidade', texto: 'Privacidade e conta', href: 'privacidadeConta.php', icone: 'privacidade' }
         ];
         const item = (i) => {
@@ -206,7 +206,7 @@
             return `<a class="mc-link" href="${i.href}"${i.id === ativo ? ' aria-current="page"' : ''}>${icone}${esc(i.texto)}</a>`;
         };
         const marca = `
-        <a class="mc-marca" href="rotine.php" aria-label="Estilo Barbearia — minha conta">
+        <a class="mc-marca" href="meuPerfil.php" aria-label="Estilo Barbearia — minha conta">
             <span class="mc-emblema"><span class="mc-icone mc-i-tesoura" aria-hidden="true"></span></span>
             <span class="mc-marca-nome">ESTILO<br>BARBEARIA</span>
         </a>`;
@@ -219,7 +219,7 @@
 <aside class="mc-barra" id="menu-conta">${marca}
     <nav class="mc-nav" aria-label="Navegação da conta">${itens.map(item).join('')}</nav>
     <div class="mc-acoes">
-        <a class="mc-botao" href="rotine.php"><span class="mc-icone mc-i-voltar" aria-hidden="true"></span>Voltar ao início</a>
+        <a class="mc-botao" href="meuPerfil.php"><span class="mc-icone mc-i-voltar" aria-hidden="true"></span>Voltar ao meu perfil</a>
         <a class="mc-botao mc-botao--ouro" href="sair-da-conta.php"><span class="mc-icone mc-i-sair" aria-hidden="true"></span>Sair da conta</a>
     </div>
 </aside>

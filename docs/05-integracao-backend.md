@@ -30,9 +30,9 @@ navbar) dependem de combinar com o Back-end quem os mantém e de onde vêm os da
 | Catálogo | Listar profissionais | serviço? | lista de profissionais | — | público |
 | Catálogo | Dados da unidade | — | endereço, contato, funcionamento | — | público |
 | Catálogo | Itens do portfólio | categoria? | lista de itens | lista vazia | público |
-| Agendamento | Consultar datas disponíveis | serviço, profissional, mês | dias disponíveis e indisponíveis | — | `Q-04` |
-| Agendamento | Consultar horários disponíveis | serviço, profissional, data | horários livres | dia sem horários | `Q-04` |
-| Agendamento | Criar agendamento | serviço, profissional, data e hora | agendamento com status | horário indisponível; login exigido? | `Q-04` |
+| Agendamento | Consultar datas disponíveis | serviço, profissional, mês | dias disponíveis e indisponíveis | — | cliente (`Q-04` resolvida em 06/12/2026) |
+| Agendamento | Consultar horários disponíveis | serviço, profissional, data | horários livres | dia sem horários | cliente (`Q-04` resolvida em 06/12/2026) |
+| Agendamento | Criar agendamento | serviço, profissional, data e hora | agendamento com status | horário indisponível; login exigido | cliente (`Q-04` resolvida em 06/12/2026) |
 | Agendamento | Listar meus agendamentos | — | próximo e histórico | lista vazia | cliente |
 | Agendamento | Ver detalhes / reagendar / cancelar | identificador; nova data e hora | agendamento atualizado | fora do prazo? (`Q-08`); horário indisponível | cliente |
 | Planos | Listar planos | — | planos com preço mensal e benefícios | — | público |

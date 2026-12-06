@@ -1,5 +1,11 @@
 <?php
 session_start();
+
+if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+    header('Location: login.php');
+    exit;
+}
+
 require_once __DIR__ . '/../../backend/models/agendamento.php';
 
 if (empty($_SESSION['csrf_token'])) {
@@ -344,7 +350,7 @@ $clienteLogado = isset($_SESSION['usuario']) && ($_SESSION['usuario']['tipo'] ??
 
   <!-- Botão Voltar (Seta) -->
   <?php if ($agendamentoId): ?>
-    <a class="back-arrow-btn" href="index.php" data-href-cliente="rotine.php" aria-label="Voltar ao início">
+    <a class="back-arrow-btn" href="index.php" data-href-cliente="meuPerfil.php" aria-label="Voltar ao início">
   <?php elseif ($dadosValidos): ?>
     <a class="back-arrow-btn" href="escolha-horario.php" aria-label="Voltar">
   <?php else: ?>

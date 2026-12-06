@@ -34,17 +34,17 @@ O projeto representa uma aplicação web para **prestação e gerenciamento de s
 
 | Área | Situação atual |
 | :--- | :--- |
-| **Site institucional** (`frontend/pages/index.php`, `portfolio.php`) | Conteúdo estático montado em PHP, com componentes compartilhados. Os botões de agendamento levam ao fluxo `escolha-serviço.php` → `Finalização-de-agendamento.php`, integrado ao banco. |
+| **Site institucional** (`frontend/pages/index.php`, `portfolio.php`) | Conteúdo estático montado em PHP, com componentes compartilhados. Os botões “Fazer Agendamento”, “Iniciar agora” e “Agendar” levam a `admin/login.php`, que redireciona para o login único em `login.php`. |
 | **Autenticação e sessão** (`login.php`, `cadastro.php`, `logout.php`) | Integradas; perfis `cliente`, `admin` e `barbeiro`; senhas com hash; sessão PHP; CSRF. |
 | **Perfil e uploads** (`meuPerfil.php`, `admin/meuPerfil.php`) | Integrados, com edição de dados e foto. Uploads de perfil e de produto aceitam JPG, PNG e WEBP de até 5 MB. |
-| **Agendamento principal** (`escolha-serviço.php`, `escolha-profissional.php`, `escolha-data.php`, `escolha-horario.php`, `Finalização-de-agendamento.php`) | Integrado ao model `Agendamento`, com validação do vínculo profissional-serviço, bloqueio de conflitos e gravação transacional. Visitantes usam uma conta técnica (`visitante@estilobarbearia.local`). |
-| **Fluxo alternativo** (`agendamento.php`) | Fluxo de quatro etapas também integrado ao banco, mas sem link na navegação atual. |
+| **Agendamento principal** (`escolha-serviço.php`, `escolha-profissional.php`, `escolha-data.php`, `escolha-horario.php`, `Finalização-de-agendamento.php`) | Integrado ao model `Agendamento`, com validação do vínculo profissional-serviço, bloqueio de conflitos e gravação transacional. Exige login de cliente; os demais perfis são redirecionados para `login.php` antes de iniciar o fluxo. |
+| **Fluxo alternativo** (`agendamento.php`) | Fluxo de quatro etapas também integrado ao banco e restrito a clientes autenticados, mas sem link na navegação atual. |
 | **Painel administrativo** (`frontend/pages/admin/`) | Visão geral, agenda filtrável, clientes, serviços, produtos, pedidos, portfólio, acessos de barbeiros e perfil. Protegido no servidor; as telas mais novas usam `_bootstrap.php` e CSRF nas operações que alteram estado. |
 | **Painel do barbeiro** (`frontend/pages/barbeiro/agenda.php`) | Lista somente os agendamentos do próprio profissional e permite cancelar horários confirmados da própria agenda. |
-| **Área do cliente** (`rotine.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php`, `meusAgendamentos.php`) | Ainda demonstrativa, com dados fictícios e navegação pelo estado do `localStorage`. |
+| **Área do cliente** (`meuPerfil.php`, `seguranca.php`, `privacidadeConta.php`, `meusAgendamentos.php`) | Perfil integrado ao banco; outras telas ainda demonstrativas. `rotine.php` e `notificacao.php` foram removidas; os links de início/conta levam a `meuPerfil.php`. |
 | **Loja, carrinho e pedidos** | As páginas públicas `loja.php`, `carrinho.php`, `produto.php` e `meusPedidos.php` foram removidas em 04/12/2026 (decisão E-01). Restam models, tabelas, `checkout.php` e `admin/pedidos.php` como legado/pendência. |
-| **Telas legadas** (`admin/agendamentos.php`, `admin/profissionais.php`, `admin/pontuacao.php`, `admin/resgatar.php`) | Demonstrativas e protegidas por `_bootstrap.php`. `admin/login.php` redireciona ao login único. |
-| **Navbar e menu da conta** | Gerados por `navegacao.js` com estado demonstrativo no `localStorage`. Páginas com sessão real declaram `data-sessao-real` para sincronizar a demonstração. |
+| **Telas legadas** (`admin/agendamentos.php`, `admin/profissionais.php`, `admin/pontuacao.php`, `admin/resgatar.php`) | Demonstrativas. `admin/login.php` redireciona ao login único. |
+| **Navbar e menu da conta** | Gerados por `navegacao.js` com estado demonstrativo no `localStorage`. A página inicial força a navegação de visitante; páginas com sessão real declaram `data-sessao-real` para sincronizar a demonstração. |
 | **Documentação** (`docs/`) | Registro histórico de decisões e auditorias; pode divergir do código atual. |
 
 ## Pendências conhecidas
@@ -52,7 +52,7 @@ O projeto representa uma aplicação web para **prestação e gerenciamento de s
 - **`S-01`** — `backend/config/connection.database.php` está versionado com a configuração local, enquanto o `.gitignore` protege outro nome (`backend/config/database.php`).
 - **`S-02`** — a mensagem técnica do erro de conexão é exibida ao usuário em `connection.database.php`.
 - **`Q-17`** — a navbar e o menu da conta ainda dependem do estado demonstrativo do `localStorage`.
-- **Área do cliente** — rotina, notificações, segurança, privacidade e meus agendamentos ainda usam dados fictícios.
+- **Área do cliente** — segurança, privacidade e meus agendamentos ainda usam dados fictícios; rotina e notificações foram removidas.
 - **Fluxos de agendamento** — o site público usa `escolha-serviço.php`; o fluxo `agendamento.php` existe e funciona, mas não está linkado.
 - **Legado da loja** — `checkout.php` referencia páginas removidas; `admin/pedidos.php`, models e tabelas de carrinho/pedidos permanecem sem fluxo público de compra.
 - **Referências `.html`** — ainda existem links para `privacidadeConta.html` em `cadastro.php` e para `../index.html` em `admin/_bootstrap.php`.
@@ -580,6 +580,7 @@ Evidências no histórico do repositório:
 - sessão PHP para manter a autenticação;
 - regeneração do ID da sessão após o login;
 - perfis `cliente`, `admin` e `barbeiro`;
+- o agendamento exige uma conta de cliente autenticada; os demais perfis são redirecionados para `login.php`;
 - logout em `frontend/pages/logout.php`.
 
 ## Área administrativa
@@ -629,7 +630,7 @@ A aplicação é funcional, navegável e organizada, com layout responsivo e ide
 
 Ainda são demonstrativas:
 
-- `rotine.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php` e `meusAgendamentos.php`;
+- `seguranca.php`, `privacidadeConta.php` e `meusAgendamentos.php`;
 - `admin/agendamentos.php`, `admin/profissionais.php`, `admin/pontuacao.php` e `admin/resgatar.php`;
 - `visitante-*.php` e `sessao-encerrada.php`;
 - `anallise.php`.
@@ -703,7 +704,7 @@ Para testar o fluxo completo:
 1. Acesse `http://localhost/estilobarbearia/frontend/pages/cadastro.php` e crie uma conta de cliente;
 2. faça login em `http://localhost/estilobarbearia/frontend/pages/login.php`;
 3. edite o perfil em `meuPerfil.php` e teste o upload de foto;
-4. inicie um agendamento em `escolha-serviço.php` e conclua o fluxo;
+4. inicie um agendamento em `escolha-serviço.php` e conclua o fluxo (sem sessão de cliente, você será redirecionado para `login.php`);
 5. para acessar o painel, conceda o perfil administrativo a uma conta, **com autorização**:
 
 ```sql

@@ -1,5 +1,11 @@
 <?php
 session_start();
+
+if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+    header('Location: login.php');
+    exit;
+}
+
 require_once __DIR__ . '/../../backend/models/agendamento.php';
 
 if (empty($_SESSION['csrf_token'])) {

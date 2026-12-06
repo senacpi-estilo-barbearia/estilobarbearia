@@ -85,7 +85,7 @@ foreach ($itens as $item) {
 <body>
 <div class="shop-shell">
     <header class="shop-header">
-        <a class="shop-brand" href="rotine.php">ESTILO<br>BARBEARIA</a>
+        <a class="shop-brand" href="meuPerfil.php">ESTILO<br>BARBEARIA</a>
         <nav aria-label="Navegação da loja">
             <a href="loja.php">Loja</a>
             <a href="carrinho.php">Carrinho</a>

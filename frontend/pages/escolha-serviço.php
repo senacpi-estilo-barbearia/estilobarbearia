@@ -1,5 +1,11 @@
 <?php
 session_start();
+
+if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cliente') {
+    header('Location: login.php');
+    exit;
+}
+
 require_once __DIR__ . '/../../backend/models/agendamento.php';
 
 if (empty($_SESSION['csrf_token'])) {
@@ -604,7 +610,7 @@ if (!in_array($servicoSelecionadoId, $idsServicos, true)) {
 
             <!-- BOTÕES -->
             <div class="navigation-buttons">
-                <a href="index.php" data-href-cliente="rotine.php" class="btn-back">Voltar</a>
+                <a href="index.php" data-href-cliente="meuPerfil.php" class="btn-back">Voltar</a>
                 <button type="submit" class="btn-next"<?= !$servicos ? ' disabled' : '' ?>>PRÓXIMO →</button>
             </div>
         </form>

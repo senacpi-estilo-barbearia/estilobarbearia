@@ -123,11 +123,17 @@ Não há endpoint JSON, rota central ou front controller. **Não crie uma API ou
 ### 4.2 Autenticação, sessão e perfis
 
 - O login real fica em `frontend/pages/login.php` e usa `AuthController`.
+- `frontend/pages/admin/login.php` redireciona para o login único em `../login.php`; os botões de
+  agendamento da página inicial apontam para essa entrada.
 - A sessão guarda `$_SESSION['usuario']` com `id`, `nome`, `email` e `tipo`.
-- Os tipos válidos são `cliente` e `admin`.
+- Os tipos válidos são `cliente`, `admin` e `barbeiro`.
 - O login usa `password_verify()` e regenera o ID da sessão com `session_regenerate_id(true)`.
 - O logout fica em `frontend/pages/logout.php` e destrói a sessão.
 - Páginas do cliente redirecionam visitantes para `login.php`.
+- As páginas do fluxo de agendamento — `escolha-serviço.php`, `escolha-profissional.php`,
+  `escolha-data.php`, `escolha-horario.php`, `Finalização-de-agendamento.php` e `agendamento.php` —
+  exigem `tipo === 'cliente'`; quem não estiver autenticado como cliente é redirecionado para `login.php`
+  antes de qualquer `POST`.
 - Páginas administrativas novas devem usar `frontend/pages/admin/_bootstrap.php`, que:
   - inicia a sessão;
   - exige `tipo === 'admin'`;
@@ -138,11 +144,9 @@ Não há endpoint JSON, rota central ou front controller. **Não crie uma API ou
 - Formulários que alteram estado usam **CSRF** (`csrf_token` + `hash_equals`).
 - Senhas nunca são armazenadas em texto puro: use `password_hash()` com `PASSWORD_DEFAULT`.
 
-**Atenção:** `frontend/pages/admin/agendamentos.php`, `frontend/pages/admin/profissionais.php` e
-`frontend/pages/admin/login.php` são telas antigas/demonstrativas. As duas primeiras **não têm guarda de
-sessão no topo** e o login do painel é um formulário demonstrativo que aponta para `agendamentos.php`.
-Não use essas páginas como modelo para novas telas administrativas. A proteção definitiva do painel
-depende da decisão registrada como `Q-18`.
+**Atenção:** `frontend/pages/admin/agendamentos.php` e `frontend/pages/admin/profissionais.php` são telas
+antigas/demonstrativas. Elas **não têm guarda de sessão no topo**. Não use essas páginas como modelo para
+novas telas administrativas. A proteção definitiva do painel depende da decisão registrada como `Q-18`.
 
 ### 4.3 Banco de dados
 
@@ -150,7 +154,7 @@ Banco local: `estilobarbearia`. Conexão: `backend/config/connection.database.ph
 
 | Tabela | Função |
 |---|---|
-| `usuarios` | Clientes e administradores; e-mail único; `tipo` `cliente`/`admin` |
+| `usuarios` | Clientes, administradores e barbeiros; e-mail único; `tipo` `cliente`/`admin`/`barbeiro` |
 | `servicos` | Catálogo de serviços, preço, duração e status ativo |
 | `profissionais` | Equipe, especialidade e status ativo |
 | `profissional_servicos` | Vínculo N:N entre profissionais e serviços |
@@ -210,7 +214,10 @@ gera nome aleatório e salva em `frontend/uploads/perfis/` ou `frontend/uploads/
   scripts**, porque ele aplica a proteção demonstrativa antes da primeira pintura.
 - `navegacao.js` mantém um estado de demonstração no `localStorage` e gera navbar/menu da conta. Páginas
   com sessão real podem declarar `data-sessao-real="cliente"` ou `"nenhuma"` no `<html>` para sincronizar
-  a demonstração com o login real.
+  a demonstração com o login real. A página inicial pública declara `data-sessao-real="nenhuma"` para
+  sempre exibir a navegação de visitante, mesmo quando houver um estado de cliente antigo no navegador.
+  `rotine.php` foi removida; os links de início/conta do cliente levam a `meuPerfil.php`, e “Minha rotina”
+  fica indisponível até existir uma tela correspondente.
 - Não substitua esse mecanismo por sessão PHP sem tratar `Q-17`/`Q-18` e sem autorização.
 - Componentes compartilhados são incluídos com `require __DIR__ . '/../components/...'` (páginas) ou
   `/../../components/...` (admin). O caminho é do sistema de arquivos, não uma URL.
@@ -238,8 +245,10 @@ concluir que algo não existe nem para remover código.
 - login, cadastro, logout, sessão e proteção de páginas do cliente;
 - perfil do cliente e do administrador, incluindo foto;
 - painel real com visão geral, clientes, serviços, produtos e pedidos;
-- agendamento real em `frontend/pages/agendamento.php` (serviço → profissional → data → horário),
-  com gravação no banco e validação de conflito no model;
+- agendamento em `frontend/pages/agendamento.php` e no fluxo público `escolha-serviço.php` →
+  `escolha-profissional.php` → `escolha-data.php` → `escolha-horario.php` →
+  `Finalização-de-agendamento.php`, ambos com gravação no banco, validação de conflito e exigência de
+  cliente autenticado. **Não remova nem unifique os dois fluxos sem autorização.**
 - loja, carrinho, checkout e pedidos;
 - uploads de perfil e produto;
 - catálogos administrativos de serviços, produtos e clientes; a tela de profissionais ainda é a
@@ -247,16 +256,13 @@ concluir que algo não existe nem para remover código.
 
 ### 5.2 O que ainda é demonstrativo ou estático
 
-- Várias telas da área do cliente ainda exibem dados fictícios: `inicio-logado.php`, `rotine.php`,
-  `pontuacao.php`, `meu-plano.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php`,
+- Várias telas da área do cliente ainda exibem dados fictícios: `inicio-logado.php`,
+  `pontuacao.php`, `meu-plano.php`, `seguranca.php`, `privacidadeConta.php`,
   `meusAgendamentos.php`, entre outras.
 - As páginas `visitante-*` e `sessao-encerrada.php` são demonstrativas.
-- O fluxo antigo de agendamento (`escolha-serviço.php` → `escolha-profissional.php` →
-  `escolha-data.php` → `escolha-horario.php` → `Finalização-de-agendamento.php`) é estático e ainda é o
-  fluxo linkado pelo site público. O fluxo real é `agendamento.php`. **Não remova nem unifique os dois
-  sem autorização.**
-- `admin/login.php`, `admin/agendamentos.php` e `admin/profissionais.php` são telas antigas; o painel
-  real é acessado pelo login do cliente com tipo `admin` e começa em `admin/index.php`.
+- `admin/login.php` redireciona para o login único; `admin/agendamentos.php` e
+  `admin/profissionais.php` são telas antigas. O painel real começa em `admin/index.php` após login com
+  tipo `admin`.
 
 ### 5.3 Divergências conhecidas entre documentação e código
 
@@ -514,9 +520,9 @@ os arquivos permitidos e o que **não** pode ser alterado.
 | Site público | `index.php`, `portfolio.php` | Links, imagens, planos, localização, responsividade |
 | Login/cadastro | `login.php`, `cadastro.php` | Validação, CSRF, erro, sucesso, redirecionamento, sessão |
 | Logout | `logout.php`, `sair-da-conta.php` | Sessão encerrada, retorno ao login, navegação |
-| Área do cliente | `meuPerfil.php`, `meusAgendamentos.php`, `rotine.php` | Dados reais × fictícios, menu, foto, responsividade |
-| Agendamento real | `agendamento.php` | Serviço, profissional, data, horário, conflito, gravação |
-| Agendamento demonstrativo | `escolha-serviço.php` → `Finalização-de-agendamento.php` | Links e visual; não confundir com o fluxo real |
+| Área do cliente | `meuPerfil.php`, `meusAgendamentos.php` | Dados reais × fictícios, menu, foto, responsividade |
+| Agendamento (fluxo alternativo) | `agendamento.php` | Serviço, profissional, data, horário, conflito, gravação e redirecionamento de visitante para `login.php` |
+| Agendamento público | `escolha-serviço.php` → `Finalização-de-agendamento.php` | Integração, conflito, gravação e redirecionamento de visitante para `login.php` |
 | Loja/carrinho | `loja.php`, `carrinho.php`, `checkout.php`, `meusPedidos.php` | Sessão de cliente, quantidade, total, idempotência, pedido |
 | Painel real | `admin/index.php`, `clientes.php`, `servicos.php`, `produtos.php`, `pedidos.php` | Guarda de admin, CSRF, CRUD, mensagens, upload |
 | Painel antigo | `admin/agendamentos.php`, `admin/profissionais.php` | Apenas se for o escopo; lembrar que não têm guarda |
