@@ -88,7 +88,7 @@ function admin_render_header(string $title, string $activePage, string $descript
     <body>
     <div class="dashboard">
         <aside class="sidebar">
-            <a href="../index.html" class="brand">
+            <a href="../index.php" class="brand">
                 <div class="brand-icon">✂</div>
                 <div class="brand-name">ESTILO<br>BARBEARIA</div>
             </a>
@@ -110,7 +110,7 @@ function admin_render_header(string $title, string $activePage, string $descript
                 <a href="meuPerfil.php" class="nav-item"><span>♙</span>Meu perfil</a>
             </nav>
             <div class="sidebar-footer">
-                <a href="../index.html" class="footer-button">↩ Voltar ao site</a>
+                <a href="../index.php" class="footer-button">↩ Voltar ao site</a>
                 <a href="../logout.php" class="footer-button logout">⇥ Sair da conta</a>
             </div>
         </aside>

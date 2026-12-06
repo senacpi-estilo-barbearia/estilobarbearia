@@ -438,7 +438,7 @@ function escapar(string $valor): string
             <footer>
                 <p>
                     Ao continuar, você concorda com os Termos de Uso e a
-                    <a href="privacidadeConta.html">Política de Privacidade</a>.
+                    <a href="privacidadeConta.php">Política de Privacidade</a>.
                 </p>
 
                 <a href="login.php" class="login-link">Já tem conta? Entrar</a>

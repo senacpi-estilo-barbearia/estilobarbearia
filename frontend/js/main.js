@@ -9,8 +9,10 @@ git /** Comportamentos compartilhados das páginas do cliente. */
     botao.addEventListener('click', () => { window.location.href = botao.dataset.href; });
   });
 
-  // Agendar sempre começa pelo fluxo de escolha de serviço.
+  // Agendar começa pelo fluxo de escolha de serviço, exceto quando o próprio botão
+  // declara um destino real em data-href (ex.: agendamento.php na área do cliente).
   document.querySelectorAll('.new-appointment, .schedule-button').forEach((botao) => {
+    if (botao.dataset.href) return;
     botao.addEventListener('click', () => { window.location.href = 'escolha-serviço.php'; });
   });
 

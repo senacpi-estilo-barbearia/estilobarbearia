@@ -9,6 +9,11 @@ sem escolher tecnologias, endpoints ou regras de negócio em nome da equipe.
 > Back-end em PHP e o banco de dados da `main` (PRs #18 e #19, de outra pessoa). O restante — pontos,
 > planos, agendamentos, a área do cliente e o painel de agendamentos e profissionais — continua simulado no
 > navegador, com dados fictícios (`12-plano-implementacao-frontend.md`, Fase 3c).
+>
+> **Atualização de 06/12/2026:** `meusAgendamentos.php`, `notificacao.php` e `rotine.php` passaram a usar
+> sessão e dados reais, com eventos de agendamento no outbox. Ver
+> [13-eventos-e-notificacoes.md](13-eventos-e-notificacoes.md). As demais telas simuladas continuam
+> pendentes.
 
 ## Documentos
 
@@ -26,6 +31,7 @@ sem escolher tecnologias, endpoints ou regras de negócio em nome da equipe.
 | [10-conversao-para-php.md](10-conversao-para-php.md) | Conversão das páginas de `.html` para `.php` (executada em 19/11/2026): nomes antes e depois, placeholder antigo, referências atualizadas e ordem seguida |
 | [11-execucao-no-xampp.md](11-execucao-no-xampp.md) | Execução local em `http://localhost:8081/` (E-06): estrutura aprovada, arquivos públicos × internos, configuração do Apache (aplicada e testada), endereços, caminhos e testes da `Q-16` |
 | [12-plano-implementacao-frontend.md](12-plano-implementacao-frontend.md) | Arquitetura PHP tradicional com componentes compartilhados (E-07), resultado da auditoria da Fase 1, componentes reutilizáveis, linha de base de testes, pré-condições, fases de implementação e riscos |
+| [13-eventos-e-notificacoes.md](13-eventos-e-notificacoes.md) | EDA com outbox transacional (06/12/2026): tabelas da migração 007, eventos de agendamento, notificações reais, worker e limitações |
 
 > **Estado das páginas:** desde 19/11/2026 as 33 páginas estão em `.php` (decisão E-05, executada),
 > com os nomes e o conteúdo preservados, e o projeto é executado pelo XAMPP em `http://localhost:8081/`

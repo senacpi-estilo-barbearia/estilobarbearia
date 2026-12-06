@@ -182,6 +182,7 @@
                     <img src="${raizAssets}images/logado/${CLIENTE.avatar}" alt="" width="40" height="40">
                 </a>
             </div>
+            <a class="usuario-sair" href="sair-da-conta.php">Sair da conta</a>
         </div>
     </div>
 </header>`;

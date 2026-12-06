@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../config/connection.database.php';
+require_once __DIR__ . '/../services/event_bus.php';
 
 class Agendamento
 {
@@ -141,7 +142,8 @@ class Agendamento
         if (!$servico) {
             throw new InvalidArgumentException('Serviço inválido.');
         }
-        if (!$this->buscarProfissional($profissionalId, $servicoId)) {
+        $profissional = $this->buscarProfissional($profissionalId, $servicoId);
+        if (!$profissional) {
             throw new InvalidArgumentException('O profissional não realiza este serviço.');
         }
 
@@ -217,6 +219,19 @@ class Agendamento
                 ':hora' => $hora
             ]);
             $id = (int) $this->pdo->lastInsertId();
+
+            // Outbox: o evento nasce na mesma transação do agendamento.
+            $this->publicarEvento('agendamento.criado', [
+                'id' => $id,
+                'usuario_id' => $usuarioId,
+                'servico_nome' => (string) $servico['nome'],
+                'profissional_nome' => (string) $profissional['nome'],
+                'data_agendamento' => $data,
+                'hora_agendamento' => $hora,
+                'status' => 'confirmado',
+                'duracao_minutos' => (int) $servico['duracao_minutos'],
+            ], 'criado');
+
             $this->pdo->commit();
             return $id;
         } catch (Throwable $e) {
@@ -260,13 +275,39 @@ class Agendamento
 
     public function cancelar(int $id, int $usuarioId): bool
     {
-        $stmt = $this->pdo->prepare(
-            "UPDATE agendamentos
-             SET status = 'cancelado'
-             WHERE id = :id AND usuario_id = :usuario_id AND status = 'confirmado'"
-        );
-        $stmt->execute([':id' => $id, ':usuario_id' => $usuarioId]);
-        return $stmt->rowCount() > 0;
+        $this->pdo->beginTransaction();
+        try {
+            $agendamento = $this->buscarParaEvento(
+                'a.id = :id AND a.usuario_id = :usuario_id AND a.status = \'confirmado\'',
+                [':id' => $id, ':usuario_id' => $usuarioId]
+            );
+            if (!$agendamento) {
+                $this->pdo->commit();
+                return false;
+            }
+
+            $stmt = $this->pdo->prepare(
+                "UPDATE agendamentos
+                 SET status = 'cancelado'
+                 WHERE id = :id AND usuario_id = :usuario_id AND status = 'confirmado'"
+            );
+            $stmt->execute([':id' => $id, ':usuario_id' => $usuarioId]);
+            if ($stmt->rowCount() < 1) {
+                $this->pdo->commit();
+                return false;
+            }
+
+            $agendamento['status'] = 'cancelado';
+            $this->publicarEvento('agendamento.cancelado', $agendamento, 'cancelado');
+
+            $this->pdo->commit();
+            return true;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
     }
 
     public function listarParaAdmin(array $filtros = []): array
@@ -311,16 +352,46 @@ class Agendamento
             throw new InvalidArgumentException('Status de agendamento inválido.');
         }
 
-        $sql = "UPDATE agendamentos
-                SET status = :status
-                WHERE id = :id AND status = 'confirmado'";
-        if ($status === 'concluido') {
-            $sql .= " AND TIMESTAMP(data_agendamento, hora_agendamento) <= NOW()";
-        }
+        $this->pdo->beginTransaction();
+        try {
+            $agendamento = $this->buscarParaEvento(
+                'a.id = :id AND a.status = \'confirmado\'',
+                [':id' => $id]
+            );
+            if (!$agendamento) {
+                $this->pdo->commit();
+                return false;
+            }
 
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([':status' => $status, ':id' => $id]);
-        return $stmt->rowCount() > 0;
+            $sql = "UPDATE agendamentos
+                    SET status = :status
+                    WHERE id = :id AND status = 'confirmado'";
+            if ($status === 'concluido') {
+                $sql .= " AND TIMESTAMP(data_agendamento, hora_agendamento) <= NOW()";
+            }
+
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([':status' => $status, ':id' => $id]);
+            if ($stmt->rowCount() < 1) {
+                $this->pdo->commit();
+                return false;
+            }
+
+            $agendamento['status'] = $status;
+            $this->publicarEvento(
+                $status === 'concluido' ? 'agendamento.concluido' : 'agendamento.cancelado',
+                $agendamento,
+                $status
+            );
+
+            $this->pdo->commit();
+            return true;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
     }
 
     public function listarPorProfissionalEData(int $profissionalId, string $data): array
@@ -342,15 +413,94 @@ class Agendamento
 
     public function cancelarPorProfissional(int $id, int $profissionalId): bool
     {
+        $this->pdo->beginTransaction();
+        try {
+            $agendamento = $this->buscarParaEvento(
+                'a.id = :id AND a.profissional_id = :profissional_id AND a.status = \'confirmado\'',
+                [':id' => $id, ':profissional_id' => $profissionalId]
+            );
+            if (!$agendamento) {
+                $this->pdo->commit();
+                return false;
+            }
+
+            $stmt = $this->pdo->prepare(
+                "UPDATE agendamentos
+                 SET status = 'cancelado'
+                 WHERE id = :id
+                   AND profissional_id = :profissional_id
+                   AND status = 'confirmado'"
+            );
+            $stmt->execute([':id' => $id, ':profissional_id' => $profissionalId]);
+            if ($stmt->rowCount() < 1) {
+                $this->pdo->commit();
+                return false;
+            }
+
+            $agendamento['status'] = 'cancelado';
+            $this->publicarEvento('agendamento.cancelado', $agendamento, 'cancelado');
+
+            $this->pdo->commit();
+            return true;
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Busca o agendamento com os dados necessários para montar o evento,
+     * travando a linha até o fim da transação.
+     *
+     * @param array<string, mixed> $parametros
+     * @return array<string, mixed>|false
+     */
+    private function buscarParaEvento(string $condicao, array $parametros): array|false
+    {
         $stmt = $this->pdo->prepare(
-            "UPDATE agendamentos
-             SET status = 'cancelado'
-             WHERE id = :id
-               AND profissional_id = :profissional_id
-               AND status = 'confirmado'"
+            "SELECT a.id, a.usuario_id, a.data_agendamento, a.hora_agendamento, a.status,
+                    s.nome AS servico_nome, s.duracao_minutos,
+                    p.nome AS profissional_nome
+             FROM agendamentos a
+             JOIN servicos s ON s.id = a.servico_id
+             JOIN profissionais p ON p.id = a.profissional_id
+             WHERE $condicao
+             FOR UPDATE"
         );
-        $stmt->execute([':id' => $id, ':profissional_id' => $profissionalId]);
-        return $stmt->rowCount() > 0;
+        $stmt->execute($parametros);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Grava o evento no outbox. Deve ser chamado dentro da transação que
+     * alterou o agendamento.
+     *
+     * @param array<string, mixed> $agendamento
+     */
+    private function publicarEvento(string $tipo, array $agendamento, string $sufixo): void
+    {
+        $id = (int) $agendamento['id'];
+
+        (new EventBus($this->pdo))->registrar(
+            $tipo,
+            'agendamento',
+            $id,
+            [
+                'agendamento_id' => $id,
+                'usuario_id' => (int) $agendamento['usuario_id'],
+                'servico' => (string) $agendamento['servico_nome'],
+                'profissional' => (string) $agendamento['profissional_nome'],
+                'data' => (string) $agendamento['data_agendamento'],
+                'hora' => substr((string) $agendamento['hora_agendamento'], 0, 5),
+                'status' => (string) $agendamento['status'],
+                'duracao_minutos' => isset($agendamento['duracao_minutos'])
+                    ? (int) $agendamento['duracao_minutos']
+                    : null,
+            ],
+            'agendamento:' . $id . ':' . $sufixo
+        );
     }
 
     public function contarConfirmadosHoje(): int

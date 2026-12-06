@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/_bootstrap.php';
+require_once __DIR__ . '/../../../backend/services/event_dispatcher.php';
 
 $model = new Agendamento();
 $hoje = new DateTimeImmutable('today');
@@ -19,6 +20,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!$agendamentoId || $agendamentoId < 1) {
         $mensagem = 'Agendamento inválido.';
     } elseif ($model->cancelarPorProfissional($agendamentoId, $barbeiroId)) {
+        try {
+            (new EventDispatcher())->processarPorAgregado('agendamento', $agendamentoId);
+        } catch (Throwable $e) {
+            error_log('Falha ao processar eventos do agendamento ' . $agendamentoId . ': ' . $e->getMessage());
+        }
         $_SESSION['barbeiro_flash'] = 'Horário cancelado.';
         $dataPost = trim((string) ($_POST['data'] ?? $data));
         header('Location: agenda.php?data=' . rawurlencode($dataPost));

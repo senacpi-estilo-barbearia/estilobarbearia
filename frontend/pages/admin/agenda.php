@@ -2,6 +2,7 @@
 require_once __DIR__ . '/_bootstrap.php';
 require_once __DIR__ . '/../../../backend/models/agendamento.php';
 require_once __DIR__ . '/../../../backend/models/profissional.php';
+require_once __DIR__ . '/../../../backend/services/event_dispatcher.php';
 
 $agendamentoModel = new Agendamento();
 $profissionalModel = new Profissional();
@@ -40,6 +41,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             if ($agendamentoModel->atualizarStatusAdmin($id, 'cancelado')) {
+                try {
+                    (new EventDispatcher())->processarPorAgregado('agendamento', $id);
+                } catch (Throwable $e) {
+                    error_log('Falha ao processar eventos do agendamento ' . $id . ': ' . $e->getMessage());
+                }
                 admin_flash('success', 'Agendamento cancelado.');
             } else {
                 admin_flash('error', 'O agendamento não está mais confirmado.');

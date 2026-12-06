@@ -10,7 +10,8 @@ $arquivos = [
     __DIR__ . '/../database/003_produtos_detalhes.sql',
     __DIR__ . '/../database/004_carrinho_pedidos.sql',
     __DIR__ . '/../database/005_acessos_barbeiros.sql',
-    __DIR__ . '/../database/006_alinhamento_acessos.sql'
+    __DIR__ . '/../database/006_alinhamento_acessos.sql',
+    __DIR__ . '/../database/007_eventos_notificacoes.sql'
 ];
 
 try {

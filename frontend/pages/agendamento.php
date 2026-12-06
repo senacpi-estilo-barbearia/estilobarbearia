@@ -7,6 +7,7 @@ if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['tipo'] ?? '') !== 'cl
 }
 
 require_once __DIR__ . '/../../backend/models/agendamento.php';
+require_once __DIR__ . '/../../backend/services/event_dispatcher.php';
 $model = new Agendamento();
 
 if (empty($_SESSION['csrf_token'])) {
@@ -74,6 +75,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $hora
                     );
                     $concluido = true;
+                    try {
+                        (new EventDispatcher())->processarPorAgregado('agendamento', $id);
+                    } catch (Throwable $e) {
+                        error_log('Falha ao processar eventos do agendamento ' . $id . ': ' . $e->getMessage());
+                    }
                     $_SESSION['ultimo_agendamento_id'] = $id;
                     $_SESSION['agendamento_draft'] = [];
                     $draft = [];

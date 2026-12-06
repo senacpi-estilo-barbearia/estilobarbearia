@@ -103,40 +103,18 @@ button {
   gap: 12px;
   color: var(--muted);
   text-decoration: none;
-<<<<<<< HEAD
   transition: background-color .2s, color .2s;
 }
 
-.menu a:hover,
-.menu a:focus-visible,
-.menu a.active {
+.navigation a:hover,
+.navigation a:focus-visible,
+.navigation a.active {
   background: rgba(233, 198, 100, 0.13);
   color: #E9C664;
 }
 
-.menu a:focus-visible,
-.sidebar-footer a:focus-visible,
-.new-appointment:focus-visible,
-.cancel-button:focus-visible {
-  outline: 2px solid #E9C664;
-  outline-offset: 3px;
-}
-
-.menu a.active {
+.navigation a.active {
   font-weight: 700;
-}
-
-.menu .disabled {
-  color: #696969;
-  cursor: not-allowed;
-  opacity: .6;
-}
-
-.menu .disabled > span {
-  color: inherit;
-}
-
-.sidebar-footer {
 }
 
 .home-button {
@@ -154,7 +132,6 @@ button {
 /* CONTEÚDO */
 
 .main-content {
->>>>>>> origin/frontend-integracao-main
   flex: 1;
   min-width: 0;
   padding: 56px;
@@ -347,12 +324,16 @@ button {
 .btn-gold {
   width: 210px;
   height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--gold-bg);
   border: 1px solid var(--gold);
   border-radius: 10px;
   color: white;
   font-family: 'Kadwa', serif;
   font-size: 16px;
+  text-decoration: none;
 }
 
 .btn-gold:hover {
@@ -441,6 +422,70 @@ button {
 
 .details-link:hover {
   text-decoration: underline;
+}
+
+/* MENSAGENS, STATUS E ESTADOS VAZIOS */
+
+.flash {
+  padding: 14px 18px;
+  border: 1px solid;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.flash--sucesso {
+  color: var(--gold);
+  background: var(--gold-bg);
+  border-color: rgba(233, 198, 100, .4);
+}
+
+.flash--erro {
+  color: #ff8b94;
+  background: rgba(220, 53, 69, .1);
+  border-color: rgba(220, 53, 69, .35);
+}
+
+.status {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status--confirmado {
+  color: var(--gold);
+  background: var(--gold-bg);
+  border: 1px solid rgba(233, 198, 100, .35);
+}
+
+.status--concluido {
+  color: #cfcfcf;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--border);
+}
+
+.status--cancelado {
+  color: #ff8b94;
+  background: rgba(220, 53, 69, .12);
+  border: 1px solid rgba(220, 53, 69, .35);
+}
+
+.vazio {
+  padding: 24px 0 !important;
+  color: var(--muted);
+  text-align: center;
+}
+
+.appointment-actions form {
+  margin: 0;
+}
+
+.history-table .date .muted {
+  display: block;
+  font-size: 11px;
 }
 
 /* RESPONSIVIDADE */
