@@ -9,6 +9,9 @@
 >
 > **Regra de ouro:** entender antes de mudar; alterar o mínimo necessário; preservar o que já funciona;
 > testar; relatar com honestidade o que foi e o que não foi feito.
+>
+> **Sincronização obrigatória:** toda mudança no projeto deve atualizar `AGENTS.md` e `README.md` na
+> mesma tarefa, antes de a alteração ser considerada concluída (detalhes na seção 7.6).
 
 ---
 
@@ -372,12 +375,15 @@ internet, diga explicitamente o que ficou pendente.
 - Proteja formulários com CSRF e preserve a sessão.
 - Não adicione `console.log`, `var_dump`, `print_r` ou mensagens de depuração no código final.
 - Não altere arquivos não relacionados para “aproveitar a viagem”.
+- Atualize `AGENTS.md` e `README.md` na mesma tarefa sempre que a mudança alterar o projeto (seção 7.6).
 
 ### 7.3 Exigem autorização explícita
 
 - executar migrações, alterar schema, apagar/alterar dados ou rodar SQL manual;
 - excluir, renomear ou mover páginas, componentes, imagens ou qualquer arquivo existente;
-- alterar `backend/config/`, Apache, `php.ini`, `.htaccess`, `.github/` ou este `AGENTS.md`;
+- alterar `backend/config/`, Apache, `php.ini`, `.htaccess` ou `.github/`;
+- alterar as **regras** deste `AGENTS.md` (atualizar o conteúdo factual para refletir uma mudança já
+  autorizada faz parte da seção 7.6 e não exige autorização separada);
 - adicionar framework, biblioteca, CDN, Composer, npm ou etapa de build;
 - criar API, roteador, endpoint ou mudar a forma de comunicação com o servidor;
 - mudar autenticação, permissões, sessão, CSRF ou regras de negócio;
@@ -412,6 +418,28 @@ Relate de forma objetiva:
 
 Não diga “está pronto” se não testou. Não oculte uma divergência encontrada. Se encontrou um problema
 fora do escopo, registre e pergunte se deve corrigir.
+
+### 7.6 Sincronização obrigatória de `AGENTS.md` e `README.md`
+
+Toda alteração no projeto — código, banco de dados, configuração, comportamento, regra de negócio,
+estrutura de pastas, dependência, forma de executar ou de testar — deve atualizar **os dois arquivos na
+mesma tarefa e no mesmo diff**:
+
+- **`AGENTS.md`** — mantenha coerentes as seções que descrevem o projeto: stack, mapa do repositório,
+  banco e migrações, autenticação e perfis, estado atual e divergências (seções 4 e 5), regras de atuação,
+  fluxos críticos (seção 10) e documentos de referência (seção 11).
+- **`README.md`** — mantenha coerentes a visão geral, os requisitos e a situação atual, a stack, as
+  instruções de execução, o banco e as migrações, a estrutura de pastas, os links e as pendências.
+
+Regras:
+
+1. A atualização faz parte da própria mudança; não a deixe para depois nem para outra tarefa.
+2. Se a mudança não afetar nenhuma informação documentada em um dos arquivos, registre no relatório final
+   que ele foi revisado e não precisou de alteração. Não invente conteúdo apenas para gerar diff.
+3. Não reescreva o histórico de `docs/` nem apague registros antigos; ajuste o que descreve o estado atual.
+4. Mudanças que também afetarem `docs/` seguem a seção 8.4.
+5. Uma alteração que deixe `AGENTS.md` ou `README.md` desatualizados não atende ao critério de conclusão
+   da seção 12.
 
 ---
 
@@ -456,7 +484,8 @@ fora do escopo, registre e pergunte se deve corrigir.
 - Trabalhe em branch; não commite direto na `main` sem pedido.
 - Use mensagens claras no padrão do projeto: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
 - Não faça commit, push ou PR sem autorização.
-- Atualize a documentação quando a mudança afetar o que ela descreve, preservando registros históricos.
+- Atualize `AGENTS.md`, `README.md` e, quando afetado, `docs/` na mesma alteração (seção 7.6),
+  preservando registros históricos.
 - Se alterar comportamento documentado em `docs/`, registre a data e a decisão; não reescreva o histórico
   como se ele nunca tivesse existido.
 
@@ -529,7 +558,8 @@ Uma alteração **de código** só está concluída quando:
 - [ ] CSRF, escaping, prepared statements e sessão foram preservados;
 - [ ] o visual continua fiel ao Figma e responsivo nas larguras combinadas;
 - [ ] nenhum segredo, log, upload de teste ou arquivo temporário entrou no diff;
-- [ ] a documentação relevante foi atualizada, se necessário;
+- [ ] `AGENTS.md` e `README.md` foram revisados e atualizados para refletir a mudança (seção 7.6);
+- [ ] `docs/` foi atualizado quando a mudança afetou o que ele descreve;
 - [ ] o relatório final lista arquivos, mudanças, testes, resultados e pendências.
 
 Para mudanças **apenas de documentação**, valem os itens de escopo, diff limpo, documentação coerente e
