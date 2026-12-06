@@ -8,11 +8,10 @@ O repositório oficial da equipe é mantido na GitHub Organization **senacpi-est
 
 ---
 
-## Materiais da disciplina
+## Materiais do projeto
 
-- 📊 **Aula 01 — Definição do Projeto:** [slides](https://docs.google.com/presentation/d/1aHc31MrEDHxEBw8pOtDuAwAxgzIZJi4l/edit?usp=sharing&ouid=112595941029232116373&rtpof=true&sd=true)
-- 🌿 **Aula 02 — Git e GitHub:** [slides](https://docs.google.com/presentation/d/1ooSOhHy7P4sLNeCdVd0QGIS4AEnzlNMK/edit?usp=sharing&ouid=112595941029232116373&rtpof=true&sd=true)
-- 📚 **Notion da disciplina:** [Projeto Integrador II — Aplicação Web Dinâmica](https://deluxe-blue-bc1.notion.site/Projeto-Integrador-II-Aplica-o-Web-Din-mica-305dfca74d8d80ee9cf3dbbb08257c7c?source=copy_link)
+
+- 🌿 **Aula 02 — Git e GitHub:** [slides](https://docs.google.com/presentation/d/Projeto-Integrador-II-Aplica-o-Web-Din-mica-305dfca74d8d80ee9cf3dbbb08257c7c?source=copy_link)
 - 🎨 **Design System da disciplina:** [Figma](https://www.figma.com/design/RbuACXkVr02fkyFvNqdrTQ/Design-System?node-id=0-1&t=hDUg7QS0vXN6TnDI-1)
 - 💈 **Figma do projeto:** [Estilo-Barbearia](https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29)
 
@@ -453,10 +452,7 @@ O banco local se chama `estilobarbearia` e usa MySQL/MariaDB com InnoDB e `utf8m
 | `profissionais` | Equipe da barbearia, com especialidade, foto e status ativo. |
 | `profissional_servicos` | Vínculo N:N entre profissionais e serviços. |
 | `agendamentos` | Atendimentos com cliente, serviço, profissional, data/hora e status. |
-| `produtos` | Catálogo administrativo de produtos, com preço, descrição, imagem e status ativo. |
-| `carrinho_itens` | Estrutura legada de carrinho por cliente (sem fluxo público de loja ativo). |
-| `pedidos` | Estrutura legada de pedidos, com total, status e chave de idempotência. |
-| `pedido_itens` | Estrutura legada de itens do pedido, com snapshot de nome e preço. |
+
 
 ### Relacionamentos principais
 
@@ -466,11 +462,10 @@ profissionais 1 ── N agendamentos
 servicos 1 ─────── N agendamentos
 profissionais N ── N servicos
 usuarios 1 ─────── 1 profissional_usuarios N ── 1 profissionais
-usuarios 1 ─────── N pedidos
-pedidos 1 ──────── N pedido_itens
+
+
 ```
 
-As tabelas de carrinho e pedidos permanecem no schema e no painel administrativo, mas as páginas públicas da loja foram removidas em 04/12/2026 (decisão E-01). O fluxo de compra não está ativo.
 
 ### Scripts e migrações
 
@@ -681,7 +676,7 @@ Ainda são demonstrativas:
 - não removam o histórico de commits da equipe;
 - utilizem Issues para organizar implementações;
 - utilizem Pull Requests para integrar mudanças;
-- mantenham `AGENTS.md` e `README.md` atualizados na mesma alteração em que o projeto mudar;
+- atualizem o README conforme o projeto evoluir;
 - mantenham o repositório **público** durante a disciplina;
 - todos os integrantes devem participar dos commits e das revisões;
 - não adicionem frameworks, Bootstrap, Composer, npm, bundler ou etapa de build sem autorização da equipe;
