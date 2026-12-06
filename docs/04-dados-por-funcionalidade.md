@@ -50,8 +50,8 @@ Campos com `?` são opcionais ou dependem de decisão. Valores concretos ficam e
 |---|---|---|
 | `frontend/pages/inicio-logado.php` | saldo de pontos, nível, cortes do ciclo, próximo resgate, serviços com pontos, recompensas, histórico do mês, plano e renovação | resgatar recompensa |
 | `frontend/pages/rotine.php` (removida em 06/12/2026) | próximo agendamento, corte favorito, resumo do plano, histórico recente, profissionais | — |
-| `frontend/pages/meuPerfil.php` | foto, nome completo, nome de usuário, e-mail, telefone, data de nascimento | os mesmos campos; foto como arquivo |
-| `frontend/pages/meusAgendamentos.php` | próximo agendamento (data, hora, serviço, profissional, foto), histórico (data, serviço, profissional) | ver detalhes, reagendar, cancelar |
+| `frontend/pages/meuPerfil.php` | foto, nome completo, nome de usuário, e-mail, telefone, data de nascimento e próximo agendamento (data, hora, serviço, profissional, duração, preço e status) | os mesmos campos; foto como arquivo |
+| `frontend/pages/meusAgendamentos.php` | próximo agendamento em destaque, outros agendamentos futuros e histórico (data, hora, serviço, profissional e status) | cancelar um agendamento confirmado e futuro (`acao=cancelar`, `agendamento_id`, `csrf_token`) |
 | `frontend/pages/meu-plano.php` | plano atual (nome, preço, status, renovação, uso do ciclo, benefícios), planos disponíveis | contratar ou alterar plano (`Q-06`) |
 | `frontend/pages/pontuacao.php` | posição e pontos por semana, mês e ano; pódio; classificação | — |
 | `frontend/pages/notificacao.php` (removida em 06/12/2026) | preferências por tipo de aviso e canal | preferências alteradas |

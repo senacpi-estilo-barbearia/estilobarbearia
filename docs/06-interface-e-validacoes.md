@@ -80,3 +80,16 @@ botões) para preservar a identidade do Figma.
 - Foco visível em todos os elementos interativos (já existe nas navbars).
 - Botões de ação com texto ou `aria-label` descritivo.
 - Respeito a `prefers-reduced-motion` (já existe nas animações).
+
+## 8. Cancelamento de agendamento pelo cliente — 06/12/2026
+
+| Ponto | Regra implementada |
+|---|---|
+| Onde | `frontend/pages/meusAgendamentos.php`, no card “Próximo agendamento” e na coluna “AÇÕES” da tabela “Outros agendamentos futuros” |
+| Alcance | somente agendamentos `confirmado` com data/hora futuras; histórico não tem ação |
+| Confirmação | `form[data-confirmar]` tratado em `frontend/js/main.js` com `window.confirm()` contendo serviço, data e hora |
+| Servidor | `csrf_token` obrigatório, `acao=cancelar`, `agendamento_id` inteiro e `Agendamento::cancelar()` restrito ao dono, ao status e ao horário futuro |
+| Sucesso | aviso “Agendamento cancelado com sucesso.” com `role="status"` e classe `.alert-sucesso`; a página é recarregada por `Location` para evitar reenvio |
+| Erros | “Solicitação inválida. Atualize a página e tente novamente.”, “Agendamento inválido.” e “Não foi possível cancelar este agendamento. Ele pode já ter passado ou ter sido atualizado.”, com `role="alert"` |
+| Acessibilidade | botão de ícone de lixeira com `aria-label` descritivo (serviço, data e hora), `title` e `:focus-visible` dourado; o `svg` é `aria-hidden="true"` |
+| Responsividade | a coluna de ações vira a segunda linha da terceira coluna no layout empilhado (até 520 px) |

@@ -89,6 +89,16 @@ Menu lateral (9 itens, na ordem):
 Ações do menu: "Voltar ao meu perfil" → `frontend/pages/meuPerfil.php`; "Sair da conta" →
 `frontend/pages/sair-da-conta.php`.
 
+> **Atualização de 06/12/2026:** depois de confirmar um agendamento, o cliente pode abrir
+> `meusAgendamentos.php` e ver o próximo horário e o histórico. A mesma informação resumida aparece em
+> `meuPerfil.php`, no bloco “Próximo agendamento”. As duas páginas leem o model `Agendamento` e só
+> mostram registros do próprio cliente.
+>
+> **Atualização de 06/12/2026 (cancelamento):** em `meusAgendamentos.php`, o cliente cancela um horário
+> confirmado e futuro pelo botão de lixeira do card ou da tabela de futuros. Depois da confirmação e do
+> `POST` com CSRF, a página recarrega com aviso de sucesso; o registro sai de “próximos” e aparece como
+> “Cancelado” no histórico, e o agendamento seguinte assume o destaque.
+
 Saída:
 
 ```

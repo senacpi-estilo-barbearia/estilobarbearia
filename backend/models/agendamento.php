@@ -229,15 +229,55 @@ class Agendamento
 
     public function listarUsuario(int $usuarioId): array
     {
-        $stmt = $this->pdo->prepare(
-            "SELECT a.*, s.nome AS servico, s.preco, s.duracao_minutos,
-                    p.nome AS profissional
-             FROM agendamentos a
-             JOIN servicos s ON s.id = a.servico_id
-             JOIN profissionais p ON p.id = a.profissional_id
-             WHERE a.usuario_id = :usuario_id
-             ORDER BY a.data_agendamento DESC, a.hora_agendamento DESC"
+        return $this->listarDoUsuario(
+            $usuarioId,
+            '',
+            'a.data_agendamento DESC, a.hora_agendamento DESC'
         );
+    }
+
+    /**
+     * Agendamentos confirmados que ainda vão acontecer, do mais próximo ao mais distante.
+     */
+    public function listarProximos(int $usuarioId): array
+    {
+        return $this->listarDoUsuario(
+            $usuarioId,
+            "a.status = 'confirmado' AND TIMESTAMP(a.data_agendamento, a.hora_agendamento) >= NOW()",
+            'a.data_agendamento ASC, a.hora_agendamento ASC'
+        );
+    }
+
+    /**
+     * Atendimentos concluídos, cancelados ou confirmados cuja data já passou.
+     */
+    public function listarHistorico(int $usuarioId): array
+    {
+        return $this->listarDoUsuario(
+            $usuarioId,
+            "a.status <> 'confirmado' OR TIMESTAMP(a.data_agendamento, a.hora_agendamento) < NOW()",
+            'a.data_agendamento DESC, a.hora_agendamento DESC'
+        );
+    }
+
+    /**
+     * Consulta base compartilhada pelas listagens do cliente.
+     * A condição e a ordenação são definidas apenas pelas chamadas internas desta classe.
+     */
+    private function listarDoUsuario(int $usuarioId, string $condicao, string $ordem): array
+    {
+        $sql = "SELECT a.*, s.nome AS servico, s.preco, s.duracao_minutos,
+                       p.nome AS profissional
+                FROM agendamentos a
+                JOIN servicos s ON s.id = a.servico_id
+                JOIN profissionais p ON p.id = a.profissional_id
+                WHERE a.usuario_id = :usuario_id";
+        if ($condicao !== '') {
+            $sql .= " AND ({$condicao})";
+        }
+        $sql .= " ORDER BY {$ordem}";
+
+        $stmt = $this->pdo->prepare($sql);
         $stmt->execute([':usuario_id' => $usuarioId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -258,12 +298,19 @@ class Agendamento
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Cancela um agendamento confirmado e futuro do próprio cliente.
+     * Horários já iniciados não podem ser cancelados por esta rotina.
+     */
     public function cancelar(int $id, int $usuarioId): bool
     {
         $stmt = $this->pdo->prepare(
             "UPDATE agendamentos
              SET status = 'cancelado'
-             WHERE id = :id AND usuario_id = :usuario_id AND status = 'confirmado'"
+             WHERE id = :id
+               AND usuario_id = :usuario_id
+               AND status = 'confirmado'
+               AND TIMESTAMP(data_agendamento, hora_agendamento) > NOW()"
         );
         $stmt->execute([':id' => $id, ':usuario_id' => $usuarioId]);
         return $stmt->rowCount() > 0;

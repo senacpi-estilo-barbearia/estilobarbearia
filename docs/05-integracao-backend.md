@@ -47,6 +47,18 @@ navbar) dependem de combinar com o Back-end quem os mantém e de onde vêm os da
 | Admin | Profissionais | status?, busca? | lista com status e agenda do dia | — | administrador |
 | Admin | Analytics | período | indicadores e séries | — | `Q-10` |
 
+> **Implementado em 06/12/2026:** a listagem do cliente usa
+> `Agendamento::listarProximos()` (confirmados com data/hora futura, em ordem crescente) e
+> `Agendamento::listarHistorico()` (concluídos, cancelados ou já passados, em ordem decrescente).
+> `meuPerfil.php` usa o primeiro item de `listarProximos()`; `meusAgendamentos.php` usa as duas listas.
+> As consultas são filtradas por `usuario_id` e continuam com prepared statements.
+>
+> **Implementado em 06/12/2026 (cancelamento):** `Agendamento::cancelar($id, $usuarioId)` atualiza o
+> status para `cancelado` apenas quando o registro pertence ao cliente, está `confirmado` e tem data/hora
+> futura (`TIMESTAMP(data_agendamento, hora_agendamento) > NOW()`). `meusAgendamentos.php` valida o
+> `csrf_token`, exige `acao=cancelar` e usa `filter_input(..., FILTER_VALIDATE_INT)` no
+> `agendamento_id`; em caso de sucesso, grava um aviso na sessão e redireciona para a própria página.
+
 ### 1.1 Significado da coluna "Acesso"
 
 | Valor | Significado |

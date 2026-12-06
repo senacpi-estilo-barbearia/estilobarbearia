@@ -254,6 +254,10 @@ que descreva a área afetada**, na mesma tarefa, registrando a mudança com data
   `escolha-profissional.php` → `escolha-data.php` → `escolha-horario.php` →
   `Finalização-de-agendamento.php`, ambos com gravação no banco, validação de conflito e exigência de
   cliente autenticado. **Não remova nem unifique os dois fluxos sem autorização.**
+- exibição do próximo agendamento em `meuPerfil.php` e listagem de próximos e histórico em
+  `meusAgendamentos.php`, ambos alimentados pelo model `Agendamento` e restritos ao cliente autenticado;
+  `meusAgendamentos.php` também permite que o cliente cancele um agendamento `confirmado` e futuro, com
+  CSRF e confirmação; o registro passa para o status `cancelado` e para o histórico;
 - loja, carrinho, checkout e pedidos;
 - uploads de perfil e produto;
 - catálogos administrativos de serviços, produtos e clientes; a tela de profissionais ainda é a
@@ -261,9 +265,8 @@ que descreva a área afetada**, na mesma tarefa, registrando a mudança com data
 
 ### 5.2 O que ainda é demonstrativo ou estático
 
-- A tela `meusAgendamentos.php` ainda exibe dados fictícios. As páginas `inicio-logado.php`,
-  `pontuacao.php`, `meu-plano.php`, `seguranca.php`, `privacidadeConta.php` e
-  `privacidadeContaConfirmar.php` não estão mais no repositório.
+- As páginas `inicio-logado.php`, `pontuacao.php`, `meu-plano.php`, `seguranca.php`,
+  `privacidadeConta.php` e `privacidadeContaConfirmar.php` não estão mais no repositório.
 - As páginas `visitante-*` e `sessao-encerrada.php` são demonstrativas.
 - `admin/login.php` redireciona para o login único; `admin/agendamentos.php` e
   `admin/profissionais.php` são telas antigas. O painel real começa em `admin/index.php` após login com
@@ -548,7 +551,7 @@ os arquivos permitidos e o que **não** pode ser alterado.
 | Site público | `index.php`, `portfolio.php` | Links, imagens, planos, localização, responsividade |
 | Login/cadastro | `login.php`, `cadastro.php` | Validação, CSRF, erro, sucesso, redirecionamento, sessão |
 | Logout | `logout.php`, `sair-da-conta.php` | Sessão encerrada, retorno ao login, navegação |
-| Área do cliente | `meuPerfil.php`, `meusAgendamentos.php` | Dados reais × fictícios, menu, foto, responsividade |
+| Área do cliente | `meuPerfil.php`, `meusAgendamentos.php` | Dados reais, próximo agendamento, histórico, cancelamento de horário futuro, isolamento por cliente, menu, foto, responsividade |
 | Agendamento (fluxo alternativo) | `agendamento.php` | Serviço, profissional, data, horário, conflito, gravação e redirecionamento de visitante para `login.php` |
 | Agendamento público | `escolha-serviço.php` → `Finalização-de-agendamento.php` | Integração, conflito, gravação e redirecionamento de visitante para `login.php` |
 | Loja/carrinho | `loja.php`, `carrinho.php`, `checkout.php`, `meusPedidos.php` | Sessão de cliente, quantidade, total, idempotência, pedido |

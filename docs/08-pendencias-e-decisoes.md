@@ -29,7 +29,7 @@ registrados como encontrados no código, com a tela de origem.
 | **Q-05** | Cadastro: campos obrigatórios, regras de senha, formato do telefone, idade mínima, entrada automática ou confirmação por e-mail? |
 | **Q-06** | Planos: como é a contratação e a cobrança? O upgrade proporcional mostrado no Figma vale? |
 | **Q-07** | Resolvida em 04/12/2026: cada barbeiro tem perfil separado, consulta e cancela somente a própria agenda; o administrador pode consultar e cancelar agendamentos de todos os barbeiros. |
-| **Q-08** | Agendamento: lista de status, prazo para cancelar e reagendar, significado de "pendente" |
+| **Q-08** | Agendamento: lista de status, prazo para cancelar e reagendar, significado de "pendente". **Decisão de 06/12/2026:** o cliente pode cancelar em `meusAgendamentos.php` qualquer agendamento com status `confirmado` e data/hora futuras, sem antecedência mínima; o registro passa para o status `cancelado` e para o histórico. Reagendamento, lista oficial de status e o significado de "pendente" continuam pendentes. |
 | **Q-09** | Foto de perfil: formatos aceitos, tamanho máximo, onde é armazenada |
 | **Q-10** | `frontend/pages/anallise.php` (analytics) entra no painel? Quem pode ver? Hoje a página fica em `frontend/pages/` (não em `admin/`), é tratada como pública por `navegacao.js` e está documentada como administrativa; sua navbar tem "Resgatar" sem destino (`02-inventario-frontend.md`, seção 1.4). Nenhuma mudança antes da decisão |
 | **Q-11** | Sessão: forma de manter a sessão, duração e funcionamento do "manter conectado" |

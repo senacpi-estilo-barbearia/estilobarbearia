@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . '/../../backend/models/usuario.php';
+require_once __DIR__ . '/../../backend/models/agendamento.php';
 require_once __DIR__ . '/../../backend/services/image_upload_service.php';
 
 // Verificar autenticação
@@ -45,6 +46,35 @@ $tipoMensagem = '';
 function escapar(string $valor): string
 {
     return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
+}
+
+function formatarDataPerfil(string $data): string
+{
+    $dt = DateTimeImmutable::createFromFormat('!Y-m-d', $data);
+    return $dt ? $dt->format('d/m/Y') : $data;
+}
+
+function formatarHoraPerfil(string $hora): string
+{
+    return substr($hora, 0, 5);
+}
+
+function rotuloStatusPerfil(string $status): string
+{
+    $rotulos = [
+        'confirmado' => 'Confirmado',
+        'concluido' => 'Concluído',
+        'cancelado' => 'Cancelado',
+    ];
+
+    return $rotulos[$status] ?? ucfirst($status);
+}
+
+function classeStatusPerfil(string $status): string
+{
+    return in_array($status, ['confirmado', 'concluido', 'cancelado'], true)
+        ? $status
+        : 'pendente';
 }
 
 // Processar atualização do perfil
@@ -221,6 +251,19 @@ $inicial = function_exists('mb_substr')
     : strtoupper(substr($nome, 0, 1));
 $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''));
 
+// Próximo agendamento do cliente
+$proximoAgendamento = null;
+$erroAgendamentos = '';
+
+try {
+    $agendamentoModel = new Agendamento();
+    $proximos = $agendamentoModel->listarProximos($idUsuario);
+    $proximoAgendamento = $proximos[0] ?? null;
+} catch (PDOException $e) {
+    error_log('Erro ao carregar próximo agendamento do cliente: ' . $e->getMessage());
+    $erroAgendamentos = 'Não foi possível carregar seu próximo agendamento agora.';
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" data-sessao-real="cliente">
@@ -295,6 +338,69 @@ $fotoPerfil = $imageService->publicUrl((string) ($usuario['foto_perfil'] ?? ''))
             <p>
                 Seu jeito, seus dados. Mantenha as informações da sua conta em dia.
             </p>
+
+        </section>
+
+
+        <!-- PRÓXIMO AGENDAMENTO -->
+        <section class="next-appointment" aria-labelledby="proximo-agendamento-titulo">
+
+            <div class="next-appointment-heading">
+                <div>
+                    <span class="section-label">[ PRÓXIMO AGENDAMENTO ]</span>
+                    <h2 id="proximo-agendamento-titulo">Seu próximo horário</h2>
+                </div>
+
+                <a class="next-appointment-link" href="meusAgendamentos.php">
+                    Ver meus agendamentos
+                </a>
+            </div>
+
+            <?php if ($proximoAgendamento): ?>
+                <?php
+                    $dataProximo = DateTimeImmutable::createFromFormat('!Y-m-d', (string) $proximoAgendamento['data_agendamento']);
+                    $mesesCurtos = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+                    $diasCurtos = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+                ?>
+
+                <div class="next-appointment-card">
+                    <div class="next-appointment-date" aria-hidden="true">
+                        <?php if ($dataProximo): ?>
+                            <span class="month"><?= escapar($mesesCurtos[(int) $dataProximo->format('n') - 1]) ?></span>
+                            <strong><?= escapar($dataProximo->format('d')) ?></strong>
+                            <span class="weekday"><?= escapar($diasCurtos[(int) $dataProximo->format('w')]) ?></span>
+                        <?php else: ?>
+                            <strong>--</strong>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="next-appointment-info">
+                        <span class="next-appointment-time">
+                            <?= escapar(formatarDataPerfil((string) $proximoAgendamento['data_agendamento'])) ?>
+                            · <?= escapar(formatarHoraPerfil((string) $proximoAgendamento['hora_agendamento'])) ?>
+                        </span>
+
+                        <h3><?= escapar((string) $proximoAgendamento['servico']) ?></h3>
+
+                        <p>
+                            com <?= escapar((string) $proximoAgendamento['profissional']) ?>
+                            · <?= (int) $proximoAgendamento['duracao_minutos'] ?> min
+                            · R$ <?= number_format((float) $proximoAgendamento['preco'], 2, ',', '.') ?>
+                        </p>
+                    </div>
+
+                    <span class="next-appointment-status status-<?= escapar(classeStatusPerfil((string) $proximoAgendamento['status'])) ?>">
+                        <?= escapar(rotuloStatusPerfil((string) $proximoAgendamento['status'])) ?>
+                    </span>
+                </div>
+            <?php elseif ($erroAgendamentos !== ''): ?>
+                <p class="next-appointment-empty" role="alert"><?= escapar($erroAgendamentos) ?></p>
+            <?php else: ?>
+                <p class="next-appointment-empty">
+                    Você ainda não tem agendamentos futuros.
+                    <a href="escolha-serviço.php">Agende seu próximo horário</a>.
+                </p>
+            <?php endif; ?>
 
         </section>
 

@@ -64,6 +64,16 @@ O acesso às 33 páginas é controlado apenas no navegador por `frontend/js/nave
 > `visitante-seguranca.php` e `visitante-privacidade.php` também foram excluídas; `visitante-enderecos.php`
 > e `visitante-alterar-foto.php` já não existiam. O menu da conta e o menu de visitante ficaram com dois
 > itens: Meu perfil e Meus agendamentos.
+>
+> **Atualização de 06/12/2026:** `meuPerfil.php` passou a exibir o próximo agendamento do cliente e
+> `meusAgendamentos.php` passou a listar próximos horários e histórico a partir do model `Agendamento`.
+> As duas telas exigem sessão de cliente e não usam mais dados fixos.
+>
+> **Atualização de 06/12/2026 (cancelamento):** `meusAgendamentos.php` ganhou formulários `POST` com CSRF
+> no card “Próximo agendamento” e na tabela “Outros agendamentos futuros”. O botão de lixeira cancela o
+> agendamento confirmado e futuro depois de uma confirmação do navegador. `frontend/js/main.js` passou a
+> tratar `form[data-confirmar]`; `frontend/css/meusAgendamentos.css` ganhou `.btn-cancelar`,
+> `.alert-sucesso` e a coluna “AÇÕES” da tabela de futuros.
 
 ### 1.3 Exclusivas do visitante (9) — cliente é levado à versão da conta
 

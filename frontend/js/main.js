@@ -9,6 +9,13 @@
     botao.addEventListener('click', () => { window.location.href = botao.dataset.href; });
   });
 
+  // Formulários que pedem confirmação antes de enviar: <form data-confirmar="mensagem">.
+  document.querySelectorAll('form[data-confirmar]').forEach((formulario) => {
+    formulario.addEventListener('submit', (event) => {
+      if (!window.confirm(formulario.dataset.confirmar)) event.preventDefault();
+    });
+  });
+
   // Agendar sempre começa pelo fluxo de escolha de serviço.
   document.querySelectorAll('.new-appointment, .schedule-button').forEach((botao) => {
     botao.addEventListener('click', () => { window.location.href = 'escolha-serviço.php'; });

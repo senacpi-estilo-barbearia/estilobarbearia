@@ -41,7 +41,7 @@ O projeto representa uma aplicação web para **prestação e gerenciamento de s
 | **Fluxo alternativo** (`agendamento.php`) | Fluxo de quatro etapas também integrado ao banco e restrito a clientes autenticados, mas sem link na navegação atual. |
 | **Painel administrativo** (`frontend/pages/admin/`) | Visão geral, agenda filtrável, clientes, serviços, produtos, pedidos, portfólio, acessos de barbeiros e perfil. Protegido no servidor; as telas mais novas usam `_bootstrap.php` e CSRF nas operações que alteram estado. |
 | **Painel do barbeiro** (`frontend/pages/barbeiro/agenda.php`) | Lista somente os agendamentos do próprio profissional e permite cancelar horários confirmados da própria agenda. |
-| **Área do cliente** (`meuPerfil.php`, `meusAgendamentos.php`) | Perfil integrado ao banco; `meusAgendamentos.php` ainda é demonstrativo. `rotine.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php` e `privacidadeContaConfirmar.php` foram removidas; os links de início/conta levam a `meuPerfil.php`, e os menus da conta e de visitante ficaram com “Meu perfil” e “Meus agendamentos”. |
+| **Área do cliente** (`meuPerfil.php`, `meusAgendamentos.php`) | Perfil e agendamentos integrados ao banco. O perfil exibe o próximo agendamento e `meusAgendamentos.php` lista próximos horários e histórico do cliente autenticado, com estados vazios e status. O cliente também pode cancelar, com confirmação e CSRF, qualquer agendamento confirmado e futuro; o registro passa para o status `cancelado` e para o histórico. `rotine.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php` e `privacidadeContaConfirmar.php` foram removidas; os links de início/conta levam a `meuPerfil.php`, e os menus da conta e de visitante ficaram com “Meu perfil” e “Meus agendamentos”. |
 | **Loja, carrinho e pedidos** | As páginas públicas `loja.php`, `carrinho.php`, `produto.php` e `meusPedidos.php` foram removidas em 04/12/2026 (decisão E-01). Restam models, tabelas, `checkout.php` e `admin/pedidos.php` como legado/pendência. |
 | **Telas legadas** (`admin/agendamentos.php`, `admin/profissionais.php`, `admin/pontuacao.php`, `admin/resgatar.php`) | Demonstrativas. `admin/login.php` redireciona ao login único. |
 | **Navbar e menu da conta** | Gerados por `navegacao.js` com estado demonstrativo no `localStorage`. A página inicial força a navegação de visitante; páginas com sessão real declaram `data-sessao-real` para sincronizar a demonstração. |
@@ -52,11 +52,10 @@ O projeto representa uma aplicação web para **prestação e gerenciamento de s
 - **`S-01`** — `backend/config/connection.database.php` está versionado com a configuração local, enquanto o `.gitignore` protege outro nome (`backend/config/database.php`).
 - **`S-02`** — a mensagem técnica do erro de conexão é exibida ao usuário em `connection.database.php`.
 - **`Q-17`** — a navbar e o menu da conta ainda dependem do estado demonstrativo do `localStorage`.
-- **Área do cliente** — `meusAgendamentos.php` ainda usa dados fictícios; segurança, privacidade, rotina e notificações foram removidas.
+- **Área do cliente** — o próximo agendamento e o histórico já vêm do banco. O cancelamento de agendamentos confirmados e futuros está disponível em `meusAgendamentos.php`; reagendamento e a definição completa de prazos/status continuam pendentes (`Q-08`). Segurança, privacidade, rotina e notificações foram removidas.
 - **Fluxos de agendamento** — o site público usa `escolha-serviço.php`; o fluxo `agendamento.php` existe e funciona, mas não está linkado.
 - **Legado da loja** — `checkout.php` referencia páginas removidas; `admin/pedidos.php`, models e tabelas de carrinho/pedidos permanecem sem fluxo público de compra.
 - **Referências `.html`** — ainda existem links para `privacidadeConta.html` em `cadastro.php` (a página de privacidade foi removida) e para `../index.html` em `admin/_bootstrap.php`.
-- **`meusAgendamentos.css`** — o arquivo ainda contém marcadores de conflito de merge (`<<<<<<<` e `>>>>>>>`).
 - **Visibilidade do repositório** — confirmar na Organization se o repositório está público, conforme a regra da disciplina.
 
 ---
@@ -632,7 +631,6 @@ A aplicação é funcional, navegável e organizada, com layout responsivo e ide
 
 Ainda são demonstrativas:
 
-- `meusAgendamentos.php`;
 - `admin/agendamentos.php`, `admin/profissionais.php`, `admin/pontuacao.php` e `admin/resgatar.php`;
 - `visitante-*.php` e `sessao-encerrada.php`;
 - `anallise.php`.

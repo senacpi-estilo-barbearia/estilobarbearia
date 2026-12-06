@@ -482,3 +482,22 @@ idêntica, e o que mudou nas demais foi o nome do CSS do painel e dois scripts (
 Pasta externa ao repositório: `<diretório local de evidências>\regressao-integracao-main-2026-11-27\`, com
 `relatorio\funcionais.json` (21 testes), `relatorio\roteiro-integracao.txt` (T1 a T9) e `capturas\` (7 imagens).
 As evidências anteriores não foram alteradas.
+
+## 10. Regressão da área do cliente — 06/12/2026
+
+Alteração: `meuPerfil.php` e `meusAgendamentos.php` passaram a consultar o model `Agendamento`
+(`listarProximos()` e `listarHistorico()`), com guarda de sessão de cliente.
+
+| Teste | Como foi executado | Resultado |
+|---|---|---|
+| Sintaxe PHP | `php -l` em `backend/models/agendamento.php`, `meuPerfil.php` e `meusAgendamentos.php` | aprovado |
+| Acesso sem sessão | `GET` em `meusAgendamentos.php` sem cookie de sessão | redireciona para `login.php` (HTTP 302) |
+| Cliente com agendamentos | sessão de teste com usuário cliente que possui 9 registros | as duas páginas carregaram (HTTP 200) e exibiram próximo agendamento, futuros e histórico |
+| Cliente sem agendamentos | sessão de teste com usuário cliente sem registros | exibiu os estados vazios nas duas páginas |
+| Isolamento por cliente | duas sessões de clientes diferentes | o cliente sem registros não viu os agendamentos do outro |
+| HTML/PHP | inspeção das respostas HTTP | sem warnings, notices ou erros fatais do PHP |
+| CSS | conferência de marcadores de conflito e contagem de chaves em `meusAgendamentos.css` e `meuPerfil.css` | sem marcadores; chaves balanceadas |
+
+**Não executado nesta regressão:** teste visual em navegador real nas larguras 360, 390, 768, 1024 e
+1440 px, teste de console/rede e fluxo completo de criação de agendamento pela interface. O ambiente
+usado foi `http://localhost/estilobarbearia/frontend/pages/` com Apache e MySQL ativos.
