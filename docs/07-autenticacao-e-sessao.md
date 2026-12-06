@@ -43,6 +43,12 @@ Interface pública já existente, que a integração deve preservar:
 
 ## 2. Estados e papéis
 
+### Atualização de 06/12/2026 — confirmação de saída
+
+`frontend/pages/sair-da-conta.php` exige uma sessão PHP autenticada, recarrega a conta pelo model
+`Usuario` e exibe o nome e a inicial reais do usuário. Se a sessão não existir ou a conta não puder ser
+encontrada, redireciona para o login; a tela não usa mais o nome fixo “Rafael”.
+
 | Estado | Navegação | Pode acessar |
 |---|---|---|
 | Visitante | navbar pública; menu de visitante na área da conta | páginas públicas e de visitante |

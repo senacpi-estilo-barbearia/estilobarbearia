@@ -64,10 +64,10 @@ function escapar(string $valor): string
                 Agendamentos
             </a>
 
-            <a href="pedidos.php" class="nav-item">
+            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
                 <span>▤</span>
                 Pedidos
-            </a>
+            </span>
 
             <a href="clientes.php" class="nav-item">
                 <span>♙</span>
@@ -79,15 +79,15 @@ function escapar(string $valor): string
                 Serviços
             </a>
 
-            <a href="produtos.php" class="nav-item">
+            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
                 <span>▤</span>
                 Produtos
-            </a>
+            </span>
 
-            <a href="portfolio.php" class="nav-item">
+            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
                 <span>▧</span>
                 Portfólio
-            </a>
+            </span>
 
             <a href="profissionais.php" class="nav-item">
                 <span>♧</span>

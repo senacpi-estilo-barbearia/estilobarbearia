@@ -53,6 +53,10 @@ frontend/pages/escolha-serviço.php
 > início e conta do cliente agora levam a `meuPerfil.php`, e os itens “Minha rotina” e “Notificações”
 > saíram do menu da conta.
 
+> **Atualização administrativa de 06/12/2026:** as telas `admin/pedidos.php`, `admin/produtos.php` e
+> `admin/portfolio.php` foram removidas. Os itens correspondentes nos menus administrativos aparecem
+> indisponíveis e não navegam para páginas ausentes.
+
 ## 3. Acesso (login e cadastro)
 
 ```

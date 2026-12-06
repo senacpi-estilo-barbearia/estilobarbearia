@@ -309,10 +309,10 @@ $inicialAdmin = function_exists('mb_substr')
                 Agendamentos
             </a>
 
-            <a href="pedidos.php" class="nav-item">
+            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
                 <span>▤</span>
                 Pedidos
-            </a>
+            </span>
 
             <a href="clientes.php" class="nav-item active">
                 <span>♙</span>
@@ -324,10 +324,10 @@ $inicialAdmin = function_exists('mb_substr')
                 Serviços
             </a>
 
-            <a href="produtos.php" class="nav-item">
+            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
                 <span>▤</span>
                 Produtos
-            </a>
+            </span>
 
             <a href="profissionais.php" class="nav-item">
                 <span>♧</span>

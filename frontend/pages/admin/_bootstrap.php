@@ -96,11 +96,11 @@ function admin_render_header(string $title, string $activePage, string $descript
             <nav class="navigation" aria-label="Navegação administrativa">
                 <a href="index.php" class="nav-item <?= $activePage === 'inicio' ? 'active' : '' ?>"><span>▦</span>Visão geral</a>
                 <a href="agenda.php" class="nav-item <?= $activePage === 'agenda' ? 'active' : '' ?>"><span>▣</span>Agendamentos</a>
-                <a href="pedidos.php" class="nav-item <?= $activePage === 'pedidos' ? 'active' : '' ?>"><span>▤</span>Pedidos</a>
+                <span class="nav-item" aria-disabled="true" title="Módulo indisponível"><span>▤</span>Pedidos</span>
                 <a href="clientes.php" class="nav-item <?= $activePage === 'clientes' ? 'active' : '' ?>"><span>♙</span>Clientes</a>
                 <a href="servicos.php" class="nav-item <?= $activePage === 'servicos' ? 'active' : '' ?>"><span>✂</span>Serviços</a>
-                <a href="produtos.php" class="nav-item <?= $activePage === 'produtos' ? 'active' : '' ?>"><span>▤</span>Produtos</a>
-                <a href="portfolio.php" class="nav-item <?= $activePage === 'portfolio' ? 'active' : '' ?>"><span>▧</span>Portfólio</a>
+                <span class="nav-item" aria-disabled="true" title="Módulo indisponível"><span>▤</span>Produtos</span>
+                <span class="nav-item" aria-disabled="true" title="Módulo indisponível"><span>▧</span>Portfólio</span>
                 <a href="profissionais.php" class="nav-item <?= $activePage === 'profissionais' ? 'active' : '' ?>"><span>♧</span>Profissionais</a>
                 <a href="acessos_barbeiros.php" class="nav-item <?= $activePage === 'acessos_barbeiros' ? 'active' : '' ?>"><span>♙</span>Acessos dos barbeiros</a>
             </nav>

@@ -1,5 +1,35 @@
+<?php
+session_start();
+
+require_once __DIR__ . '/../../backend/models/usuario.php';
+require_once __DIR__ . '/../../backend/services/image_upload_service.php';
+
+if (!isset($_SESSION['usuario']['id'])) {
+    header('Location: login.php');
+    exit;
+}
+
+$usuarioModel = new Usuario();
+$usuarioAtual = $usuarioModel->buscarPorId((int) $_SESSION['usuario']['id']);
+
+if (!$usuarioAtual) {
+    $_SESSION = [];
+    session_destroy();
+    header('Location: login.php');
+    exit;
+}
+
+$nomeUsuario = trim((string) ($usuarioAtual['nome_completo'] ?? ''));
+if ($nomeUsuario === '') {
+    $nomeUsuario = trim((string) ($usuarioAtual['nome_usuario'] ?? ''));
+}
+$primeiraLetra = preg_match('/^./us', $nomeUsuario, $correspondencia) ? $correspondencia[0] : '?';
+$nomeEscapado = htmlspecialchars($nomeUsuario, ENT_QUOTES, 'UTF-8');
+$inicialEscapada = htmlspecialchars($primeiraLetra, ENT_QUOTES, 'UTF-8');
+$fotoPerfil = (new ImageUploadService())->publicUrl((string) ($usuarioAtual['foto_perfil'] ?? ''));
+?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-sessao-real="cliente">
 <head>
     <meta charset="UTF-8">
     <script src="../js/navegacao.js"></script>
@@ -22,7 +52,7 @@
         <main class="conta-conteudo" id="conteudo">
             <div class="conta-cabecalho">
                 <p class="rotulo">[ SUA CONTA ]</p>
-                <p class="estado-sessao"><span class="avatar" aria-hidden="true">R</span>Rafael</p>
+                <p class="estado-sessao"><span class="avatar" aria-hidden="true"><?php if ($fotoPerfil): ?><img src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>" alt=""><?php else: ?><?= $inicialEscapada ?><?php endif; ?></span><?= $nomeEscapado ?></p>
             </div>
 
             <div class="titulo-pagina">
@@ -37,13 +67,13 @@
                         <a class="fechar" href="meuPerfil.php" data-voltar aria-label="Fechar e permanecer na conta"><span class="icone i-fechar" aria-hidden="true"></span></a>
                     </div>
                     <div class="acesso-texto">
-                        <h2 id="sair-titulo">Já vai, Rafael?</h2>
+                        <h2 id="sair-titulo">Já vai, <?= $nomeEscapado ?>?</h2>
                         <p style="line-height:1.5">Ao sair, sua sessão neste dispositivo será encerrada e você voltará à página inicial da Estilo Barbearia.</p>
                     </div>
                     <div class="caixa-info conta-atual">
-                        <span class="avatar avatar--grande" aria-hidden="true">R</span>
+                        <span class="avatar avatar--grande" aria-hidden="true"><?php if ($fotoPerfil): ?><img src="<?= htmlspecialchars($fotoPerfil, ENT_QUOTES, 'UTF-8') ?>" alt=""><?php else: ?><?= $inicialEscapada ?><?php endif; ?></span>
                         <div>
-                            <strong>Rafael</strong>
+                            <strong><?= $nomeEscapado ?></strong>
                             <p>Conta conectada neste dispositivo</p>
                         </div>
                     </div>

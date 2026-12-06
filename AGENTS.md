@@ -130,6 +130,8 @@ Não há endpoint JSON, rota central ou front controller. **Não crie uma API ou
 - Os tipos válidos são `cliente`, `admin` e `barbeiro`.
 - O login usa `password_verify()` e regenera o ID da sessão com `session_regenerate_id(true)`.
 - O logout fica em `frontend/pages/logout.php` e destrói a sessão.
+- `sair-da-conta.php` exige sessão autenticada e busca nome/inicial do usuário atual com o model `Usuario`;
+  não usa dados fictícios do navegador para identificar a conta.
 - Páginas do cliente redirecionam visitantes para `login.php`.
 - As páginas do fluxo de agendamento — `escolha-serviço.php`, `escolha-profissional.php`,
   `escolha-data.php`, `escolha-horario.php`, `Finalização-de-agendamento.php` e `agendamento.php` —
@@ -192,7 +194,7 @@ Os scripts ficam em `backend/database/` e são aplicados em ordem por
 - Pedidos guardam snapshot do nome e do preço do produto.
 - Não há pagamento online; o pedido fica pendente e a retirada é presencial.
 - Status de pedido: `pendente`, `em_preparacao`, `pronto_retirada`, `concluido`, `cancelado`.
-- A administração altera status em `frontend/pages/admin/pedidos.php`.
+- A tela administrativa de pedidos foi removida; models e tabelas de pedidos permanecem como legado.
 
 Preserve essas regras. Não introduza pagamento, entrega ou checkout externo sem decisão da equipe.
 
@@ -249,7 +251,7 @@ que descreva a área afetada**, na mesma tarefa, registrando a mudança com data
 
 - login, cadastro, logout, sessão e proteção de páginas do cliente;
 - perfil do cliente e do administrador, incluindo foto;
-- painel real com visão geral, clientes, serviços, produtos e pedidos;
+- painel real com visão geral, clientes e serviços; as telas de pedidos, produtos e portfólio foram removidas e seus links estão desativados;
 - agendamento em `frontend/pages/agendamento.php` e no fluxo público `escolha-serviço.php` →
   `escolha-profissional.php` → `escolha-data.php` → `escolha-horario.php` →
   `Finalização-de-agendamento.php`, ambos com gravação no banco, validação de conflito e exigência de
@@ -555,7 +557,7 @@ os arquivos permitidos e o que **não** pode ser alterado.
 | Agendamento (fluxo alternativo) | `agendamento.php` | Serviço, profissional, data, horário, conflito, gravação e redirecionamento de visitante para `login.php` |
 | Agendamento público | `escolha-serviço.php` → `Finalização-de-agendamento.php` | Integração, conflito, gravação e redirecionamento de visitante para `login.php` |
 | Loja/carrinho | `loja.php`, `carrinho.php`, `checkout.php`, `meusPedidos.php` | Sessão de cliente, quantidade, total, idempotência, pedido |
-| Painel real | `admin/index.php`, `clientes.php`, `servicos.php`, `produtos.php`, `pedidos.php` | Guarda de admin, CSRF, CRUD, mensagens, upload |
+| Painel real | `admin/index.php`, `clientes.php`, `servicos.php`, `acessos_barbeiros.php` | Guarda de admin, CSRF, CRUD, mensagens, upload; links para módulos removidos desativados |
 | Painel antigo | `admin/agendamentos.php`, `admin/profissionais.php` | Apenas se for o escopo; lembrar que não têm guarda |
 | Visitante | `visitante-*.php`, `sessao-encerrada.php` | Menu, item ativo, redirecionamentos |
 
