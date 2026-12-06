@@ -41,11 +41,11 @@ O projeto representa uma aplicação web para **prestação e gerenciamento de s
 | **Fluxo alternativo** (`agendamento.php`) | Fluxo de quatro etapas também integrado ao banco e restrito a clientes autenticados, mas sem link na navegação atual. |
 | **Painel administrativo** (`frontend/pages/admin/`) | Visão geral, agenda filtrável, clientes, serviços, produtos, pedidos, portfólio, acessos de barbeiros e perfil. Protegido no servidor; as telas mais novas usam `_bootstrap.php` e CSRF nas operações que alteram estado. |
 | **Painel do barbeiro** (`frontend/pages/barbeiro/agenda.php`) | Lista somente os agendamentos do próprio profissional e permite cancelar horários confirmados da própria agenda. |
-| **Área do cliente** (`meuPerfil.php`, `seguranca.php`, `privacidadeConta.php`, `meusAgendamentos.php`) | Perfil integrado ao banco; outras telas ainda demonstrativas. `rotine.php` e `notificacao.php` foram removidas; os links de início/conta levam a `meuPerfil.php`. |
+| **Área do cliente** (`meuPerfil.php`, `seguranca.php`, `privacidadeConta.php`, `meusAgendamentos.php`) | Perfil integrado ao banco; outras telas ainda demonstrativas. `rotine.php` e `notificacao.php` foram removidas; os links de início/conta levam a `meuPerfil.php`, e os itens “Minha rotina” e “Notificações” saíram dos menus da conta e de visitante. |
 | **Loja, carrinho e pedidos** | As páginas públicas `loja.php`, `carrinho.php`, `produto.php` e `meusPedidos.php` foram removidas em 04/12/2026 (decisão E-01). Restam models, tabelas, `checkout.php` e `admin/pedidos.php` como legado/pendência. |
 | **Telas legadas** (`admin/agendamentos.php`, `admin/profissionais.php`, `admin/pontuacao.php`, `admin/resgatar.php`) | Demonstrativas. `admin/login.php` redireciona ao login único. |
 | **Navbar e menu da conta** | Gerados por `navegacao.js` com estado demonstrativo no `localStorage`. A página inicial força a navegação de visitante; páginas com sessão real declaram `data-sessao-real` para sincronizar a demonstração. |
-| **Documentação** (`docs/`) | Registro histórico de decisões e auditorias; pode divergir do código atual. |
+| **Documentação** (`docs/`) | Registro histórico de decisões e auditorias. Toda alteração de código deve atualizar ao menos um documento da pasta na mesma tarefa (ver `AGENTS.md`, seção 7.6). |
 
 ## Pendências conhecidas
 
@@ -350,6 +350,8 @@ Merge
 ```
 
 O repositório já possui Pull Requests integrados, como os PRs **#21** (`feat-client-appointments`) e **#22** (`feat-admin-management`). O Pull Request deve ser revisado por outro integrante sempre que possível.
+
+Toda alteração de código deve incluir, no mesmo Pull Request, a atualização de `AGENTS.md`, `README.md` e ao menos um documento de `docs/` (ver `AGENTS.md`, seção 7.6).
 
 ## 5. Commits
 

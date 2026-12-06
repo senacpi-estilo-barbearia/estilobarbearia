@@ -57,17 +57,20 @@ O acesso às 33 páginas é controlado apenas no navegador por `frontend/js/nave
 | 19 | `frontend/pages/privacidadeContaConfirmar.php` | Privacidade e conta — confirmação |
 | 20 | `frontend/pages/sair-da-conta.php` | Confirmação de saída |
 
+> **Atualização de 06/12/2026:** `rotine.php` e `notificacao.php` foram excluídas do repositório. As
+> contagens e as tabelas desta seção registram o inventário de 19/11/2026.
+
 ### 1.3 Exclusivas do visitante (9) — cliente é levado à versão da conta
 
 | # | Arquivo | Cliente é levado a |
 |---|---|---|
-| 21 | `frontend/pages/visitante-minha-rotina.php` | `frontend/pages/rotine.php` |
+| 21 | `frontend/pages/visitante-minha-rotina.php` | `frontend/pages/meuPerfil.php` |
 | 22 | `frontend/pages/visitante-meu-perfil.php` | `frontend/pages/meuPerfil.php` |
 | 23 | `frontend/pages/visitante-alterar-foto.php` | `frontend/pages/meuPerfil.php` |
 | 24 | `frontend/pages/visitante-meus-agendamentos.php` | `frontend/pages/meusAgendamentos.php` |
-| 25 | `frontend/pages/visitante-enderecos.php` | `frontend/pages/rotine.php` |
+| 25 | `frontend/pages/visitante-enderecos.php` | `frontend/pages/meuPerfil.php` |
 | 26 | `frontend/pages/visitante-seguranca.php` | `frontend/pages/seguranca.php` |
-| 27 | `frontend/pages/visitante-notificacoes.php` | `frontend/pages/notificacao.php` |
+| 27 | `frontend/pages/visitante-notificacoes.php` | `frontend/pages/meuPerfil.php` |
 | 28 | `frontend/pages/visitante-privacidade.php` | `frontend/pages/privacidadeConta.php` |
 | 29 | `frontend/pages/sessao-encerrada.php` | `frontend/pages/inicio-logado.php` |
 

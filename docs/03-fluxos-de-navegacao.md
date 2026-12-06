@@ -49,9 +49,9 @@ frontend/pages/escolha-serviço.php
 > agendamento da página inicial (`Fazer Agendamento`, `Iniciar agora` e `Agendar`) entram por
 > `admin/login.php`, que redireciona para o login único em `login.php`.
 
-> **Correção de navegação de 06/12/2026:** `rotine.php` foi removida. Os links de início e conta do
-> cliente agora levam a `meuPerfil.php`; o item “Minha rotina” permanece indisponível até existir uma
-> tela correspondente.
+> **Correção de navegação de 06/12/2026:** `rotine.php` e `notificacao.php` foram removidas. Os links de
+> início e conta do cliente agora levam a `meuPerfil.php`, e os itens “Minha rotina” e “Notificações”
+> saíram do menu da conta.
 
 ## 3. Acesso (login e cadastro)
 
@@ -80,6 +80,10 @@ Menu lateral (9 itens, na ordem):
 | Notificações | `frontend/pages/notificacao.php` |
 | Privacidade e conta | `frontend/pages/privacidadeConta.php` |
 
+> **Atualização de 06/12/2026:** `rotine.php` e `notificacao.php` foram excluídas do repositório. O menu
+> da conta gerado por `frontend/js/navegacao.js` passou a ter cinco itens: Meu perfil, Meus agendamentos,
+> Endereços (sem destino), Segurança e Privacidade e conta. A tabela acima é o registro histórico.
+
 Ações do menu: "Voltar ao início" → `frontend/pages/inicio-logado.php`; "Sair da conta" →
 `frontend/pages/sair-da-conta.php`.
 
@@ -87,15 +91,18 @@ Saída:
 
 ```
 frontend/pages/sair-da-conta.php
-  ├─ Permanecer na conta ─► frontend/pages/rotine.php
+  ├─ Permanecer na conta ─► frontend/pages/meuPerfil.php
   └─ Sair e voltar ao início ─► (limpa o estado de demonstração) ─► frontend/pages/sessao-encerrada.php
 ```
 
 ## 5. Área de visitante
 
-Menu lateral fixo (8 itens): Minha rotina, Meu perfil, Meus agendamentos, Endereços, Conhecer planos
-(→ planos do início), Segurança, Notificações, Privacidade e conta — todos apontando para as páginas
-`frontend/pages/visitante-*.php`. As telas convidam a entrar ou criar conta.
+Menu lateral fixo (5 itens): Meu perfil, Meus agendamentos, Endereços, Segurança e Privacidade e conta —
+todos apontando para as páginas `frontend/pages/visitante-*.php`. As telas convidam a entrar ou criar conta.
+
+> **Atualização de 06/12/2026:** os itens “Minha rotina” e “Notificações” saíram também do menu de
+> visitante, acompanhando o menu da conta. As páginas `visitante-minha-rotina.php` e
+> `visitante-notificacoes.php` continuam no repositório, acessíveis apenas por URL direta.
 
 Cliente que abrir uma tela de visitante é levado à versão equivalente da conta
 (tabela em `02-inventario-frontend.md`, seção 1.3).

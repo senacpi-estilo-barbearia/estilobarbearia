@@ -11,7 +11,8 @@
 > testar; relatar com honestidade o que foi e o que não foi feito.
 >
 > **Sincronização obrigatória:** toda mudança no projeto deve atualizar `AGENTS.md` e `README.md` na
-> mesma tarefa, antes de a alteração ser considerada concluída (detalhes na seção 7.6).
+> mesma tarefa. Toda alteração de **código** deve atualizar também ao menos um documento de `docs/`,
+> antes de a alteração ser considerada concluída (detalhes na seção 7.6).
 
 ---
 
@@ -216,8 +217,8 @@ gera nome aleatório e salva em `frontend/uploads/perfis/` ou `frontend/uploads/
   com sessão real podem declarar `data-sessao-real="cliente"` ou `"nenhuma"` no `<html>` para sincronizar
   a demonstração com o login real. A página inicial pública declara `data-sessao-real="nenhuma"` para
   sempre exibir a navegação de visitante, mesmo quando houver um estado de cliente antigo no navegador.
-  `rotine.php` foi removida; os links de início/conta do cliente levam a `meuPerfil.php`, e “Minha rotina”
-  fica indisponível até existir uma tela correspondente.
+  `rotine.php` e `notificacao.php` foram removidas; os links de início/conta do cliente levam a
+  `meuPerfil.php`, e os itens “Minha rotina” e “Notificações” saíram dos menus da conta e de visitante.
 - Não substitua esse mecanismo por sessão PHP sem tratar `Q-17`/`Q-18` e sem autorização.
 - Componentes compartilhados são incluídos com `require __DIR__ . '/../components/...'` (páginas) ou
   `/../../components/...` (admin). O caminho é do sistema de arquivos, não uma URL.
@@ -239,6 +240,9 @@ O código atual é a única fonte confiável sobre o que já está implementado.
 `docs/12` foram escritos em etapas anteriores e **não são um retrato atualizado da `main`**. Eles são
 úteis como histórico de decisões, inventário e referência de arquitetura, mas não devem ser usados para
 concluir que algo não existe nem para remover código.
+
+Ainda assim, `docs/` não é descartável: **toda alteração de código deve atualizar ao menos um documento
+que descreva a área afetada**, na mesma tarefa, registrando a mudança com data (seção 7.6).
 
 ### 5.1 O que já está integrado ao PHP/MySQL
 
@@ -381,7 +385,8 @@ internet, diga explicitamente o que ficou pendente.
 - Proteja formulários com CSRF e preserve a sessão.
 - Não adicione `console.log`, `var_dump`, `print_r` ou mensagens de depuração no código final.
 - Não altere arquivos não relacionados para “aproveitar a viagem”.
-- Atualize `AGENTS.md` e `README.md` na mesma tarefa sempre que a mudança alterar o projeto (seção 7.6).
+- Atualize `AGENTS.md` e `README.md` na mesma tarefa sempre que a mudança alterar o projeto; se houver
+  alteração de código, atualize também ao menos um documento de `docs/` (seção 7.6).
 
 ### 7.3 Exigem autorização explícita
 
@@ -425,27 +430,48 @@ Relate de forma objetiva:
 Não diga “está pronto” se não testou. Não oculte uma divergência encontrada. Se encontrou um problema
 fora do escopo, registre e pergunte se deve corrigir.
 
-### 7.6 Sincronização obrigatória de `AGENTS.md` e `README.md`
+### 7.6 Sincronização obrigatória de `AGENTS.md`, `README.md` e `docs/`
 
 Toda alteração no projeto — código, banco de dados, configuração, comportamento, regra de negócio,
-estrutura de pastas, dependência, forma de executar ou de testar — deve atualizar **os dois arquivos na
-mesma tarefa e no mesmo diff**:
+estrutura de pastas, dependência, forma de executar ou de testar — deve atualizar **`AGENTS.md` e
+`README.md` na mesma tarefa e no mesmo diff**. Além disso, **toda alteração de código deve atualizar ao
+menos um documento de `docs/` na mesma tarefa**, escolhendo o que descreve a área afetada:
+
+| Área alterada | Documento de `docs/` |
+|---|---|
+| Página, componente, formulário, script, estilo ou arquivo novo/removido | `02-inventario-frontend.md` |
+| Navegação, menu, link, redirect ou fluxo entre telas | `03-fluxos-de-navegacao.md` |
+| Dados exibidos, enviados ou persistidos | `04-dados-por-funcionalidade.md` |
+| Integração, model, controller, service ou operação no banco | `05-integracao-backend.md` |
+| Validação, mensagem, estado de interface ou acessibilidade | `06-interface-e-validacoes.md` |
+| Autenticação, sessão, perfil ou permissão | `07-autenticacao-e-sessao.md` |
+| Pendência, dúvida ou decisão da equipe | `08-pendencias-e-decisoes.md` |
+| Teste, regressão ou roteiro de validação | `09-testes-de-integracao.md` |
+| Conversão de nomes ou extensões de arquivo | `10-conversao-para-php.md` |
+| Execução, ambiente, configuração ou migração | `11-execucao-no-xampp.md` |
+| Arquitetura, componente ou plano de implementação | `12-plano-implementacao-frontend.md` |
 
 - **`AGENTS.md`** — mantenha coerentes as seções que descrevem o projeto: stack, mapa do repositório,
   banco e migrações, autenticação e perfis, estado atual e divergências (seções 4 e 5), regras de atuação,
   fluxos críticos (seção 10) e documentos de referência (seção 11).
 - **`README.md`** — mantenha coerentes a visão geral, os requisitos e a situação atual, a stack, as
   instruções de execução, o banco e as migrações, a estrutura de pastas, os links e as pendências.
+- **`docs/`** — registre a mudança no documento mais próximo da área afetada, com data quando houver
+  mudança de comportamento. Se mais de um documento for afetado, atualize todos.
 
 Regras:
 
 1. A atualização faz parte da própria mudança; não a deixe para depois nem para outra tarefa.
-2. Se a mudança não afetar nenhuma informação documentada em um dos arquivos, registre no relatório final
-   que ele foi revisado e não precisou de alteração. Não invente conteúdo apenas para gerar diff.
-3. Não reescreva o histórico de `docs/` nem apague registros antigos; ajuste o que descreve o estado atual.
-4. Mudanças que também afetarem `docs/` seguem a seção 8.4.
+2. Se a mudança não afetar nenhuma informação documentada em `AGENTS.md` ou `README.md`, registre no
+   relatório final que esses arquivos foram revisados e não precisaram de alteração. Não invente conteúdo
+   apenas para gerar diff. A obrigação de atualizar `docs/` em alterações de código continua valendo.
+3. Não reescreva o histórico de `docs/` nem apague registros antigos; ajuste o que descreve o estado atual
+   e registre a mudança com data.
+4. Mudanças que afetarem `docs/` seguem também a seção 8.4.
 5. Uma alteração que deixe `AGENTS.md` ou `README.md` desatualizados não atende ao critério de conclusão
    da seção 12.
+6. Uma alteração de **código** que não atualize ao menos um documento de `docs/` não atende ao critério de
+   conclusão da seção 12.
 
 ---
 
@@ -490,8 +516,8 @@ Regras:
 - Trabalhe em branch; não commite direto na `main` sem pedido.
 - Use mensagens claras no padrão do projeto: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
 - Não faça commit, push ou PR sem autorização.
-- Atualize `AGENTS.md`, `README.md` e, quando afetado, `docs/` na mesma alteração (seção 7.6),
-  preservando registros históricos.
+- Atualize `AGENTS.md`, `README.md` e, em toda alteração de código, ao menos um documento de `docs/`
+  na mesma alteração (seção 7.6), preservando registros históricos.
 - Se alterar comportamento documentado em `docs/`, registre a data e a decisão; não reescreva o histórico
   como se ele nunca tivesse existido.
 
@@ -565,7 +591,7 @@ Uma alteração **de código** só está concluída quando:
 - [ ] o visual continua fiel ao Figma e responsivo nas larguras combinadas;
 - [ ] nenhum segredo, log, upload de teste ou arquivo temporário entrou no diff;
 - [ ] `AGENTS.md` e `README.md` foram revisados e atualizados para refletir a mudança (seção 7.6);
-- [ ] `docs/` foi atualizado quando a mudança afetou o que ele descreve;
+- [ ] `docs/` foi atualizado na mesma tarefa — obrigatório em toda alteração de código (seção 7.6);
 - [ ] o relatório final lista arquivos, mudanças, testes, resultados e pendências.
 
 Para mudanças **apenas de documentação**, valem os itens de escopo, diff limpo, documentação coerente e

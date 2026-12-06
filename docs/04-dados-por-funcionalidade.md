@@ -49,12 +49,12 @@ Campos com `?` são opcionais ou dependem de decisão. Valores concretos ficam e
 | Tela | Exibe | Envia |
 |---|---|---|
 | `frontend/pages/inicio-logado.php` | saldo de pontos, nível, cortes do ciclo, próximo resgate, serviços com pontos, recompensas, histórico do mês, plano e renovação | resgatar recompensa |
-| `frontend/pages/rotine.php` | próximo agendamento, corte favorito, resumo do plano, histórico recente, profissionais | — |
+| `frontend/pages/rotine.php` (removida em 06/12/2026) | próximo agendamento, corte favorito, resumo do plano, histórico recente, profissionais | — |
 | `frontend/pages/meuPerfil.php` | foto, nome completo, nome de usuário, e-mail, telefone, data de nascimento | os mesmos campos; foto como arquivo |
 | `frontend/pages/meusAgendamentos.php` | próximo agendamento (data, hora, serviço, profissional, foto), histórico (data, serviço, profissional) | ver detalhes, reagendar, cancelar |
 | `frontend/pages/meu-plano.php` | plano atual (nome, preço, status, renovação, uso do ciclo, benefícios), planos disponíveis | contratar ou alterar plano (`Q-06`) |
 | `frontend/pages/pontuacao.php` | posição e pontos por semana, mês e ano; pódio; classificação | — |
-| `frontend/pages/notificacao.php` | preferências por tipo de aviso e canal | preferências alteradas |
+| `frontend/pages/notificacao.php` (removida em 06/12/2026) | preferências por tipo de aviso e canal | preferências alteradas |
 | `frontend/pages/seguranca.php` | dispositivo atual; outras sessões | senha atual, nova senha, confirmação; encerrar outras sessões |
 | `frontend/pages/privacidadeConta.php` e `frontend/pages/privacidadeContaConfirmar.php` | opções de visibilidade e uso de dados | preferências; solicitar dados; excluir conta |
 

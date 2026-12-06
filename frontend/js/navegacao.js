@@ -190,13 +190,12 @@
     // Menu lateral da conta do cliente (mesmo padrão visual do menu de visitante e do
     // frame "Meus agendamentos" do Figma), com gaveta em telas menores.
     function menuCliente(ativo) {
+        // "Minha rotina" e "Notificações" saíram do menu: rotine.php e notificacao.php não existem mais.
         const itens = [
-            { id: 'rotina', texto: 'Minha rotina', href: null, icone: 'rotina' },
             { id: 'perfil', texto: 'Meu perfil', href: 'meuPerfil.php', icone: 'perfil' },
             { id: 'agendamentos', texto: 'Meus agendamentos', href: 'meusAgendamentos.php', icone: 'agendamentos' },
             { id: 'enderecos', texto: 'Endereços', href: null, icone: 'enderecos' },
             { id: 'seguranca', texto: 'Segurança', href: 'seguranca.php', icone: 'seguranca' },
-            { id: 'notificacoes', texto: 'Notificações', href: null, icone: 'notificacoes' },
             { id: 'privacidade', texto: 'Privacidade e conta', href: 'privacidadeConta.php', icone: 'privacidade' }
         ];
         const item = (i) => {

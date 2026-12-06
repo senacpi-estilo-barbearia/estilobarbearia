@@ -62,7 +62,7 @@
     document.querySelectorAll('[data-voltar]').forEach((elemento) => {
         elemento.addEventListener('click', (evento) => {
             const origem = document.referrer ? new URL(document.referrer) : null;
-            const veioDoSite = origem && origem.origin === window.location.origin && !origem.pathname.endsWith('/rotine.php');
+            const veioDoSite = origem && origem.origin === window.location.origin;
             if (veioDoSite && window.history.length > 1) {
                 evento.preventDefault();
                 window.history.back();

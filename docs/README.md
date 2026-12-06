@@ -53,6 +53,8 @@ sem escolher tecnologias, endpoints ou regras de negócio em nome da equipe.
 ### Outras convenções
 
 - Caminhos de arquivos são relativos à raiz do repositório.
+- Toda alteração de código deve atualizar, na mesma tarefa, ao menos um documento desta pasta que
+  descreva a área afetada, com data quando houver mudança de comportamento (`AGENTS.md`, seção 7.6).
 - Exemplos de estruturas de dados são **ilustrativos**. Não representam formatos aprovados.
 - Nenhum endpoint, método HTTP ou tecnologia de servidor é definido nesta documentação.
 

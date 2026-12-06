@@ -8,6 +8,9 @@
 >
 > Este documento registra o que foi planejado e o que foi feito. Os nomes `.html` aparecem aqui como
 > registro do estado anterior à conversão.
+>
+> **Atualização de 06/12/2026:** `rotine.php` e `notificacao.php` foram excluídas do repositório depois
+> da conversão. A tabela abaixo continua registrando a conversão executada em 19/11/2026.
 
 ## 1. O que mudou e o que não mudou
 
