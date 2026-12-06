@@ -55,8 +55,8 @@ Campos com `?` são opcionais ou dependem de decisão. Valores concretos ficam e
 | `frontend/pages/meu-plano.php` | plano atual (nome, preço, status, renovação, uso do ciclo, benefícios), planos disponíveis | contratar ou alterar plano (`Q-06`) |
 | `frontend/pages/pontuacao.php` | posição e pontos por semana, mês e ano; pódio; classificação | — |
 | `frontend/pages/notificacao.php` (removida em 06/12/2026) | preferências por tipo de aviso e canal | preferências alteradas |
-| `frontend/pages/seguranca.php` | dispositivo atual; outras sessões | senha atual, nova senha, confirmação; encerrar outras sessões |
-| `frontend/pages/privacidadeConta.php` e `frontend/pages/privacidadeContaConfirmar.php` | opções de visibilidade e uso de dados | preferências; solicitar dados; excluir conta |
+| `frontend/pages/seguranca.php` (removida em 06/12/2026) | dispositivo atual; outras sessões | senha atual, nova senha, confirmação; encerrar outras sessões |
+| `frontend/pages/privacidadeConta.php` e `frontend/pages/privacidadeContaConfirmar.php` (removidas em 06/12/2026) | opções de visibilidade e uso de dados | preferências; solicitar dados; excluir conta |
 
 - **Precisa guardar (servidor):** perfil, foto, preferências, plano/assinatura, pontos e movimentações,
   resgates, solicitações de dados e de exclusão.

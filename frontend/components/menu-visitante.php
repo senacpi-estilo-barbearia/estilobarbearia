@@ -16,9 +16,6 @@
             <nav class="conta-nav" aria-label="Navegação da conta">
                 <a href="visitante-meu-perfil.php"<?= ($menuVisitanteAtivo ?? null) === 'meu-perfil' ? ' aria-current="page"' : '' ?>><span class="icone i-perfil" aria-hidden="true"></span>Meu perfil</a>
                 <a href="visitante-meus-agendamentos.php"<?= ($menuVisitanteAtivo ?? null) === 'meus-agendamentos' ? ' aria-current="page"' : '' ?>><span class="icone i-agendamentos" aria-hidden="true"></span>Meus agendamentos</a>
-                <a href="visitante-enderecos.php"<?= ($menuVisitanteAtivo ?? null) === 'enderecos' ? ' aria-current="page"' : '' ?>><span class="icone i-enderecos" aria-hidden="true"></span>Endereços</a>
-                <a href="visitante-seguranca.php"<?= ($menuVisitanteAtivo ?? null) === 'seguranca' ? ' aria-current="page"' : '' ?>><span class="icone i-seguranca" aria-hidden="true"></span>Segurança</a>
-                <a href="visitante-privacidade.php"<?= ($menuVisitanteAtivo ?? null) === 'privacidade' ? ' aria-current="page"' : '' ?>><span class="icone i-privacidade" aria-hidden="true"></span>Privacidade e conta</a>
             </nav>
             <div class="conta-barra-acoes">
                 <a class="barra-botao barra-botao--voltar" href="index.php"><span class="icone i-voltar" style="--tamanho:20px" aria-hidden="true"></span>Voltar ao início</a>

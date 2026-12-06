@@ -59,6 +59,11 @@ O acesso às 33 páginas é controlado apenas no navegador por `frontend/js/nave
 
 > **Atualização de 06/12/2026:** `rotine.php` e `notificacao.php` foram excluídas do repositório. As
 > contagens e as tabelas desta seção registram o inventário de 19/11/2026.
+>
+> **Atualização de 06/12/2026:** `seguranca.php`, `privacidadeConta.php`, `privacidadeContaConfirmar.php`,
+> `visitante-seguranca.php` e `visitante-privacidade.php` também foram excluídas; `visitante-enderecos.php`
+> e `visitante-alterar-foto.php` já não existiam. O menu da conta e o menu de visitante ficaram com dois
+> itens: Meu perfil e Meus agendamentos.
 
 ### 1.3 Exclusivas do visitante (9) — cliente é levado à versão da conta
 
@@ -137,12 +142,12 @@ página mostra apenas a mensagem de erro de conexão (comportamento do Back-end,
 |---|---|---|
 | Login, cadastro e sessão do cliente | site e área do cliente | `frontend/js/navegacao.js` grava um marcador no `localStorage` |
 | Login do painel | `frontend/pages/admin/login.php` | `frontend/js/admin.js` valida o formato e redireciona |
-| Ações da área do cliente | salvar, cancelar, detalhes, reagendar, excluir conta, solicitar dados, resgatar recompensa | `alert()` em `frontend/js/main.js` |
-| Avisos visuais | painel (18), `frontend/pages/visitante-privacidade.php` (2) | atributo `data-aviso` tratado por `frontend/js/conta.js` |
+| Ações da área do cliente | salvar, cancelar, detalhes, reagendar, resgatar recompensa | `alert()` em `frontend/js/main.js` |
+| Avisos visuais | painel (18) | atributo `data-aviso` tratado por `frontend/js/conta.js` |
 | Agendamento | 5 telas | Navegação fixa; a confirmação mostra sempre o mesmo resumo |
 | Filtros | painel e portfólio | Locais, sobre o HTML fixo |
 | Paginação, novo agendamento (painel), upgrade de plano, ranking, recompensas, foto de perfil | várias | Sem ação ou com aviso |
-| Links sem destino | "Esqueceu a senha?", Termos de Uso e Política de Privacidade (cadastro), "Política de privacidade" e "Termos de uso" (`frontend/pages/privacidadeConta.php` e `frontend/pages/privacidadeContaConfirmar.php`), "Resgatar" (`frontend/pages/anallise.php`), Endereços (menu da conta), Instagram e Facebook | `href="#"` ou elemento sem link. Destinos pendentes (`Q-12`; "Resgatar" de `anallise` também depende de `Q-10`) |
+| Links sem destino | "Esqueceu a senha?", Termos de Uso e Política de Privacidade (cadastro), "Resgatar" (`frontend/pages/anallise.php`), Instagram e Facebook | `href="#"` ou elemento sem link. Destinos pendentes (`Q-12`; "Resgatar" de `anallise` também depende de `Q-10`) |
 
 ## 4. Dados fictícios fixos
 

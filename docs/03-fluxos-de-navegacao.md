@@ -82,9 +82,11 @@ Menu lateral (9 itens, na ordem):
 
 > **Atualização de 06/12/2026:** `rotine.php` e `notificacao.php` foram excluídas do repositório. O menu
 > da conta gerado por `frontend/js/navegacao.js` passou a ter cinco itens: Meu perfil, Meus agendamentos,
-> Endereços (sem destino), Segurança e Privacidade e conta. A tabela acima é o registro histórico.
+> Endereços (sem destino), Segurança e Privacidade e conta. Na mesma data, o menu foi reduzido a dois
+> itens — Meu perfil e Meus agendamentos —, e `seguranca.php`, `privacidadeConta.php` e
+> `privacidadeContaConfirmar.php` também foram excluídas. A tabela acima é o registro histórico.
 
-Ações do menu: "Voltar ao início" → `frontend/pages/inicio-logado.php`; "Sair da conta" →
+Ações do menu: "Voltar ao meu perfil" → `frontend/pages/meuPerfil.php`; "Sair da conta" →
 `frontend/pages/sair-da-conta.php`.
 
 Saída:
@@ -97,12 +99,13 @@ frontend/pages/sair-da-conta.php
 
 ## 5. Área de visitante
 
-Menu lateral fixo (5 itens): Meu perfil, Meus agendamentos, Endereços, Segurança e Privacidade e conta —
-todos apontando para as páginas `frontend/pages/visitante-*.php`. As telas convidam a entrar ou criar conta.
+Menu lateral fixo (2 itens): Meu perfil e Meus agendamentos — ambos apontando para as páginas
+`frontend/pages/visitante-*.php`. As telas convidam a entrar ou criar conta.
 
-> **Atualização de 06/12/2026:** os itens “Minha rotina” e “Notificações” saíram também do menu de
-> visitante, acompanhando o menu da conta. As páginas `visitante-minha-rotina.php` e
-> `visitante-notificacoes.php` continuam no repositório, acessíveis apenas por URL direta.
+> **Atualização de 06/12/2026:** os itens “Minha rotina”, “Notificações”, “Endereços”, “Segurança” e
+> “Privacidade e conta” saíram do menu de visitante, acompanhando o menu da conta. As páginas
+> `visitante-minha-rotina.php`, `visitante-notificacoes.php`, `visitante-enderecos.php`,
+> `visitante-seguranca.php` e `visitante-privacidade.php` não estão mais no repositório.
 
 Cliente que abrir uma tela de visitante é levado à versão equivalente da conta
 (tabela em `02-inventario-frontend.md`, seção 1.3).
@@ -130,9 +133,7 @@ menu do painel: "Ver site da barbearia" ─► frontend/pages/index.php · "Sair
 
 ## 8. Links ainda sem destino
 
-"Esqueceu a senha?" (login), Termos de Uso e Política de Privacidade (cadastro), "Política de
-privacidade" e "Termos de uso" (`frontend/pages/privacidadeConta.php` e
-`frontend/pages/privacidadeContaConfirmar.php`), "Resgatar" (navbar de `frontend/pages/anallise.php`),
-Endereços (menu da conta), Instagram e Facebook (rodapé), "Esqueci minha senha" (painel — exibe aviso).
-Os destinos dependem de decisões da equipe (`Q-12`; "Resgatar" de `anallise` também de `Q-10`).
+"Esqueceu a senha?" (login), Termos de Uso e Política de Privacidade (cadastro), "Resgatar" (navbar de
+`frontend/pages/anallise.php`), Instagram e Facebook (rodapé), "Esqueci minha senha" (painel — exibe
+aviso). Os destinos dependem de decisões da equipe (`Q-12`; "Resgatar" de `anallise` também de `Q-10`).
 Nenhum destino foi criado.

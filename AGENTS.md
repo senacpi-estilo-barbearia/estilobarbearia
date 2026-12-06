@@ -217,8 +217,9 @@ gera nome aleatório e salva em `frontend/uploads/perfis/` ou `frontend/uploads/
   com sessão real podem declarar `data-sessao-real="cliente"` ou `"nenhuma"` no `<html>` para sincronizar
   a demonstração com o login real. A página inicial pública declara `data-sessao-real="nenhuma"` para
   sempre exibir a navegação de visitante, mesmo quando houver um estado de cliente antigo no navegador.
-  `rotine.php` e `notificacao.php` foram removidas; os links de início/conta do cliente levam a
-  `meuPerfil.php`, e os itens “Minha rotina” e “Notificações” saíram dos menus da conta e de visitante.
+  `rotine.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php` e
+  `privacidadeContaConfirmar.php` foram removidas; os links de início/conta do cliente levam a
+  `meuPerfil.php`. Os menus da conta e de visitante ficaram com “Meu perfil” e “Meus agendamentos”.
 - Não substitua esse mecanismo por sessão PHP sem tratar `Q-17`/`Q-18` e sem autorização.
 - Componentes compartilhados são incluídos com `require __DIR__ . '/../components/...'` (páginas) ou
   `/../../components/...` (admin). O caminho é do sistema de arquivos, não uma URL.
@@ -260,9 +261,9 @@ que descreva a área afetada**, na mesma tarefa, registrando a mudança com data
 
 ### 5.2 O que ainda é demonstrativo ou estático
 
-- Várias telas da área do cliente ainda exibem dados fictícios: `inicio-logado.php`,
-  `pontuacao.php`, `meu-plano.php`, `seguranca.php`, `privacidadeConta.php`,
-  `meusAgendamentos.php`, entre outras.
+- A tela `meusAgendamentos.php` ainda exibe dados fictícios. As páginas `inicio-logado.php`,
+  `pontuacao.php`, `meu-plano.php`, `seguranca.php`, `privacidadeConta.php` e
+  `privacidadeContaConfirmar.php` não estão mais no repositório.
 - As páginas `visitante-*` e `sessao-encerrada.php` são demonstrativas.
 - `admin/login.php` redireciona para o login único; `admin/agendamentos.php` e
   `admin/profissionais.php` são telas antigas. O painel real começa em `admin/index.php` após login com
@@ -285,7 +286,8 @@ que descreva a área afetada**, na mesma tarefa, registrando a mudança com data
 - **`S-03` / `Q-18`**: proteção do painel incompleta; `admin/agendamentos.php` e
   `admin/profissionais.php` sem guarda de sessão; login do painel ainda demonstrativo.
 - **`Q-17`**: navbar e menu da conta ainda dependem do estado demonstrativo do `localStorage`.
-- **`D-01` a `D-10`**: divergências de preços, planos, horários e dados entre telas.
+- **`D-01` a `D-09`**: divergências de preços, planos, horários e dados entre telas. `D-10` (item
+  “Endereços”) foi resolvida em 06/12/2026 com a retirada do item dos menus da conta e de visitante.
 - **Referências `.html` antigas** em `cadastro.php`, `meusPedidos.php` e `admin/_bootstrap.php`.
   Corrija apenas se fizer parte do escopo e teste a navegação; não faça substituição global.
 - **`admin/clientes.php` e páginas relacionadas** podem ter links/rotinas legadas; confira antes de

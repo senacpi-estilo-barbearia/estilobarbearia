@@ -32,20 +32,13 @@
     // Páginas que exigem o cliente de demonstração. Visitante é levado ao login.
     const SOMENTE_CLIENTE = new Set([
         'meuPerfil.php',
-        'meusAgendamentos.php', 'seguranca.php', 'privacidadeConta.php',
-        'privacidadeContaConfirmar.php', 'sair-da-conta.php'
+        'meusAgendamentos.php', 'sair-da-conta.php'
     ]);
 
     // Telas "não logado": quem já entrou vê a versão da própria conta.
     const SOMENTE_VISITANTE = {
-        'visitante-minha-rotina.php': 'meuPerfil.php',
         'visitante-meu-perfil.php': 'meuPerfil.php',
-        'visitante-alterar-foto.php': 'meuPerfil.php',
         'visitante-meus-agendamentos.php': 'meusAgendamentos.php',
-        'visitante-enderecos.php': 'meuPerfil.php',
-        'visitante-seguranca.php': 'seguranca.php',
-        'visitante-notificacoes.php': 'meuPerfil.php',
-        'visitante-privacidade.php': 'privacidadeConta.php',
         'sessao-encerrada.php': 'meuPerfil.php'
     };
 
@@ -190,13 +183,11 @@
     // Menu lateral da conta do cliente (mesmo padrão visual do menu de visitante e do
     // frame "Meus agendamentos" do Figma), com gaveta em telas menores.
     function menuCliente(ativo) {
-        // "Minha rotina" e "Notificações" saíram do menu: rotine.php e notificacao.php não existem mais.
+        // Menu reduzido às telas reais da conta. "Minha rotina", "Notificações", "Endereços",
+        // "Segurança" e "Privacidade e conta" saíram do menu (páginas removidas ou sem tela).
         const itens = [
             { id: 'perfil', texto: 'Meu perfil', href: 'meuPerfil.php', icone: 'perfil' },
-            { id: 'agendamentos', texto: 'Meus agendamentos', href: 'meusAgendamentos.php', icone: 'agendamentos' },
-            { id: 'enderecos', texto: 'Endereços', href: null, icone: 'enderecos' },
-            { id: 'seguranca', texto: 'Segurança', href: 'seguranca.php', icone: 'seguranca' },
-            { id: 'privacidade', texto: 'Privacidade e conta', href: 'privacidadeConta.php', icone: 'privacidade' }
+            { id: 'agendamentos', texto: 'Meus agendamentos', href: 'meusAgendamentos.php', icone: 'agendamentos' }
         ];
         const item = (i) => {
             const icone = `<span class="mc-icone mc-i-${i.icone}" aria-hidden="true"></span>`;
