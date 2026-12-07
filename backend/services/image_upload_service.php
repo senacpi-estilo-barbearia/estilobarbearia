@@ -16,7 +16,7 @@ class ImageUploadService
             return null;
         }
 
-        if (!in_array($category, ['perfis', 'produtos'], true)) {
+        if ($category !== 'perfis') {
             throw new InvalidArgumentException('Destino de imagem inválido.');
         }
         if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
@@ -69,7 +69,7 @@ class ImageUploadService
     public function publicUrl(?string $relativePath): ?string
     {
         if (!is_string($relativePath) || !preg_match(
-            '~^uploads/(?:perfis|produtos)/[a-f0-9]{32}\.(?:jpg|png|webp)$~',
+            '~^uploads/perfis/[a-f0-9]{32}\.(?:jpg|png|webp)$~',
             $relativePath
         )) {
             return null;
@@ -89,7 +89,7 @@ class ImageUploadService
     public function delete(?string $relativePath): void
     {
         if (!is_string($relativePath) || !preg_match(
-            '~^uploads/(?:perfis|produtos)/[a-f0-9]{32}\.(?:jpg|png|webp)$~',
+            '~^uploads/perfis/[a-f0-9]{32}\.(?:jpg|png|webp)$~',
             $relativePath
         )) {
             return;

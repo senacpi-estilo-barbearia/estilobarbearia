@@ -1,10 +1,16 @@
 # Projeto Integrador — Estilo-Barbearia
 
+<p align="center"><img src="frontend/assets/logos/logo.png" width="180" alt="Logo Estilo Barbearia"></p>
+
 > Aplicação web de várias páginas (MPA) para uma barbearia, desenvolvida com **PHP puro, MySQL/MariaDB, HTML, CSS, JavaScript, XAMPP, Git e GitHub**. O projeto reúne site institucional, cadastro e login, área do cliente, agendamento on-line e painel administrativo.
 
-O repositório oficial da equipe é mantido na GitHub Organization **senacpi-estilo-barbearia**. A aplicação está em desenvolvimento: o núcleo de autenticação, perfil, agendamento, painel administrativo e painel do barbeiro está integrado ao banco; algumas telas da área do cliente e telas legadas ainda são demonstrativas.
+O repositório oficial da equipe é mantido na GitHub Organization **senacpi-estilo-barbearia**. A aplicação está em desenvolvimento: o núcleo de autenticação, perfil, agendamento e painel administrativo está integrado ao banco; algumas telas da área do cliente e telas legadas ainda são demonstrativas.
 
 **Links rápidos:** [Repositório](https://github.com/senacpi-estilo-barbearia/estilobarbearia) · [Figma](https://www.figma.com/design/C1ESRfMM3zfXiVDauRHXTR/Estilo-Barbearia?node-id=52-29) · [Trello](https://trello.com/b/6IMP5kc8/estilo-barbearia-pi)
+
+## Pacote da Entrega Final
+
+Os materiais de escopo, requisitos, arquitetura, modelo de dados, cronograma proposto e roteiro de apresentação estão no [índice da Entrega Final](docs/entrega-final/README.md). O pacote inclui o schema SQL sem dados e as consultas de referência; datas, responsáveis, evidências de contribuição e publicação externa precisam de confirmação da equipe.
 
 ---
 
@@ -24,8 +30,8 @@ Cada grupo deverá possuir **no máximo 4 integrantes**. A Estilo-Barbearia é f
 O projeto representa uma aplicação web para **prestação e gerenciamento de serviços de barbearia**. Independentemente do tema escolhido, o projeto final deverá possuir os requisitos abaixo — e a situação atual de cada um está indicada na sequência.
 
 1. ✅ **Tela de login com autenticação via banco de dados** — `frontend/pages/login.php` usa `AuthController`, `password_verify()` e sessão PHP. As contas ficam na tabela `usuarios`.
-2. ✅ **Área administrativa protegida** — a área administrativa exige uma conta com `tipo = 'admin'` no servidor. As telas mais novas usam `_bootstrap.php`; as telas de clientes e o perfil do administrador repetem a verificação de sessão e perfil. O perfil `barbeiro` acessa apenas a própria agenda em `frontend/pages/barbeiro/`.
-3. ✅ **Pelo menos duas entidades relacionadas no banco** — o schema possui 10 tabelas com chaves primárias e estrangeiras, incluindo `usuarios`, `profissionais`, `servicos`, `agendamentos`, `pedidos` e `pedido_itens`.
+2. **Area administrativa protegida** - requer conta tipo admin verificada no servidor; acessos individuais de barbeiros estao desativados no schema atual.
+3. ✅ **Entidades relacionadas no banco** — o schema atual possui cinco tabelas relacionadas: `usuarios`, `profissionais`, `servicos`, `profissional_servicos` e `agendamentos`.
 4. ✅ **CRUD completo de pelo menos uma entidade principal** — o painel administrativo permite listar, visualizar, editar e excluir clientes (`clientes.php`, `cliente.php`, `editar_cliente.php`, `excluir_cliente.php`); o cadastro cria novos clientes. Serviços também possuem criação, leitura, edição e ativação/inativação.
 5. ✅ **Front-end, back-end e banco de dados integrados** — as páginas PHP consomem models/controllers, que usam PDO com prepared statements.
 6. ✅ **Interface funcional, navegável e consistente com a identidade visual** — o layout segue o Figma do projeto e é responsivo; as telas ainda demonstrativas estão listadas na seção de situação atual.
@@ -35,14 +41,14 @@ O projeto representa uma aplicação web para **prestação e gerenciamento de s
 | Área | Situação atual |
 | :--- | :--- |
 | **Site institucional** (`frontend/pages/index.php`, `portfolio.php`) | Conteúdo estático montado em PHP, com componentes compartilhados. Os botões “Fazer Agendamento”, “Iniciar agora” e “Agendar” levam a `admin/login.php`, que redireciona para o login único em `login.php`. |
-| **Autenticação e sessão** (`login.php`, `cadastro.php`, `logout.php`, `sair-da-conta.php`) | Integradas; perfis `cliente`, `admin` e `barbeiro`; senhas com hash; sessão PHP; CSRF. A confirmação de saída mostra o nome real da conta autenticada. |
-| **Perfil e uploads** (`meuPerfil.php`, `admin/meuPerfil.php`) | Integrados, com edição de dados e foto. Uploads de perfil e de produto aceitam JPG, PNG e WEBP de até 5 MB. |
+| **Autenticação e sessão** (`login.php`, `cadastro.php`, `logout.php`, `sair-da-conta.php`) | Integradas; o schema atual cria perfis `cliente` e `admin`; senhas com hash; sessão PHP; CSRF. A confirmação de saída mostra o nome real da conta autenticada. |
+| **Perfil e uploads** (`meuPerfil.php`, `admin/meuPerfil.php`) | Integrados, com edição de dados e foto. Uploads de perfil aceitam JPG, PNG e WEBP de até 5 MB. |
 | **Agendamento principal** (`escolha-serviço.php`, `escolha-profissional.php`, `escolha-data.php`, `escolha-horario.php`, `Finalização-de-agendamento.php`) | Integrado ao model `Agendamento`, com validação do vínculo profissional-serviço, bloqueio de conflitos e gravação transacional. Exige login de cliente; os demais perfis são redirecionados para `login.php` antes de iniciar o fluxo. |
 | **Fluxo alternativo** (`agendamento.php`) | Fluxo de quatro etapas também integrado ao banco e restrito a clientes autenticados, mas sem link na navegação atual. |
-| **Painel administrativo** (`frontend/pages/admin/`) | Visão geral, agenda filtrável, clientes, serviços, acessos de barbeiros e perfil. Protegido no servidor; as telas mais novas usam `_bootstrap.php` e CSRF nas operações que alteram estado. `pedidos.php`, `produtos.php` e `portfolio.php` foram removidas e seus itens de menu estão desativados. |
-| **Painel do barbeiro** (`frontend/pages/barbeiro/agenda.php`) | Lista somente os agendamentos do próprio profissional e permite cancelar horários confirmados da própria agenda. |
+| **Painel administrativo** (`frontend/pages/admin/`) | Visao geral, agenda filtravel, clientes, servicos e perfil. Os itens Pedidos, Produtos e Portfolio foram removidos dos menus por nao fazerem parte do schema atual. |
+| **Painel do barbeiro** (`frontend/pages/barbeiro/agenda.php`) | Código legado que depende da tabela `profissional_usuarios`, ausente no schema atual. |
 | **Área do cliente** (`meuPerfil.php`, `meusAgendamentos.php`) | Perfil e agendamentos integrados ao banco. O perfil exibe o próximo agendamento e `meusAgendamentos.php` lista próximos horários e histórico do cliente autenticado, com estados vazios e status. O cliente também pode cancelar, com confirmação e CSRF, qualquer agendamento confirmado e futuro; o registro passa para o status `cancelado` e para o histórico. `rotine.php`, `notificacao.php`, `seguranca.php`, `privacidadeConta.php` e `privacidadeContaConfirmar.php` foram removidas; os links de início/conta levam a `meuPerfil.php`, e os menus da conta e de visitante ficaram com “Meu perfil” e “Meus agendamentos”. |
-| **Loja, carrinho e pedidos** | As páginas públicas `loja.php`, `carrinho.php`, `produto.php` e `meusPedidos.php` foram removidas em 04/12/2026 (decisão E-01). Permanecem models, tabelas e `checkout.php` como legado; a página administrativa de pedidos também foi removida. |
+| **Loja, carrinho e pedidos** | Fora do schema atual. As páginas públicas foram removidas; `checkout.php` e os scripts SQL antigos são legado e não devem ser usados com o banco atual. |
 | **Telas legadas** (`admin/agendamentos.php`, `admin/profissionais.php`, `admin/pontuacao.php`, `admin/resgatar.php`) | Demonstrativas. `admin/login.php` redireciona ao login único. |
 | **Navbar e menu da conta** | Gerados por `navegacao.js` com estado demonstrativo no `localStorage`. A página inicial força a navegação de visitante; páginas com sessão real declaram `data-sessao-real` para sincronizar a demonstração. |
 | **Documentação** (`docs/`) | Registro histórico de decisões e auditorias. Toda alteração de código deve atualizar ao menos um documento da pasta na mesma tarefa (ver `AGENTS.md`, seção 7.6). |
@@ -54,7 +60,7 @@ O projeto representa uma aplicação web para **prestação e gerenciamento de s
 - **`Q-17`** — a navbar e o menu da conta ainda dependem do estado demonstrativo do `localStorage`.
 - **Área do cliente** — o próximo agendamento e o histórico já vêm do banco. O cancelamento de agendamentos confirmados e futuros está disponível em `meusAgendamentos.php`; reagendamento e a definição completa de prazos/status continuam pendentes (`Q-08`). Segurança, privacidade, rotina e notificações foram removidas.
 - **Fluxos de agendamento** — o site público usa `escolha-serviço.php`; o fluxo `agendamento.php` existe e funciona, mas não está linkado.
-- **Legado da loja** — `checkout.php` referencia páginas removidas; models e tabelas de carrinho/pedidos permanecem sem fluxo público de compra. Os links administrativos para pedidos, produtos e portfólio estão desativados enquanto essas telas permanecerem removidas.
+- **Legado da loja** ? `checkout.php` redireciona para a p?gina inicial; o m?dulo n?o faz parte do schema atual.
 - **Referências `.html`** — ainda existem links para `privacidadeConta.html` em `cadastro.php` (a página de privacidade foi removida) e para `../index.html` em `admin/_bootstrap.php`.
 - **Visibilidade do repositório** — confirmar na Organization se o repositório está público, conforme a regra da disciplina.
 
@@ -158,7 +164,7 @@ Os scripts do banco ficam em `backend/database/`, e não em `database/database.s
 
 ## Uploads
 
-O `ImageUploadService` grava em `frontend/uploads/perfis/` e `frontend/uploads/produtos/`, criando as pastas quando necessário. O Apache precisa de permissão de escrita em `frontend/uploads/`.
+O `ImageUploadService` grava fotos de perfil em `frontend/uploads/perfis/`. O suporte a imagens de produto é legado.
 
 São aceitos arquivos JPG, PNG e WEBP de até 5 MB, com validação de MIME real e dimensões. Não são aceitos PHP, HTML, SVG ou executáveis.
 
@@ -447,8 +453,7 @@ O banco local se chama `estilobarbearia` e usa MySQL/MariaDB com InnoDB e `utf8m
 
 | Tabela | Função |
 | :--- | :--- |
-| `usuarios` | Contas de clientes, administradores e barbeiros; e-mail único e senha com hash. |
-| `profissional_usuarios` | Vínculo 1:1 entre uma conta de barbeiro e seu cadastro profissional. |
+| `usuarios` | Contas de clientes e administradores; e-mail único e senha com hash. |
 | `servicos` | Catálogo de serviços, com preço, duração e status ativo. |
 | `profissionais` | Equipe da barbearia, com especialidade, foto e status ativo. |
 | `profissional_servicos` | Vínculo N:N entre profissionais e serviços. |
@@ -462,7 +467,6 @@ usuarios 1 ─────── N agendamentos
 profissionais 1 ── N agendamentos
 servicos 1 ─────── N agendamentos
 profissionais N ── N servicos
-usuarios 1 ─────── 1 profissional_usuarios N ── 1 profissionais
 
 
 ```
@@ -474,10 +478,11 @@ Os scripts ficam em `backend/database/` e são aplicados em ordem por `backend/m
 
 - `000_usuarios.sql` — tabela `usuarios`;
 - `001_agendamentos.sql` — tabelas `servicos`, `profissionais` e `agendamentos`, com dados iniciais;
-- `002_admin_catalogos.sql` — vínculo `profissional_servicos` e tabela `produtos`;
-- `003_produtos_detalhes.sql` — adiciona `descricao` e `imagem` a `produtos`, caso ainda não existam;
-- `004_carrinho_pedidos.sql` — tabelas `carrinho_itens`, `pedidos` e `pedido_itens`;
-- `005_acessos_barbeiros.sql` — perfil `barbeiro` e tabela `profissional_usuarios`.
+- `002_admin_catalogos.sql` — vínculo `profissional_servicos`.
+
+O `apply.php` aplica somente essas três migrações e cria as cinco tabelas listadas. Os scripts `003` a
+`005` permanecem no repositório como legado, mas não são executados. A lista atual do banco não inclui
+`profissional_usuarios`; por isso, contas individuais de barbeiro não são suportadas por esta configuração.
 
 ### Preparando o banco
 
@@ -501,7 +506,7 @@ C:\xampp\php\php.exe backend\migrations\apply.php
 
 Se o usuário `root` tiver senha, informe-a com `-p` ou use o phpMyAdmin. Ao final, o script deve exibir uma mensagem de sucesso para cada arquivo. Se aparecer `Unknown database 'estilobarbearia'`, o banco ainda não foi criado.
 
-> Os scripts usam `CREATE TABLE IF NOT EXISTS`. Se a base já existir, confira se as 10 tabelas foram criadas; mudanças de coluna exigem uma nova migração.
+> Os scripts usam `CREATE TABLE IF NOT EXISTS`. A instalação atual cria cinco tabelas; mudanças de coluna exigem uma migração própria.
 
 ### Dados iniciais
 
@@ -511,9 +516,7 @@ Em uma instalação limpa, os scripts criam:
 - 4 profissionais;
 - os vínculos iniciais entre os quatro profissionais e os seis serviços;
 - 0 usuários;
-- 0 produtos.
-
-Os produtos precisam ser cadastrados no painel administrativo. Como a loja pública foi removida, o catálogo de produtos permanece apenas como módulo administrativo/legado.
+- nenhuma tabela ou registro de produto, carrinho ou pedido.
 
 ## 10. Primeiro fluxo colaborativo
 
@@ -580,7 +583,7 @@ Evidências no histórico do repositório:
 - senhas com `password_hash()` e verificação com `password_verify()`;
 - sessão PHP para manter a autenticação;
 - regeneração do ID da sessão após o login;
-- perfis `cliente`, `admin` e `barbeiro`;
+- perfis `cliente` e `admin` na configuração de banco atual;
 - o agendamento exige uma conta de cliente autenticada; os demais perfis são redirecionados para `login.php`;
 - logout em `frontend/pages/logout.php`.
 
@@ -602,13 +605,13 @@ As telas mais novas são protegidas por `frontend/pages/admin/_bootstrap.php`, q
 
 As páginas `clientes.php`, `cliente.php`, `editar_cliente.php`, `excluir_cliente.php` e `admin/meuPerfil.php` não usam o bootstrap, mas repetem a verificação de sessão e de `tipo = 'admin'`.
 
-O perfil `barbeiro` é redirecionado para `frontend/pages/barbeiro/agenda.php` e acessa somente a própria agenda. O perfil `cliente` é redirecionado para `meuPerfil.php`.
+O código legado de agenda individual de barbeiros depende da tabela `profissional_usuarios`, que não está na configuração atual de cinco tabelas.
 
 ## Banco de dados
 
 - MySQL/MariaDB;
 - gerenciamento pelo phpMyAdmin;
-- 10 tabelas com chaves primárias;
+- cinco tabelas com chaves primárias (`usuarios`, `servicos`, `profissionais`, `profissional_servicos` e `agendamentos`);
 - chaves estrangeiras nos relacionamentos;
 - restrições `UNIQUE` e `NOT NULL` quando aplicáveis;
 - migrações numeradas em `backend/database/`;
@@ -623,7 +626,7 @@ O CRUD completo de clientes existe no sistema:
 - **Update** — `admin/editar_cliente.php` e `meuPerfil.php`;
 - **Delete** — `admin/excluir_cliente.php`.
 
-Serviços e produtos também possuem criação, leitura, edição e ativação/inativação no painel. A exclusão física não é exposta para essas entidades; a inativação preserva o histórico.
+Serviços possuem criação, leitura, edição e ativação/inativação no painel. A exclusão física não é exposta; a inativação preserva o histórico.
 
 ## Interface
 

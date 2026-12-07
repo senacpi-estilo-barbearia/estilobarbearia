@@ -13,11 +13,7 @@ if (!isset($_SESSION['usuario']) || !is_array($_SESSION['usuario'])) {
 }
 
 if (($_SESSION['usuario']['tipo'] ?? '') !== 'admin') {
-    if (($_SESSION['usuario']['tipo'] ?? '') === 'barbeiro') {
-        header('Location: ../barbeiro/agenda.php');
-    } else {
-        header('Location: ../meuPerfil.php');
-    }
+    header('Location: ../meuPerfil.php');
     exit;
 }
 
@@ -96,13 +92,10 @@ function admin_render_header(string $title, string $activePage, string $descript
             <nav class="navigation" aria-label="Navegação administrativa">
                 <a href="index.php" class="nav-item <?= $activePage === 'inicio' ? 'active' : '' ?>"><span>▦</span>Visão geral</a>
                 <a href="agenda.php" class="nav-item <?= $activePage === 'agenda' ? 'active' : '' ?>"><span>▣</span>Agendamentos</a>
-                <span class="nav-item" aria-disabled="true" title="Módulo indisponível"><span>▤</span>Pedidos</span>
                 <a href="clientes.php" class="nav-item <?= $activePage === 'clientes' ? 'active' : '' ?>"><span>♙</span>Clientes</a>
                 <a href="servicos.php" class="nav-item <?= $activePage === 'servicos' ? 'active' : '' ?>"><span>✂</span>Serviços</a>
-                <span class="nav-item" aria-disabled="true" title="Módulo indisponível"><span>▤</span>Produtos</span>
-                <span class="nav-item" aria-disabled="true" title="Módulo indisponível"><span>▧</span>Portfólio</span>
                 <a href="profissionais.php" class="nav-item <?= $activePage === 'profissionais' ? 'active' : '' ?>"><span>♧</span>Profissionais</a>
-                <a href="acessos_barbeiros.php" class="nav-item <?= $activePage === 'acessos_barbeiros' ? 'active' : '' ?>"><span>♙</span>Acessos dos barbeiros</a>
+                <span class="nav-item" aria-disabled="true" title="Requer tabela fora do schema atual"><span>♙</span>Acessos dos barbeiros</span>
             </nav>
             <div class="sidebar-section-label">CONTA</div>
             <nav class="navigation" aria-label="Configurações da conta">

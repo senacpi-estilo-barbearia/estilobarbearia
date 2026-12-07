@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Escopo do Projeto - Estilo Barbearia</title><style>
+@page { size: A4; margin: 18mm 17mm 20mm; }
+* { box-sizing: border-box; }
+body { margin:0; color:#202020; font:10.5pt/1.55 Arial,sans-serif; }
+header { display:flex; align-items:center; gap:18px; border-bottom:3px solid #e9c664; padding-bottom:12px; margin-bottom:24px; }
+header img { width:66px; height:auto; } header div { font-size:10pt; color:#666; }
+h1 { color:#111; font:bold 24pt Georgia,serif; margin:8px 0 18px; }
+h2 { color:#232323; font:bold 16pt Georgia,serif; margin:24px 0 8px; border-bottom:1px solid #e9c664; padding-bottom:4px; }
+h3 { font-size:12pt; margin:18px 0 6px; } p { margin:8px 0; }
+ul { padding-left:22px; } li { margin:4px 0; }
+table { border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:9pt; }
+tr { page-break-inside:avoid; } th { background:#171717; color:#fff; text-align:left; }
+th,td { border:1px solid #ccc; padding:7px; vertical-align:top; }
+blockquote { border-left:4px solid #e9c664; padding:8px 12px; margin:14px 0; background:#f6f3e9; }
+code { font-family:Consolas,monospace; font-size:9pt; } a { color:#715913; }
+footer { margin-top:28px; border-top:1px solid #ddd; padding-top:8px; color:#777; font-size:8pt; }
+</style></head><body><header><img src="../../frontend/assets/logos/logo.png" alt=""><div><strong>ESTILO BARBEARIA</strong><br>Projeto Integrador II - Documento de entrega final</div></header><h1>Escopo do Projeto — Estilo Barbearia</h1>
+<h2>Problema</h2>
+<p>Uma barbearia precisa apresentar seus serviços e profissionais e organizar os horários de atendimento. O projeto reúne uma experiência pública de apresentação, um fluxo de agendamento e ferramentas administrativas para manter cadastros e consultar a agenda.</p>
+<h2>Objetivo</h2>
+<p>Construir uma aplicação web em PHP e MySQL/MariaDB que permita ao cliente criar uma conta, consultar serviços e profissionais, solicitar um horário e acompanhar seus agendamentos. A área administrativa apoia a gestão de clientes, serviços e agenda.</p>
+<h2>Público-alvo</h2>
+<ul><li><strong>Cliente:</strong> pessoa que deseja conhecer a barbearia, consultar serviços e agendar um atendimento.</li><li><strong>Administrador:</strong> pessoa autorizada a consultar e manter informações operacionais pelo painel.</li><li><strong>Equipe da barbearia:</strong> representada no catálogo de profissionais e nos agendamentos.</li></ul>
+<p>O banco atual não oferece conta de acesso individual para profissionais.</p>
+<h2>Escopo incluído no estado atual</h2>
+<ul><li>Site institucional com informações da barbearia, serviços e profissionais.</li><li>Cadastro, login e logout de clientes e administradores.</li><li>Perfil do cliente e envio de foto de perfil.</li><li>Fluxo de agendamento associado a cliente, serviço, profissional, data e horário.</li><li>Consulta de agendamentos do cliente e cancelamento de agendamento futuro confirmado.</li><li>Painel administrativo com visão geral e operações integradas de clientes e serviços; agenda administrativa conforme as telas disponíveis no repositório.</li><li>Persistência relacional por PDO em MySQL/MariaDB.</li></ul>
+<h2>Fora do escopo funcional atual</h2>
+<ul><li>Loja, estoque, carrinho, pedidos e pagamento.</li><li>Acesso individual de barbeiro: a tabela de vínculo <code>profissional_usuarios</code> não pertence ao schema atual.</li><li>Assinatura/cobrança de planos, programa de pontos e resgates.</li><li>Aplicativo móvel, API REST ou arquitetura SPA.</li><li>Notificações externas e integração com gateways de pagamento.</li></ul>
+<h2>Restrições</h2>
+<ul><li>Aplicação multipágina (MPA), PHP tradicional, HTML, CSS e JavaScript clássico.</li><li>PHP 8.x, PDO, MySQL/MariaDB e execução local via XAMPP.</li><li>O banco reportado pela equipe possui cinco tabelas: <code>usuarios</code>, <code>servicos</code>, <code>profissionais</code>, <code>profissional_servicos</code> e <code>agendamentos</code>.</li><li>O projeto não usa framework, Composer, npm, bundler ou etapa de build.</li></ul>
+<h2>Critérios de aceite do escopo</h2>
+<p>1. Um cliente consegue autenticar-se e acessar as páginas da própria conta. 2. O fluxo apresenta serviços e profissionais ativos e permite escolher data e horário. 3. O agendamento persistido fica associado ao cliente, serviço e profissional selecionados. 4. O cliente vê os próprios horários futuros e o histórico, sem consultar dados de outro cliente. 5. Um administrador autenticado consegue acessar o painel e as operações administrativas implementadas. 6. A aplicação não apresenta módulos removidos como funcionalidades disponíveis.</p>
+<blockquote>Este documento foi elaborado pela leitura do código e da documentação existentes. A equipe deve revisar a descrição do problema, público-alvo e limites antes de exportar ou entregar.</blockquote><footer>Preparado a partir do repositório em 06/12/2026. Revisão da equipe pendente.</footer></body></html>

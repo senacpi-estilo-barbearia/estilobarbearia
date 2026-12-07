@@ -1,4 +1,5 @@
 # 03 — Fluxos de navegação
+> **Atualizacao de banco de 06/12/2026:** a instalacao cria somente `usuarios`, `profissionais`, `profissional_servicos`, `servicos` e `agendamentos`. O acesso individual de barbeiros depende da tabela ausente `profissional_usuarios`.
 
 Estado atual da navegação, conferido no código. "Cliente" é o estado de demonstração mantido por
 `frontend/js/navegacao.js`; não é uma sessão real.
@@ -53,9 +54,9 @@ frontend/pages/escolha-serviço.php
 > início e conta do cliente agora levam a `meuPerfil.php`, e os itens “Minha rotina” e “Notificações”
 > saíram do menu da conta.
 
-> **Atualização administrativa de 06/12/2026:** as telas `admin/pedidos.php`, `admin/produtos.php` e
-> `admin/portfolio.php` foram removidas. Os itens correspondentes nos menus administrativos aparecem
-> indisponíveis e não navegam para páginas ausentes.
+> **Atualizacao administrativa de 06/12/2026:** as telas `admin/pedidos.php`, `admin/produtos.php` e `admin/portfolio.php` foram removidas. Os itens Pedidos, Produtos e Portfolio tambem foram retirados das barras laterais do painel.
+
+> O resumo de `admin/index.php` deixou de consultar `produtos`, tabela ausente do banco atual.
 
 ## 3. Acesso (login e cadastro)
 

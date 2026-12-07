@@ -311,10 +311,6 @@ unset(
                 Agendamentos
             </a>
 
-            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
-                <span>▤</span>
-                Pedidos
-            </span>
 
             <a href="clientes.php" class="nav-item active" aria-current="page">
                 <span>♙</span>
@@ -326,10 +322,6 @@ unset(
                 Serviços
             </a>
 
-            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
-                <span>▤</span>
-                Produtos
-            </span>
 
             <a href="profissionais.php" class="nav-item">
                 <span>♧</span>

@@ -24,9 +24,8 @@ sistema de gestão de uma barbearia. O projeto reúne:
 - site institucional com serviços, planos, profissionais, portfólio e localização;
 - cadastro, login, logout e área do cliente;
 - agendamento de serviços;
-- loja de produtos com carrinho, checkout e pedidos;
-- painel administrativo com clientes, serviços, profissionais, produtos, pedidos e visão geral;
-- upload de foto de perfil e de imagem de produto.
+- painel administrativo com clientes, serviços, profissionais e visão geral;
+- upload de foto de perfil.
 
 **Em uma frase:** é uma aplicação web de várias páginas (MPA), em PHP tradicional com MySQL, executada
 no XAMPP, sem framework, sem etapa de build e com interface baseada no Figma.
@@ -74,7 +73,7 @@ estilobarbearia/
 │   ├── css/                   → folhas de estilo
 │   ├── js/                    → JavaScript clássico
 │   ├── assets/                → imagens, ícones, logos
-│   ├── uploads/               → fotos de perfil e produtos enviados
+│   ├── uploads/               → fotos de perfil enviadas
 │   ├── legacy/                → placeholder antigo de login; não é tela do sistema
 │   └── template_inicial.php   → modelo antigo; não é usado pelas telas reais
 ├── backend/
@@ -82,7 +81,7 @@ estilobarbearia/
 │   ├── controllers/           → orquestração de autenticação e operações
 │   ├── models/                → acesso ao banco e regras de persistência
 │   ├── services/              → serviços reutilizáveis (upload, autenticação)
-│   ├── database/              → scripts SQL 000 a 004
+│   ├── database/              → scripts SQL 000 a 005 (003 a 005 são legado)
 │   └── migrations/apply.php   → aplica os scripts SQL
 ├── docs/                      → documentação de arquitetura, fluxos, testes e decisões
 ├── agents/                    → reservado/vazio; não é carregado automaticamente
@@ -127,7 +126,8 @@ Não há endpoint JSON, rota central ou front controller. **Não crie uma API ou
 - `frontend/pages/admin/login.php` redireciona para o login único em `../login.php`; os botões de
   agendamento da página inicial apontam para essa entrada.
 - A sessão guarda `$_SESSION['usuario']` com `id`, `nome`, `email` e `tipo`.
-- Os tipos válidos são `cliente`, `admin` e `barbeiro`.
+- Na estrutura atual do banco, os tipos criados são `cliente` e `admin`. O código de acesso individual
+  de barbeiros é legado e depende de `profissional_usuarios`, ausente nas cinco tabelas confirmadas.
 - O login usa `password_verify()` e regenera o ID da sessão com `session_regenerate_id(true)`.
 - O logout fica em `frontend/pages/logout.php` e destrói a sessão.
 - `sair-da-conta.php` exige sessão autenticada e busca nome/inicial do usuário atual com o model `Usuario`;
@@ -157,24 +157,22 @@ Banco local: `estilobarbearia`. Conexão: `backend/config/connection.database.ph
 
 | Tabela | Função |
 |---|---|
-| `usuarios` | Clientes, administradores e barbeiros; e-mail único; `tipo` `cliente`/`admin`/`barbeiro` |
+| `usuarios` | Contas de clientes e administradores; e-mail único; `tipo` `cliente`/`admin` |
 | `servicos` | Catálogo de serviços, preço, duração e status ativo |
 | `profissionais` | Equipe, especialidade e status ativo |
 | `profissional_servicos` | Vínculo N:N entre profissionais e serviços |
 | `agendamentos` | Cliente + serviço + profissional + data/hora + status |
-| `produtos` | Catálogo da loja, preço, descrição, imagem e status ativo |
-| `carrinho_itens` | Carrinho persistido por cliente |
-| `pedidos` | Pedido com total, status e chave de idempotência |
-| `pedido_itens` | Itens do pedido com snapshot de nome e preço |
 
 Os scripts ficam em `backend/database/` e são aplicados em ordem por
 `C:\xampp\php\php.exe backend\migrations\apply.php`:
 
 - `000_usuarios.sql`
 - `001_agendamentos.sql` (inclui dados iniciais de serviços e profissionais)
-- `002_admin_catalogos.sql` (vínculos, produtos)
-- `003_produtos_detalhes.sql`
-- `004_carrinho_pedidos.sql`
+- `002_admin_catalogos.sql` (vínculo profissional-serviço)
+
+O aplicador executa somente essas três migrações e cria as cinco tabelas acima. Os scripts `003` a `005`
+permanecem no repositório como legado e não fazem parte da instalação atual. A lista de tabelas informada
+em 06/12/2026 não inclui suporte a contas individuais de barbeiro (`profissional_usuarios`).
 
 **Regras sobre banco:**
 
@@ -188,20 +186,14 @@ Os scripts ficam em `backend/database/` e são aplicados em ordem por
 
 ### 4.4 Loja, carrinho e pedidos
 
-- A loja é exclusiva de clientes autenticados (`loja.php`, `carrinho.php`, `checkout.php`, `meusPedidos.php`).
-- O carrinho é persistido no banco por cliente, não apenas no navegador.
-- O checkout usa chave de idempotência para não duplicar pedidos.
-- Pedidos guardam snapshot do nome e do preço do produto.
-- Não há pagamento online; o pedido fica pendente e a retirada é presencial.
-- Status de pedido: `pendente`, `em_preparacao`, `pronto_retirada`, `concluido`, `cancelado`.
-- A tela administrativa de pedidos foi removida; models e tabelas de pedidos permanecem como legado.
-
-Preserve essas regras. Não introduza pagamento, entrega ou checkout externo sem decisão da equipe.
+A loja, o carrinho, os pedidos e seus modelos não fazem parte do schema atual nem da instalação nova.
+As páginas públicas relacionadas foram removidas; `checkout.php` e scripts SQL antigos ainda são legado
+e não devem ser usados com o banco atual.
 
 ### 4.5 Uploads
 
 `backend/services/image_upload_service.php` aceita JPG, PNG e WEBP de até 5 MB, valida MIME e dimensões,
-gera nome aleatório e salva em `frontend/uploads/perfis/` ou `frontend/uploads/produtos/`.
+gera nome aleatório e salva fotos de perfil em `frontend/uploads/perfis/`. O suporte a upload de produto é legado.
 
 - Use sempre o service; não implemente upload manual em cada página.
 - Nunca confie no nome ou na extensão enviada pelo navegador.
@@ -251,7 +243,7 @@ que descreva a área afetada**, na mesma tarefa, registrando a mudança com data
 
 - login, cadastro, logout, sessão e proteção de páginas do cliente;
 - perfil do cliente e do administrador, incluindo foto;
-- painel real com visão geral, clientes e serviços; as telas de pedidos, produtos e portfólio foram removidas e seus links estão desativados;
+- painel real com visao geral, clientes e servicos; os itens Pedidos, Produtos e Portfolio foram removidos dos menus por nao fazerem parte do schema atual.
 - agendamento em `frontend/pages/agendamento.php` e no fluxo público `escolha-serviço.php` →
   `escolha-profissional.php` → `escolha-data.php` → `escolha-horario.php` →
   `Finalização-de-agendamento.php`, ambos com gravação no banco, validação de conflito e exigência de
@@ -260,9 +252,9 @@ que descreva a área afetada**, na mesma tarefa, registrando a mudança com data
   `meusAgendamentos.php`, ambos alimentados pelo model `Agendamento` e restritos ao cliente autenticado;
   `meusAgendamentos.php` também permite que o cliente cancele um agendamento `confirmado` e futuro, com
   CSRF e confirmação; o registro passa para o status `cancelado` e para o histórico;
-- loja, carrinho, checkout e pedidos;
-- uploads de perfil e produto;
-- catálogos administrativos de serviços, produtos e clientes; a tela de profissionais ainda é a
+- legado de loja/checkout fora do schema atual; não usar com o banco atual;
+- upload de perfil;
+- catálogos administrativos de serviços e clientes; a tela de profissionais ainda é a
   antiga/demonstrativa.
 
 ### 5.2 O que ainda é demonstrativo ou estático
@@ -280,7 +272,7 @@ que descreva a área afetada**, na mesma tarefa, registrando a mudança com data
 |---|---|---|
 | `docs/README.md` | 33 páginas; parte do sistema simulada; integração a partir de 27/11/2026 | A `main` tem mais arquivos e mais fluxos reais; contagem e status mudaram |
 | `docs/11-execucao-no-xampp.md` | VirtualHost em `http://localhost:8081/`, repositório fora de `htdocs` | Neste ambiente o projeto está em `C:\xampp\htdocs\estilobarbearia` e respondeu em `http://localhost/estilobarbearia/frontend/pages/index.php`; a porta 8081 não estava ativa |
-| `docs/08-pendencias-e-decisoes.md` | Venda de produtos, carrinho e pedidos classificados como DESCARTADO | A `main` implementa loja, carrinho e pedidos; **não remova esse código** por causa do documento |
+| `docs/08-pendencias-e-decisoes.md` | Venda de produtos, carrinho e pedidos classificados como DESCARTADO | Alinhado à lista de tabelas atual, confirmada em 06/12/2026 |
 | `docs/12-plano-implementacao-frontend.md` | 14 páginas usando componentes e foco nas telas antigas | O painel real usa `_bootstrap.php` e as telas novas não seguem todos os componentes antigos |
 | `.gitignore` | Protege `backend/config/database.php` | O arquivo versionado é `backend/config/connection.database.php` (`S-01`) |
 
@@ -352,7 +344,7 @@ Não há suíte automatizada versionada. A validação é manual e deve ser regi
   - login/cadastro/logout;
   - perfil e upload;
   - agendamento real;
-  - loja → carrinho → checkout → pedido;
+  - módulo de loja (legado): verificar se `checkout.php` redireciona para `index.php`;
   - CRUD administrativo;
   - menus, item ativo, gaveta mobile e teclado.
 - Testar validações de erro e CSRF (submissão normal do formulário, sem desabilitar proteções).
@@ -556,8 +548,8 @@ os arquivos permitidos e o que **não** pode ser alterado.
 | Área do cliente | `meuPerfil.php`, `meusAgendamentos.php` | Dados reais, próximo agendamento, histórico, cancelamento de horário futuro, isolamento por cliente, menu, foto, responsividade |
 | Agendamento (fluxo alternativo) | `agendamento.php` | Serviço, profissional, data, horário, conflito, gravação e redirecionamento de visitante para `login.php` |
 | Agendamento público | `escolha-serviço.php` → `Finalização-de-agendamento.php` | Integração, conflito, gravação e redirecionamento de visitante para `login.php` |
-| Loja/carrinho | `loja.php`, `carrinho.php`, `checkout.php`, `meusPedidos.php` | Sessão de cliente, quantidade, total, idempotência, pedido |
-| Painel real | `admin/index.php`, `clientes.php`, `servicos.php`, `acessos_barbeiros.php` | Guarda de admin, CSRF, CRUD, mensagens, upload; links para módulos removidos desativados |
+| Loja/carrinho (legado) | `checkout.php` | Redireciona para o início; loja, carrinho e pedidos não fazem parte do schema |
+| Painel real | `admin/index.php`, `clientes.php`, `servicos.php`, `acessos_barbeiros.php` | Guarda de admin, CSRF, CRUD, mensagens, upload; acesso de barbeiros indisponível no schema atual |
 | Painel antigo | `admin/agendamentos.php`, `admin/profissionais.php` | Apenas se for o escopo; lembrar que não têm guarda |
 | Visitante | `visitante-*.php`, `sessao-encerrada.php` | Menu, item ativo, redirecionamentos |
 
@@ -608,3 +600,15 @@ relatório final; os testes de PHP/HTTP só se aplicam se houver código envolvi
 
 **Dúvida? Pergunte antes de mudar.** Este projeto tem decisões pendentes e documentação histórica; agir
 por suposição é mais arriscado do que pedir uma confirmação rápida.
+
+## 13. Artefatos da Entrega Final (PRD, TECH e TASKS)
+
+Os artefatos completos ficam em `docs/entrega-final/` e devem acompanhar o código atual:
+
+- **PRD:** público, problema, objetivos, escopo, métricas de ensaio e limites em `docs/entrega-final/PRD.md`.
+- **TECH:** stack, arquitetura, schema ativo, segurança observada e execução local em `docs/entrega-final/TECH.md`.
+- **TASKS:** checklist de materiais e evidências a confirmar em `docs/entrega-final/TASKS.md`.
+
+O cronograma da pasta é uma proposta; não representa datas, notas ou contribuições históricas. O dump SQL
+entregue é somente de estrutura e não contém dados pessoais. Não declare como concluídas as evidências
+externas ou demonstrações ainda não verificadas.

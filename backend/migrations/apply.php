@@ -6,10 +6,7 @@ require_once __DIR__ . '/../config/connection.database.php';
 $arquivos = [
     __DIR__ . '/../database/000_usuarios.sql',
     __DIR__ . '/../database/001_agendamentos.sql',
-    __DIR__ . '/../database/002_admin_catalogos.sql',
-    __DIR__ . '/../database/003_produtos_detalhes.sql',
-    __DIR__ . '/../database/004_carrinho_pedidos.sql',
-    __DIR__ . '/../database/005_acessos_barbeiros.sql'
+    __DIR__ . '/../database/002_admin_catalogos.sql'
 ];
 
 try {

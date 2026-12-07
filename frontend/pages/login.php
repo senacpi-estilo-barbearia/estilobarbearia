@@ -8,8 +8,6 @@ require_once __DIR__ . '/../../backend/controllers/auth_controller.php';
 if (isset($_SESSION['usuario'])) {
     if ($_SESSION['usuario']['tipo'] === 'admin') {
         header('Location: admin/index.php');
-    } elseif ($_SESSION['usuario']['tipo'] === 'barbeiro') {
-        header('Location: barbeiro/agenda.php');
     } else {
         header('Location: meuPerfil.php');
     }
@@ -57,8 +55,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Redirecionar conforme o tipo de usuário
                 if ($resultado['tipo'] === 'admin') {
                     header('Location: admin/index.php');
-                } elseif ($resultado['tipo'] === 'barbeiro') {
-                    header('Location: barbeiro/agenda.php');
                 } else {
                     header('Location: meuPerfil.php');
                 }

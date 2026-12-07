@@ -1,5 +1,7 @@
 # 07 — Autenticação e sessão (necessidades da interface)
 
+> **Atualização de 06/12/2026:** o banco atual oferece perfis `cliente` e `admin`. O login rejeita o perfil legado `barbeiro`; as rotas de agenda e acesso não consultam `profissional_usuarios`, tabela ausente do schema confirmado.
+
 A autenticação real é responsabilidade do Back-end. Este documento descreve **como a interface
 deve se comportar** em cada situação.
 

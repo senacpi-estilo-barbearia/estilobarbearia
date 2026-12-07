@@ -3,14 +3,12 @@
 require_once __DIR__ . '/_bootstrap.php';
 require_once __DIR__ . '/../../../backend/models/agendamento.php';
 require_once __DIR__ . '/../../../backend/models/servico.php';
-require_once __DIR__ . '/../../../backend/models/produto.php';
 
 $nomeAdmin = $adminName;
 $inicial = $adminInitial;
 $agendamentosHoje = (new Agendamento())->contarConfirmadosHoje();
 $clientesAtivos = $adminModel->contarClientes();
 $servicosAtivos = (new Servico())->contarAtivos();
-$produtosAtivos = (new Produto())->contarAtivos();
 
 function escapar(string $valor): string
 {
@@ -64,10 +62,6 @@ function escapar(string $valor): string
                 Agendamentos
             </a>
 
-            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
-                <span>▤</span>
-                Pedidos
-            </span>
 
             <a href="clientes.php" class="nav-item">
                 <span>♙</span>
@@ -79,25 +73,17 @@ function escapar(string $valor): string
                 Serviços
             </a>
 
-            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
-                <span>▤</span>
-                Produtos
-            </span>
 
-            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
-                <span>▧</span>
-                Portfólio
-            </span>
 
             <a href="profissionais.php" class="nav-item">
                 <span>♧</span>
                 Profissionais
             </a>
 
-            <a href="acessos_barbeiros.php" class="nav-item">
+            <span class="nav-item" aria-disabled="true" title="Requer tabela fora do schema atual">
                 <span>♙</span>
                 Acessos dos barbeiros
-            </a>
+            </span>
 
         </nav>
 
@@ -241,22 +227,6 @@ function escapar(string $valor): string
 
             </article>
 
-            <article class="summary-card">
-
-                <div class="summary-card-top">
-                    <span class="summary-icon">▤</span>
-                    <span class="summary-status">Disponíveis</span>
-                </div>
-
-                <p class="summary-label">Produtos</p>
-                <strong class="summary-value"><?= $produtosAtivos ?></strong>
-
-                <span class="summary-description">
-                    Produtos ativos para retirada na loja
-                </span>
-
-            </article>
-
         </section>
 
         <section class="development-card">
@@ -267,8 +237,7 @@ function escapar(string $valor): string
                 <h2>Painel operacional</h2>
 
                 <p>
-                    Use o menu para atualizar a agenda, os cadastros da equipe,
-                    os serviços e o catálogo de produtos disponíveis para retirada.
+                    Use o menu para atualizar a agenda, os cadastros da equipe e os serviços.
                 </p>
             </div>
 

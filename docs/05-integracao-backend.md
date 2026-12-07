@@ -1,5 +1,12 @@
 # 05 — Necessidades de integração com o Back-end
 
+> **Atualização de schema de 06/12/2026:** o banco informado pela equipe possui somente `usuarios`,
+> `profissionais`, `profissional_servicos`, `servicos` e `agendamentos`. `backend/migrations/apply.php`
+> executa apenas `000_usuarios.sql`, `001_agendamentos.sql` e `002_admin_catalogos.sql`; a migração 002
+> cria somente o vínculo profissional-serviço. Os scripts 003 a 005 continuam no repositório como legado
+> e não são aplicados. O acesso individual de barbeiros foi desativado porque depende de
+> `profissional_usuarios`, ausente do schema confirmado. Nenhuma migração foi executada no banco.
+
 Lista das **operações** que a interface precisa, descritas pelo que fazem — não por rotas, métodos
 ou tecnologia. A forma de comunicação será definida com o responsável pelo Back-end (`Q-01`).
 

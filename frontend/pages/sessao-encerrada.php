@@ -40,7 +40,7 @@
                         <h3>Nenhuma conta conectada</h3>
                         <p>Suas informações pessoais não são exibidas nesta navegação.</p>
                     </div>
-                    <p>Você pode continuar conhecendo os serviços, os profissionais e os produtos da Estilo Barbearia sem entrar.</p>
+                    <p>Você pode continuar conhecendo os serviços e profissionais da Estilo Barbearia sem entrar.</p>
                     <hr class="divisor">
                     <div class="acoes">
                         <a class="btn-ouro" href="login.php">Entrar novamente</a>

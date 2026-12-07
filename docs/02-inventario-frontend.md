@@ -1,5 +1,7 @@
 # 02 — Inventário do Front-end
 
+> **Atualização de 06/12/2026:** `admin/acessos_barbeiros.php` informa que depende de `profissional_usuarios`, ausente do banco atual. O link administrativo está desativado; a rota antiga redireciona ao login. Os itens Pedidos, Produtos e Portfólio foram removidos das barras laterais administrativas.
+
 Levantamento feito por leitura do código. Contagem conferida pelos arquivos do projeto.
 
 ## 1. Páginas (33 arquivos `.php`, convertidos de `.html` em 19/11/2026)
@@ -57,19 +59,19 @@ O acesso às 33 páginas é controlado apenas no navegador por `frontend/js/nave
 | 19 | `frontend/pages/privacidadeContaConfirmar.php` | Privacidade e conta — confirmação |
 | 20 | `frontend/pages/sair-da-conta.php` | Confirmação de saída |
 
-> **Atualização de 06/12/2026:** `rotine.php` e `notificacao.php` foram excluídas do repositório. As
+> **Atualização de 06/12/2026:** `admin/acessos_barbeiros.php` informa que depende de `profissional_usuarios`, ausente do banco atual. O link administrativo está desativado; a rota antiga redireciona ao login.
 > contagens e as tabelas desta seção registram o inventário de 19/11/2026.
 >
-> **Atualização de 06/12/2026:** `seguranca.php`, `privacidadeConta.php`, `privacidadeContaConfirmar.php`,
+> **Atualização de 06/12/2026:** `admin/acessos_barbeiros.php` informa que depende de `profissional_usuarios`, ausente do banco atual. O link administrativo está desativado; a rota antiga redireciona ao login.
 > `visitante-seguranca.php` e `visitante-privacidade.php` também foram excluídas; `visitante-enderecos.php`
 > e `visitante-alterar-foto.php` já não existiam. O menu da conta e o menu de visitante ficaram com dois
 > itens: Meu perfil e Meus agendamentos.
 >
-> **Atualização de 06/12/2026:** `meuPerfil.php` passou a exibir o próximo agendamento do cliente e
+> **Atualização de 06/12/2026:** `admin/acessos_barbeiros.php` informa que depende de `profissional_usuarios`, ausente do banco atual. O link administrativo está desativado; a rota antiga redireciona ao login.
 > `meusAgendamentos.php` passou a listar próximos horários e histórico a partir do model `Agendamento`.
 > As duas telas exigem sessão de cliente e não usam mais dados fixos.
 >
-> **Atualização de 06/12/2026 (cancelamento):** `meusAgendamentos.php` ganhou formulários `POST` com CSRF
+> **Atualização de 06/12/2026:** `admin/acessos_barbeiros.php` informa que depende de `profissional_usuarios`, ausente do banco atual. O link administrativo está desativado; a rota antiga redireciona ao login.
 > no card “Próximo agendamento” e na tabela “Outros agendamentos futuros”. O botão de lixeira cancela o
 > agendamento confirmado e futuro depois de uma confirmação do navegador. `frontend/js/main.js` passou a
 > tratar `form[data-confirmar]`; `frontend/css/meusAgendamentos.css` ganhou `.btn-cancelar`,
@@ -229,8 +231,6 @@ implementação foi validada e está documentada em `12-plano-implementacao-fron
 - `frontend/pages/anallise.php` tem o nome com erro de digitação; o nome também foi mantido na conversão
   (`Q-14`).
 - Páginas antigas usam CSS próprio por página; as novas usam CSS compartilhado.
-- A meta description de `frontend/pages/index.php` ainda menciona **produtos**, embora a venda de
-  produtos tenha sido descartada (E-01). É uma inconsistência entre o texto da página e o escopo; o novo
-  texto precisa ser definido pela equipe (`08-pendencias-e-decisoes.md`, seção 4). O texto não foi alterado.
+- **Atualizado em 06/12/2026:** a meta description de `frontend/pages/index.php` descreve serviços, profissionais e agendamento; a loja não faz parte do schema atual.
 - **Nenhuma das 33 páginas tem favicon.** Adicionar um é uma melhoria pendente de avaliação
   (`08-pendencias-e-decisoes.md`, seção 4); nenhum favicon foi criado.

@@ -266,10 +266,6 @@ if (!empty($cliente['data_nascimento'])) {
                 Agendamentos
             </a>
 
-            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
-                <span>▤</span>
-                Pedidos
-            </span>
 
             <a href="clientes.php" class="nav-item active">
                 <span>♙</span>
@@ -281,10 +277,6 @@ if (!empty($cliente['data_nascimento'])) {
                 Serviços
             </a>
 
-            <span class="nav-item" aria-disabled="true" title="Módulo indisponível">
-                <span>▤</span>
-                Produtos
-            </span>
 
             <a href="profissionais.php" class="nav-item">
                 <span>♧</span>

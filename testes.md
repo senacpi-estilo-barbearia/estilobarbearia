@@ -5,6 +5,6 @@ e-mail: teste@gmail.com
 senha: teste@1234
 
 Admin
-adm@gmail.com
+admin@exemplo.com
 adm@1234
 

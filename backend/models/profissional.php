@@ -41,19 +41,6 @@ class Profissional
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function listarAcessosBarbeiros(): array
-    {
-        $stmt = $this->pdo->query(
-            "SELECT p.id, p.nome, p.especialidade, p.ativo,
-                    u.id AS usuario_id, u.email
-             FROM profissionais p
-             LEFT JOIN profissional_usuarios pu ON pu.profissional_id = p.id
-             LEFT JOIN usuarios u ON u.id = pu.usuario_id AND u.tipo = 'barbeiro'
-             ORDER BY p.ativo DESC, p.nome"
-        );
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
     public function salvar(array $dados, array $servicoIds, ?int $id = null): int
     {
         $this->pdo->beginTransaction();

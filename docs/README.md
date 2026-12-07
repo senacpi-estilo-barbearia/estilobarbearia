@@ -1,5 +1,7 @@
 # Documentação do Front-end — Estilo Barbearia
 
+Materiais da entrega final: [`entrega-final/README.md`](entrega-final/README.md), com PRD, TECH, TASKS, escopo, requisitos, Design Guide, modelo de dados, cronograma e roteiro de apresentação.
+
 Documentação de arquitetura, inventário e necessidades de integração do Front-end.
 Ela descreve **o que a interface precisa** para funcionar com um Back-end ainda não definido,
 sem escolher tecnologias, endpoints ou regras de negócio em nome da equipe.
